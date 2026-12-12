@@ -3298,7 +3298,7 @@
     ],
     "category": "platinum",
     "officialSite": "https://dubaimarathon.org/",
-    "updatedAt": "2026-12-03T02:42:43.272Z",
+    "updatedAt": "2026-12-12T02:24:19.179Z",
     "sources": [
       {
         "url": "https://dubaimarathon.ae/",
@@ -4981,13 +4981,15 @@
     "country": "中国",
     "province": "广东",
     "raceDate": "2026-12-20",
-    "regStatus": "pending",
+    "regStatus": "closed",
     "events": [
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-03T03:11:29.094Z",
-    "officialSite": "https://www.szns-marathon.com/"
+    "updatedAt": "2026-12-12T02:36:57.977Z",
+    "officialSite": "https://www.szns-marathon.com",
+    "regStart": "2026-11-22",
+    "regEnd": "2026-11-25"
   },
   {
     "id": "厦门环东半程马拉松",
@@ -5099,12 +5101,12 @@
     "country": "中国",
     "province": "海南",
     "raceDate": "2026-12-27",
-    "regStatus": "closed",
+    "regStatus": "pending",
     "events": [
       "全程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-03T03:27:32.704Z",
+    "updatedAt": "2026-12-12T02:37:35.556Z",
     "officialSite": "https://sanya-marathon.irunner.mobi/"
   },
   {
@@ -5118,7 +5120,7 @@
       "全程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-03T03:27:57.031Z"
+    "updatedAt": "2026-12-12T02:53:53.550Z"
   },
   {
     "id": "横琴马拉松",
