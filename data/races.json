@@ -5114,13 +5114,21 @@
     "name": "莆田马拉松",
     "country": "中国",
     "province": "福建",
-    "raceDate": "2026-12-27",
+    "raceDate": "2026-12-20",
     "regStatus": "pending",
     "events": [
       "全程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-13T13:23:30.929Z"
+    "updatedAt": "2026-12-13T13:28:01.123Z",
+    "sources": [
+      {
+        "url": "https://view.inews.qq.com/a/LNK2026110636849600/",
+        "scope": "raceDate",
+        "observedAt": "2026-12-13T13:28:01.123Z",
+        "verifiedAt": "2026-12-13T13:28:01.123Z"
+      }
+    ]
   },
   {
     "id": "横琴马拉松",
