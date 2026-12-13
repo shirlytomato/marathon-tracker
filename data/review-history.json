@@ -128,5 +128,16 @@
     "note": "来源为“莆田木兰溪马拉松”官方公众号公告：预报名截止2026-11-13，比赛定于2026-12-20。",
     "sourceUrl": "https://view.inews.qq.com/a/LNK2026110636849600/",
     "reviewedAt": "2026-12-13T13:28:01.123Z"
+  },
+  {
+    "id": "sevilla-marathon:2027-02-14:2027-02-21",
+    "raceId": "sevilla-marathon",
+    "from": "2027-02-14",
+    "to": "2027-02-21",
+    "proposedAt": "2026-12-13T13:20:53.981Z",
+    "sourceUrls": [],
+    "note": "据Zurich Maratón de Sevilla官网摘要，2027塞维利亚全程马拉松（非半马）定于2027-02-21，报名2026-04-07开启且号码已售罄；未提供可核验官方公告URL。",
+    "sourceUrl": "https://www.zurichmaratonsevilla.es/",
+    "reviewedAt": "2026-12-13T13:41:31.156Z"
   }
 ]

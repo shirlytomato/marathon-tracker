@@ -3353,14 +3353,22 @@
     "name": "塞维利亚马拉松",
     "country": "西班牙",
     "city": "塞维利亚",
-    "raceDate": "2027-02-14",
+    "raceDate": "2027-02-21",
     "regStatus": "pending",
     "events": [
       "全程马拉松"
     ],
     "category": "platinum",
     "officialSite": "https://www.zurichmaratonsevilla.es",
-    "updatedAt": "2026-12-13T13:22:43.160Z"
+    "updatedAt": "2026-12-13T13:41:31.156Z",
+    "sources": [
+      {
+        "url": "https://www.zurichmaratonsevilla.es/",
+        "scope": "raceDate",
+        "observedAt": "2026-12-13T13:41:31.156Z",
+        "verifiedAt": "2026-12-13T13:41:31.156Z"
+      }
+    ]
   },
   {
     "id": "osaka-womens-marathon",
