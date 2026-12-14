@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Race } from "@/types/race";
-import { formatFee, formatScale, historicSitesView, locationLine, lotteryRow, registrationRow } from "./presentation";
+import { eventFeeLine, formatFee, formatScale, historicSitesView, locationLine, lotteryRow, officialSiteVerifiedDate, registrationRow, requirementsText } from "./presentation";
 
 const now = new Date("2026-12-13T08:00:00+08:00");
 const base: Race = {
@@ -120,5 +120,40 @@ describe("historicSitesView", () => {
     });
     expect(view.allSameSite).toBe(false);
     expect(view.sites[0].sameSite).toBe(false);
+  });
+});
+
+describe("详情折叠补充文案", () => {
+  it("官网核验日期取同域已核验来源的最晚一天，不拿记录更新时间冒充", () => {
+    const race: Race = {
+      ...base,
+      officialSite: "https://www.wuxi.example.org/2027",
+      sources: [
+        { url: "https://wuxi.example.org/notice", scope: "general", observedAt: "2026-12-01T00:00:00Z", verifiedAt: "2026-12-11T10:00:00Z" },
+        { url: "https://other.example.org/notice", scope: "general", observedAt: "2026-12-12T00:00:00Z", verifiedAt: "2026-12-13T10:00:00Z" },
+        { url: "https://wuxi.example.org/older", scope: "raceDate", observedAt: "2026-12-01T00:00:00Z", verifiedAt: "2026-12-09T10:00:00Z" },
+      ],
+    };
+    expect(officialSiteVerifiedDate(race)).toBe("2026-12-11");
+    expect(officialSiteVerifiedDate({ ...race, sources: undefined })).toBeNull();
+    expect(officialSiteVerifiedDate({ ...race, officialSite: undefined, sources: race.sources })).toBeNull();
+  });
+
+  it("报名门槛汇总各通道，无则显示待补，重复文案只留一条", () => {
+    expect(requirementsText(base)).toBe("待补");
+    const race: Race = {
+      ...base,
+      registrationChannels: [
+        { name: "普通报名", kind: "general", sourceUrl: "https://example.org/n", verifiedAt: "2026-12-01T00:00:00Z", status: "open", requirements: " 全马需完赛证明 " },
+        { name: "慈善名额", kind: "charity", sourceUrl: "https://example.org/c", verifiedAt: "2026-12-01T00:00:00Z", status: "open", requirements: "全马需完赛证明" },
+        { name: "旅行套餐", kind: "tour", sourceUrl: "https://example.org/t", verifiedAt: "2026-12-01T00:00:00Z", status: "open", requirements: "需持有效签证" },
+      ],
+    };
+    expect(requirementsText(race)).toBe("全马需完赛证明；需持有效签证");
+  });
+
+  it("项目 / 费用行拼接项目与费用，缺费用只留项目", () => {
+    expect(eventFeeLine({ ...base, events: ["全程马拉松", "半程马拉松"], fee: "全马 200 元 · 半马 150 元" })).toBe("全程马拉松 / 半程马拉松 · 全马 200 元 · 半马 150 元");
+    expect(eventFeeLine({ ...base, events: ["全程马拉松"], fee: "  " })).toBe("全程马拉松");
   });
 });

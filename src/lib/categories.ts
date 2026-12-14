@@ -8,6 +8,7 @@ export interface LevelMeta {
   key: LevelKey;
   label: string;
   tone: string;
+  hint?: string;
   icon?: string;
 }
 
@@ -16,13 +17,13 @@ const DOMESTIC: LevelMeta[] = [
   { key: "gold", label: "金标", tone: "gold" },
   { key: "elite", label: "精英标", tone: "elite" },
   { key: "label", label: "普通标牌", tone: "label" },
-  { key: "A", label: "A 级", tone: "a" },
-  { key: "B", label: "B 级", tone: "b" },
+  { key: "A", label: "A 级", tone: "a", hint: "无国际标牌" },
+  { key: "B", label: "B 级", tone: "b", hint: "限江浙沪" },
 ];
 
 const INTERNATIONAL: LevelMeta[] = [
-  { key: "major", label: "九星大满贯", tone: "major" },
-  { key: "platinum", label: "白金标", tone: "platinum" },
+  { key: "major", label: "九星大满贯", tone: "major", hint: "扩容后九站" },
+  { key: "platinum", label: "白金标", tone: "platinum", hint: "非大满贯" },
 ];
 
 export function levelOptions(tab: RaceTab): LevelMeta[] {

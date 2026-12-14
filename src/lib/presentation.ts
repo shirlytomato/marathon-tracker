@@ -4,6 +4,8 @@ import { daysLeftUntil, deriveStatus, withGeneralRegistration } from "./status";
 export const TBD = "待补";
 /** 待拍板 Q3：规模/费用缺值显示「待补」（true）或整项隐藏（false） */
 export const SHOW_MISSING_FACTS = true;
+/** 待拍板 Q2：详情折叠里的「项目 / 费用」分项行（true 保留，false 整行隐藏） */
+export const SHOW_DETAIL_FACTS = true;
 
 export function locationLine(race: Race): string {
   const parts = race.country === "中国" ? [race.province, race.city] : [race.country, race.city];
@@ -60,17 +62,42 @@ export interface HistoricSiteView {
 }
 
 export function historicSitesView(race: Race): { allSameSite: boolean; sites: HistoricSiteView[] } {
-  const host = (url?: string): string | null => {
-    if (!url) return null;
-    try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return null; }
-  };
-  const currentHost = host(race.officialSite);
+  const currentHost = hostOf(race.officialSite);
   const sites = [...(race.historicSites ?? [])]
     .sort((a, b) => b.year - a.year)
     .map(site => {
       const alive = site.alive !== false;
-      const sameSite = !!currentHost && host(site.url) === currentHost;
+      const sameSite = !!currentHost && hostOf(site.url) === currentHost;
       return { year: site.year, url: site.url, alive, sameSite, label: `${site.year} 版${alive ? "" : "（已失效）"}` };
     });
   return { allSameSite: sites.length > 0 && sites.every(site => site.sameSite), sites };
+}
+
+function hostOf(url?: string): string | null {
+  if (!url) return null;
+  try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return null; }
+}
+
+/** 官网的核验日期：只认同域来源的 verifiedAt，没有就不挂标签，不拿 updatedAt 冒充 */
+export function officialSiteVerifiedDate(race: Race): string | null {
+  const currentHost = hostOf(race.officialSite);
+  if (!currentHost) return null;
+  const dates = (race.sources ?? [])
+    .filter(source => source.verifiedAt && hostOf(source.url) === currentHost)
+    .map(source => source.verifiedAt!.slice(0, 10))
+    .sort();
+  return dates.at(-1) ?? null;
+}
+
+export function requirementsText(race: Race): string {
+  const parts = [...new Set((race.registrationChannels ?? [])
+    .map(channel => channel.requirements?.trim())
+    .filter((value): value is string => !!value))];
+  return parts.length ? parts.join("；") : TBD;
+}
+
+export function eventFeeLine(race: Race): string | null {
+  if (!SHOW_DETAIL_FACTS) return null;
+  const events = race.events.map(event => event.trim()).filter(Boolean).join(" / ");
+  return [events, race.fee?.trim()].filter(Boolean).join(" · ") || null;
 }

@@ -5,10 +5,11 @@
 //  1. 日期格式与逻辑：YYYY-MM-DD、报名窗口在赛事日期之前、字段年份与赛事一致
 //  2. 状态合法性：regStatus 必须属于枚举值
 //  3. 本次 AI 新写入的官网必须 HTTP 可达（防编造域名入库，重试 2 次）
-// 软警告（不拦截）：历史已核实的官网临时不可达——站点维护/反爬抖动不应阻断全量数据更新，仅打印警告待人工跟进
+// 软警告（不拦截）：历史已核实的官网与历年官网临时不可达——站点维护/反爬抖动不应阻断全量数据更新，仅打印警告待人工跟进
 import { readFileSync } from "fs";
 import type { Race, RegStatus } from "../src/types/race";
 import { siteReachable } from "./lib/site-reach";
+import { collectSiteTargets } from "./lib/verify-sites";
 import { loadSchema, schemaIssues } from "./lib/schema";
 import { dateConflict } from "./lib/validation";
 
@@ -65,27 +66,30 @@ async function main() {
   }
 
   // 2) 官网 HTTP 实测（并发 5，避免被目标站限流；反爬豁免名单除外）
-  // 本次 AI 新写入的官网 → 不可达即拦截；历史已核实官网 → 仅警告不阻断（防临时故障卡死整条流水线）
+  // 本次 AI 新写入的官网 → 不可达即拦截；历史官网与历年官网 → 仅警告不阻断（防临时故障/自然失效卡死整条流水线）
   const aiSites = (() => {
     try { return new Set(JSON.parse(readFileSync("data/todaySites.json", "utf8")) as string[]); }
     catch { return new Set<string>(); }
   })();
-  // 已开赛的赛事数据已冻结（分级调度不再复查它们），官网死链只影响历史展示，
+  // 已开赛的赛事数据已冻结（分级调度不再复查它们），官网与历年官网死链只影响历史展示，
   // 不必每轮都发 HTTP 请求 —— 与 update-status 的“赛期已过不再消耗资源”保持同一口径
   const today = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10); // 东八区今天
-  const hasSite = races.filter(r => r.officialSite && !SITE_EXEMPT.some(d => r.officialSite!.includes(d)));
-  const withSite = hasSite.filter(r => r.raceDate >= today);
-  console.log(`官网实测：${withSite.length} 个（其中本次 AI 新写入 ${aiSites.size} 个，严格把关；已开赛赛事跳过 ${hasSite.length - withSite.length} 个）`);
-  const queue = [...withSite];
+  const targets = collectSiteTargets(races, today, aiSites, SITE_EXEMPT);
+  const officialTargets = targets.filter(t => t.kind === "official");
+  const historicTargets = targets.filter(t => t.kind === "historic");
+  const strictCount = targets.filter(t => t.strict).length;
+  console.log(`官网实测：${officialTargets.length} 个（其中本次 AI 新写入 ${strictCount} 个，严格把关；已开赛跳过 ${races.filter(r => r.officialSite).length - officialTargets.length} 个）+ 历年官网 ${historicTargets.length} 个`);
+  const queue = [...targets];
   const warnings: string[] = [];
   const workers = Array.from({ length: 5 }, async () => {
-    for (let r = queue.shift(); r; r = queue.shift()) {
+    for (let t = queue.shift(); t; t = queue.shift()) {
       // 发布前检测是最后一道关卡，给更宽的重试预算（3 次 × 20s），减少网络抖动误拦
-      const ok = await siteReachable(r.officialSite!, { attempts: 3, timeoutMs: 20000 });
-      console.log(`${ok ? "✓" : "✗"} ${r.name} ${r.officialSite}`);
+      const ok = await siteReachable(t.url, { attempts: 3, timeoutMs: 20000 });
+      console.log(`${ok ? "✓" : "✗"} ${t.label} ${t.url}`);
       if (ok) continue;
-      if (aiSites.has(r.officialSite!)) errors.push(`[官网] ${r.name}: AI 新写入官网不可达 ${r.officialSite}`);
-      else warnings.push(`[官网] ${r.name}: 历史官网暂不可达（不阻断发布） ${r.officialSite}`);
+      if (t.strict) errors.push(`[官网] ${t.race.name}: AI 新写入官网不可达 ${t.url}`);
+      else if (t.kind === "historic") warnings.push(`[历年官网] ${t.label}: 不可达，请核实后标 alive:false 或修正 ${t.url}`);
+      else warnings.push(`[官网] ${t.race.name}: 历史官网暂不可达（不阻断发布） ${t.url}`);
     }
   });
   await Promise.all(workers);
@@ -97,7 +101,7 @@ async function main() {
     process.exit(1);
   }
   for (const w of warnings) console.warn(`⚠ ${w}`);
-  console.log(`\n✅ 全部通过：${races.length} 场赛事，${withSite.length} 个官网实测${warnings.length ? `，${warnings.length} 个历史官网暂不可达（见警告）` : ""}`);
+  console.log(`\n✅ 全部通过：${races.length} 场赛事，${officialTargets.length} 个官网实测、${historicTargets.length} 个历年官网实测${warnings.length ? `，${warnings.length} 个历史链接暂不可达（见警告）` : ""}`);
 }
 
 main();

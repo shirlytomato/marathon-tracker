@@ -14,10 +14,12 @@ it("无来源时点名缺哪项，不把官网称作直接报名链接", () => {
   expect(html).not.toContain("暂无已核验");
   expect(html).not.toContain("待补充");
 });
-it("人工证据和模型线索分开展示，未知认证不显示为 B 类", () => {
+it("人工证据和模型线索分开展示，未知认证不硬凑级别", () => {
   const item: Race = { ...race, sources: [{ url: "https://example.org/hint", scope: "general", observedAt: now.toISOString() }, { url: "https://example.org/notice", scope: "raceDate", observedAt: now.toISOString(), verifiedAt: now.toISOString() }] };
   const html = renderToStaticMarkup(createElement(RaceCard, { race: item, now }));
-  expect(html).toContain("认证待核验"); expect(html).toContain("模型提供的线索"); expect(html).toContain("赛期核验于");
+  expect(html).not.toContain("认证待核验");
+  expect(html).not.toContain("B 级");
+  expect(html).toContain("模型提供的线索"); expect(html).toContain("赛期核验于");
 });
 it("慈善通道明确说明报名类型和资格条件", () => {
   const item: Race = { ...race, registrationChannels: [{ name: "公益跑者", kind: "charity", status: "open", url: "https://example.org/charity", sourceUrl: "https://example.org/notice", verifiedAt: now.toISOString(), requirements: "需完成最低筹款额度" }] };
@@ -31,35 +33,40 @@ it("公众号报名无网址时显示报名指引而非入口链接，且不报�
   expect(html).not.toContain("未收录：报名通道");
 });
 
-// Issue #11 定论：officialSite 不再单独成链接行，并入「来源与报名通道」面板作为一条信息来源。
-// 2026-11-02 补充口径：面板里已有通道核验公告时，官网与报名/信息类来源一并收起（见 panelLinks）。
-describe("officialSite 并入来源，不单独成行", () => {
+// Issue #11 定论：officialSite 在来源面板并入「来源与报名通道」；
+// 2027 改版 v18：卡片详情链接区始终展示当前官网，面板里不再重复（showSite=false）。
+describe("当前官网在来源面板与详情链接区的展示", () => {
   const site = "https://example.org/site";
   const general = { name: "普通报名", kind: "general" as const, status: "open" as const, url: "https://example.org/entry", sourceUrl: "https://example.org/notice", verifiedAt: now.toISOString() };
 
-  it("仅旧网站：卡片主行不单列网站，面板来源里给出赛事相关网站", () => {
-    const html = renderToStaticMarkup(createElement(RaceCard, { race: { ...race, officialSite: site }, now }));
+  it("仅旧网站：面板来源里给出赛事相关网站", () => {
+    const html = renderToStaticMarkup(createElement(RaceEvidence, { race: { ...race, officialSite: site }, now }));
     expect(html).toContain("赛事相关网站 ↗");
     expect(html).toContain("组委会站点");
-    expect(html.split(site).length - 1).toBe(1); // 只在面板来源出现一次
+    expect(html.split(site).length - 1).toBe(1);
     expect(html).toContain("未收录：报名通道，请以组委会公告为准。");
     expect(html).not.toContain("未收录：报名通道、来源公告");
     expect(html).not.toContain("赛事官网");
     expect(html).not.toContain("官方报名");
   });
-  it("有已核验普通通道：官网让位给公告，面板只剩一个核验网址", () => {
-    const html = renderToStaticMarkup(createElement(RaceCard, { race: { ...race, officialSite: site, registrationChannels: [general] }, now }));
+  it("卡片的当前官网只在详情链接区出现一次，面板不再重复", () => {
+    const html = renderToStaticMarkup(createElement(RaceCard, { race: { ...race, officialSite: site }, now }));
+    expect(html).toContain("官网 · example.org");
+    expect(html).not.toContain("赛事相关网站");
+    expect(html.split(site).length - 1).toBe(1);
+  });
+  it("有已核验普通通道：面板里官网让位给公告，只剩核验公告", () => {
+    const html = renderToStaticMarkup(createElement(RaceEvidence, { race: { ...race, officialSite: site, registrationChannels: [general] }, now }));
     expect(html).not.toContain("赛事相关网站");
     expect(html.split(site).length - 1).toBe(0);
     expect(html).toContain("核验公告");
-    expect(html).not.toContain("赛事官网");
     expect(html).not.toContain("未收录：");
   });
-  it("无网址普通通道与仅慈善通道：通道正常展示，官网不再列行", () => {
+  it("无网址普通通道与仅慈善通道：通道正常展示，面板不再列官网", () => {
     const wechat = { name: "普通报名", kind: "general" as const, status: "open" as const, entranceType: "wechat_official" as const, entranceHint: "微信搜索'测试赛事'公众号→菜单栏报名", sourceUrl: "https://example.org/notice", verifiedAt: now.toISOString() };
     const charity = { name: "慈善名额", kind: "charity" as const, status: "open" as const, url: "https://example.org/charity", sourceUrl: "https://example.org/notice", verifiedAt: now.toISOString() };
     for (const [channels, entrance] of [[ [wechat], "报名方式：微信公众号" ], [ [charity], "查看慈善名额入口" ]] as [RegistrationChannel[], string][]) {
-      const html = renderToStaticMarkup(createElement(RaceCard, { race: { ...race, officialSite: site, registrationChannels: channels }, now }));
+      const html = renderToStaticMarkup(createElement(RaceEvidence, { race: { ...race, officialSite: site, registrationChannels: channels }, now }));
       expect(html).toContain(entrance);
       expect(html).toContain("核验公告");
       expect(html).not.toContain("赛事相关网站");
@@ -67,11 +74,11 @@ describe("officialSite 并入来源，不单独成行", () => {
       expect(html).not.toContain("赛事官网");
     }
   });
-  it("同一 URL 已由通道或来源展示 -> 网站不再重复出现", () => {
-    const asChannel = renderToStaticMarkup(createElement(RaceCard, { race: { ...race, officialSite: general.url, registrationChannels: [general] }, now }));
+  it("同一 URL 已由通道或来源展示 -> 面板里网站不再重复出现", () => {
+    const asChannel = renderToStaticMarkup(createElement(RaceEvidence, { race: { ...race, officialSite: general.url, registrationChannels: [general] }, now }));
     expect(asChannel).not.toContain("赛事相关网站");
     expect(asChannel.split(general.url).length - 1).toBe(1);
-    const asSource = renderToStaticMarkup(createElement(RaceCard, { race: { ...race, officialSite: site, sources: [{ url: site, scope: "general" as const, observedAt: now.toISOString() }] }, now }));
+    const asSource = renderToStaticMarkup(createElement(RaceEvidence, { race: { ...race, officialSite: site, sources: [{ url: site, scope: "general" as const, observedAt: now.toISOString() }] }, now }));
     expect(asSource).not.toContain("赛事相关网站");
     expect(asSource.split(site).length - 1).toBe(1);
   });
@@ -85,7 +92,15 @@ describe("officialSite 并入来源，不单独成行", () => {
     const html = renderToStaticMarkup(createElement(RaceEvidence, { race: { ...race, registrationChannels: [closed] }, now }));
     expect(html).toContain("查看通道说明 ↗");
     expect(html).not.toContain("查看普通报名入口");
-    expect(html).toContain("已截止");
+    expect(html).toContain("待开跑");
+  });
+  it("showSite=false 时隐藏赛事相关网站行，官网交给详情链接区展示", () => {
+    const item = { ...race, officialSite: "https://example.org/site" };
+    const hidden = renderToStaticMarkup(createElement(RaceEvidence, { race: item, now, showSite: false }));
+    expect(hidden).not.toContain("赛事相关网站");
+    expect(hidden.split("https://example.org/site").length - 1).toBe(0);
+    const shown = renderToStaticMarkup(createElement(RaceEvidence, { race: item, now }));
+    expect(shown).toContain("赛事相关网站");
   });
 });
 
@@ -120,25 +135,26 @@ describe("通道公告优先：一台卡片只留一个核验网址", () => {
   });
 });
 
-// 2026-11-02 定：今年版本的卡片不展示规模与报名费（数据字段保留，仅不再上页面），
-// 缺值一律用「未收录」，报名窗口两种旧说法合并成一种。
-describe("卡片次要信息与报名窗口的统一口径", () => {
-  it("有规模有价格也不显示", () => {
+// 2026-11-02 定：面板里有已核验通道公告时，报名/信息类来源与赛事网站一并收起，赛期与认证保留。
+// 2027 改版 v18：规模与报名费固定卡面展示，三行时间表取代旧「报名日期未收录」说法。
+describe("卡片事实行与报名窗口的 v18 口径", () => {
+  it("规模与报名费固定卡面展示", () => {
     const html = renderToStaticMarkup(createElement(RaceCard, { race: { ...race, scale: "12000人", fee: "马拉松168元/半程139元", location: "福建省宁德市" }, now }));
-    expect(html).not.toContain("12000人");
-    expect(html).not.toContain("168元");
-    expect(html).not.toContain("规模");
+    expect(html).toContain("12000人");
+    expect(html).toContain("168元");
+    expect(html).toContain("赛事规模");
+    expect(html).toContain("报名费");
     expect(html).toContain("全程马拉松");
     expect(html).toContain("记录更新");
   });
-  it("报名中但没截止日期 -> 报名日期未收录", () => {
+  it("报名中但没截止日期 -> 开报日期加报名中", () => {
     const html = renderToStaticMarkup(createElement(RaceCard, { race: { ...race, regStart: "2026-10-01" }, now }));
-    expect(html).toContain("报名日期未收录");
+    expect(html).toContain("开报 10-01 · 报名中");
     expect(html).not.toContain("待确认");
   });
-  it("还没开放且整段窗口都没 -> 同一句报名日期未收录", () => {
+  it("还没开放且整段窗口都没 -> 待官方公告", () => {
     const html = renderToStaticMarkup(createElement(RaceCard, { race: { ...race, regStatus: "pending" }, now }));
-    expect(html).toContain("报名日期未收录");
+    expect(html).toContain("待官方公告");
     expect(html).not.toContain("待确认");
   });
   it("通道只写额满即止、没公布截止日 -> 截止日期说未收录", () => {

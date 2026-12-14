@@ -18,6 +18,15 @@ describe("levelOptions", () => {
     const all = [...levelOptions("domestic"), ...levelOptions("international")];
     expect(all.every(l => l.icon === undefined)).toBe(true);
   });
+
+  it("级别下拉提示文案随 tab 区分", () => {
+    const hint = (tab: "domestic" | "international", key: string) => levelOptions(tab).find(l => l.key === key)?.hint;
+    expect(hint("international", "major")).toBe("扩容后九站");
+    expect(hint("international", "platinum")).toBe("非大满贯");
+    expect(hint("domestic", "A")).toBe("无国际标牌");
+    expect(hint("domestic", "B")).toBe("限江浙沪");
+    expect(hint("domestic", "platinum")).toBeUndefined();
+  });
 });
 
 describe("levelOf", () => {

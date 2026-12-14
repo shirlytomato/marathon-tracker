@@ -1,12 +1,11 @@
 import pendingJson from "../../data/pending-reviews.json";
 import type { Race } from "@/types/race";
-import { deriveStatus } from "@/lib/status";
+import { STATUS_LABEL, deriveStatus } from "@/lib/status";
 import { isHttpUrl, panelLinks, unrecordedLine } from "@/lib/evidence";
 
 const kinds = { general: "普通报名", charity: "慈善名额", tour: "旅行套餐" };
 const entrances = { website: "官网", wechat_official: "微信公众号", wechat_miniprogram: "微信小程序", app: "APP", platform: "第三方平台" };
-const statuses = { pending: "待开放", open: "报名中", drawing: "抽签中", closed: "已截止", finished: "已结束", today: "今日开跑" };
-export default function RaceEvidence({ race, now }: { race: Race; now: Date }) {
+export default function RaceEvidence({ race, now, showSite = true }: { race: Race; now: Date; showSite?: boolean }) {
   const pending: { raceId: string; from: string }[] = pendingJson;
   const awaitingDateReview = pending.some(item => item.raceId === race.id && item.from === race.raceDate);
   const channels = (race.registrationChannels ?? []).filter(channel => isHttpUrl(channel.url) || (typeof channel.entranceHint === "string" && !!channel.entranceHint.trim()));
@@ -21,7 +20,7 @@ export default function RaceEvidence({ race, now }: { race: Race; now: Date }) {
       {channels.map(channel => {
         const status = deriveStatus({ ...race, registrationChannels: undefined, needLottery: channel.kind === "general" && race.needLottery, regStatus: channel.status, regStart: channel.regStart, regEnd: channel.regEnd }, now);
         return <div key={channel.url ?? `${channel.name}:${channel.entranceHint}`} className="mb-3 rounded-xl bg-orange-50/70 p-3">
-          <p className="font-medium text-slate-800">{kinds[channel.kind]} · {channel.name} · {statuses[status]}</p>
+          <p className="font-medium text-slate-800">{kinds[channel.kind]} · {channel.name} · {STATUS_LABEL[status]}</p>
           {channel.requirements && <p className="mt-1 text-xs leading-5">{channel.requirements}</p>}
           <p className="mt-1 text-xs">截止日期：{channel.regEnd || "未收录"} · 核验于 {channel.verifiedAt.slice(0, 10)}</p>
           {isHttpUrl(channel.url) ? (
@@ -39,7 +38,7 @@ export default function RaceEvidence({ race, now }: { race: Race; now: Date }) {
           )}
         </div>;
       })}
-      {site && <p className="break-words text-xs leading-6">
+      {showSite && site && <p className="break-words text-xs leading-6">
         <a href={site} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center underline">赛事相关网站 ↗</a>
         <span className="text-slate-500"> · 组委会站点（规程、领物、交通等信息）</span>
       </p>}
