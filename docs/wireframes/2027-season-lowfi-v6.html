@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 赛季页 · 低保真结构草图 v6</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif; background: #f2f2f2; color: #333; margin: 0; padding: 24px; line-height: 1.5; }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  .banner { border: 2px dashed #d0442e; background: #fff5f2; color: #b03a25; border-radius: 8px; padding: 14px 18px; font-size: 14px; margin-bottom: 18px; }
+  h1 { font-size: 20px; margin: 0 0 6px; }
+  h2 { font-size: 16px; margin: 36px 0 10px; border-bottom: 2px solid #999; padding-bottom: 6px; }
+  .muted { color: #888; font-size: 12px; }
+  .canvas { background: #fff; border: 2px solid #999; border-radius: 10px; padding: 18px; margin: 12px 0 8px; }
+  .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .between { justify-content: space-between; }
+  .site-title { font-weight: 700; font-size: 16px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .card { border: 1.5px solid #888; border-radius: 8px; background: #fff; padding: 12px; font-size: 13px; }
+  .card .badges { display: flex; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
+  .pill { border: 1px solid #666; border-radius: 99px; padding: 1px 8px; font-size: 11px; background: #eee; }
+  .pill.accent { background: #333; color: #fff; border-color: #333; }
+  .name-line { font-weight: 700; font-size: 14px; margin-bottom: 8px; }
+  .times { border: 1.5px solid #ccc; border-radius: 6px; padding: 6px 10px; }
+  .t-row { display: flex; gap: 10px; font-size: 12px; padding: 2px 0; }
+  .t-label { color: #999; flex: none; width: 34px; }
+  .t-val { flex: 1; }
+  .t-val.accent { color: #b03a25; font-weight: 600; }
+  .t-val.strong { color: #111; font-weight: 700; font-size: 13px; }
+  /* 新增：规模与报名费，卡面常显、弱于三行时间 */
+  .facts { display: flex; flex-wrap: wrap; gap: 2px 16px; margin-top: 7px; font-size: 12px; color: #444; }
+  .facts .f-label { color: #999; margin-right: 5px; }
+  .facts b { font-weight: 600; color: #111; }
+  .facts .missing { color: #bbb; font-weight: 400; }
+  .card-foot { display: flex; justify-content: flex-end; margin-top: 8px; }
+  .more { font-size: 12px; color: #888; }
+  .group-header { display: flex; justify-content: space-between; align-items: center; border-left: 4px solid #777; padding-left: 10px; margin: 24px 0 10px; font-weight: 600; font-size: 15px; }
+  .collapse { border: 1.5px dashed #999; border-radius: 8px; padding: 10px 14px; background: #f6f6f6; font-size: 13px; display: flex; justify-content: space-between; align-items: center; margin-top: 20px; }
+  /* 一级分类：大字 tab + 粗下划线，不可做成盒子 */
+  .main-tabs { display: flex; gap: 32px; border-bottom: 2px solid #ddd; margin-top: 16px; }
+  .main-tab { font-size: 21px; font-weight: 500; color: #999; padding: 8px 2px 10px; }
+  .main-tab.active { color: #111; font-weight: 800; border-bottom: 4px solid #d0442e; margin-bottom: -2px; }
+  .main-tab .cnt { font-size: 13px; opacity: .65; margin-left: 6px; }
+  /* 二级状态：小盒子，明显小一号 */
+  .stat-cards { display: flex; gap: 10px; margin-top: 14px; }
+  .stat-card { border: 1px solid #aaa; border-radius: 8px; background: #fff; padding: 6px 14px; display: flex; align-items: baseline; gap: 7px; }
+  .stat-card.sel { border-color: #333; box-shadow: inset 0 0 0 1px #333; }
+  .stat-card.today { border: 2px solid #d0442e; background: #fff5f2; }
+  .stat-card.zero { opacity: .55; }
+  .stat-num { font-size: 18px; font-weight: 800; }
+  .stat-label { font-size: 12px; font-weight: 600; color: #555; }
+  .filterbar { display: flex; gap: 8px; border: 1.5px solid #ccc; border-radius: 10px; padding: 10px; background: #fafafa; margin-top: 12px; }
+  .fb-input { flex: 1; border: 1px solid #bbb; border-radius: 8px; padding: 6px 10px; font-size: 12px; color: #999; background: #fff; }
+  .fb-select { border: 1px solid #bbb; border-radius: 8px; padding: 6px 10px; font-size: 12px; color: #666; background: #fff; }
+  .note { border-left: 3px solid #d0442e; background: #fff5f2; padding: 6px 10px; font-size: 12px; color: #b03a25; margin-top: 10px; border-radius: 0 6px 6px 0; }
+  .tier { display: grid; grid-template-columns: 130px 1fr; gap: 14px; align-items: center; margin: 12px 0; font-size: 13px; }
+  .tier-label { font-weight: 600; color: #666; }
+  .mobile-canvas { width: 390px; background: #fff; border: 2px solid #999; border-radius: 14px; padding: 14px; }
+  .m-card { border: 1.5px solid #888; border-radius: 8px; padding: 10px; background: #fff; font-size: 12px; margin-bottom: 10px; }
+  .m-sticky { position: sticky; top: 0; background: #f1f1f1; border-left: 4px solid #777; padding: 6px 10px; font-weight: 600; font-size: 13px; margin: 14px 0 8px; }
+  .qa li { margin: 10px 0; }
+  .qa b { color: #b03a25; }
+  .changed { background: #fff; border: 1.5px solid #999; border-radius: 8px; padding: 12px 18px; font-size: 13px; }
+  .changed li { margin: 6px 0; }
+  .fold-spec { border: 1.5px dashed #999; border-radius: 8px; padding: 10px 14px; background: #f6f6f6; font-size: 12.5px; }
+  .fold-spec b { font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="banner">
+    <strong>这是一张一次性布局草图（v6），不是最终长相。</strong><br>
+    本轮只改两件事：① 卡面新增「赛事规模 / 报名费」常显一行；② 明确状态小卡的展示规则（报名中 / 抽签中常显含 0，今日开跑仅比赛日出现）。其余沿用 v5。
+  </div>
+
+  <h1>2027 赛季页 · 低保真结构草图 v6</h1>
+
+  <h2>v5 → v6 改了什么</h2>
+  <div class="changed">
+    <ul>
+      <li><b>卡面新增事实行</b>：三行时间（报名/抽签/比赛）下方加一行「赛事规模 · 报名费」，不用展开详情就能看到。官方叫法查证：田协文件里竞赛规程必备条款写的是<b>「赛事规模」</b>，报名金额官方叫<b>「报名费」</b>。</li>
+      <li><b>缺值显示「待补」</b>：数据没采到时留一个灰色占位，而不是整项消失——让数据缺口可见（当前 2027 记录这两项全空，见第 ③ 节说明）。</li>
+      <li><b>状态小卡规则写明</b>：报名中 / 抽签中<b>常显</b>（0 场也保留位置、置灰），只有「今日开跑」是比赛日条件出现。</li>
+      <li><b>详情折叠瘦身</b>：规模与报名费移到卡面后，折叠里不再重复，只保留分项目费用差异（如全马/半马不同价）。</li>
+    </ul>
+  </div>
+
+  <h2>① 桌面端 · 国内 tab</h2>
+  <div class="canvas">
+    <div class="row between">
+      <span class="site-title">马拉松赛事追踪</span>
+      <span class="muted">2027 赛季 · 数据核验至 2026-12-13</span>
+    </div>
+
+    <!-- 一级：大字 tab -->
+    <div class="main-tabs">
+      <span class="main-tab active">国内赛事<span class="cnt">7</span></span>
+      <span class="main-tab">海外赛事<span class="cnt">14</span></span>
+    </div>
+    <p class="muted" style="margin-top:6px">收录口径（放 tab 下方小字或页脚）：国内 = 田协 A 类全收 + 江浙沪 B 类；海外 = 大满贯 + 白金标</p>
+
+    <!-- 二级：状态小卡 -->
+    <div class="stat-cards">
+      <div class="stat-card sel"><span class="stat-num">1</span><span class="stat-label">场报名中</span></div>
+      <div class="stat-card zero"><span class="stat-num">0</span><span class="stat-label">场抽签中</span></div>
+    </div>
+    <div class="note">报名中 / 抽签中两张常驻：有数据就亮、0 场也保留位置（置灰）。比赛日当天最左侧插入红色「今日开跑 1 场」（点击滚到置顶小节），平时不显示。点击任一状态卡 = 下方列表按该状态筛选，再点取消。</div>
+
+    <!-- 筛选条 -->
+    <div class="filterbar">
+      <input class="fb-input" placeholder="搜索赛事、城市、国家…" readonly>
+      <select class="fb-select"><option>全部地区</option></select>
+      <select class="fb-select"><option>全部项目</option></select>
+      <select class="fb-select"><option>全部月份</option></select>
+    </div>
+
+    <div class="group-header"><span>3 月</span><span class="muted">2 场</span></div>
+    <div class="grid3">
+      <div class="card">
+        <div class="badges"><span class="pill accent">报名中</span><span class="pill">金标</span></div>
+        <div class="name-line">无锡马拉松</div>
+        <div class="times">
+          <div class="t-row"><span class="t-label">报名</span><span class="t-val accent">12-08 – 12-31 · 剩 18 天</span></div>
+          <div class="t-row"><span class="t-label">抽签</span><span class="t-val muted">待官方公告</span></div>
+          <div class="t-row"><span class="t-label">比赛</span><span class="t-val strong">2027-03-14</span></div>
+        </div>
+        <div class="facts">
+          <span><span class="f-label">赛事规模</span><b>3.5 万人</b></span>
+          <span><span class="f-label">报名费</span><b>200 元</b></span>
+        </div>
+        <div class="card-foot"><span class="more">详情 ▾</span></div>
+      </div>
+      <div class="card">
+        <div class="badges"><span class="pill">待官宣</span><span class="pill">白金标</span></div>
+        <div class="name-line">扬州鉴真半程马拉松</div>
+        <div class="times">
+          <div class="t-row"><span class="t-label">报名</span><span class="t-val muted">待官方公告</span></div>
+          <div class="t-row"><span class="t-label">抽签</span><span class="t-val muted">待官方公告</span></div>
+          <div class="t-row"><span class="t-label">比赛</span><span class="t-val strong">2027-03-28</span></div>
+        </div>
+        <div class="facts">
+          <span><span class="f-label">赛事规模</span><span class="missing">待补</span></span>
+          <span><span class="f-label">报名费</span><span class="missing">待补</span></span>
+        </div>
+        <div class="card-foot"><span class="more">详情 ▾</span></div>
+      </div>
+      <div class="card">
+        <div class="badges"><span class="pill">已截止</span><span class="pill">白金标</span></div>
+        <div class="name-line">厦门马拉松</div>
+        <div class="times">
+          <div class="t-row"><span class="t-label">报名</span><span class="t-val muted">09-23 – 10-14 已截止</span></div>
+          <div class="t-row"><span class="t-label">抽签</span><span class="t-val muted">待官方公告</span></div>
+          <div class="t-row"><span class="t-label">比赛</span><span class="t-val strong">2027-01-10</span></div>
+        </div>
+        <div class="facts">
+          <span><span class="f-label">赛事规模</span><b>3.5 万人</b></span>
+          <span><span class="f-label">报名费</span><span class="missing">待补</span></span>
+        </div>
+        <div class="card-foot"><span class="more">详情 ▾</span></div>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:8px">示意值仅用于排布演示。第三张演示「采到一项、缺一项」时只占位缺的那项，不影响对齐。</p>
+
+    <div class="collapse">
+      <span class="muted">其余月份同构（1 月 3 场 / 2 月 1 场 / 12 月 1 场…），4–11 月待田协名单补齐。</span>
+    </div>
+  </div>
+
+  <h2>② 卡片解剖（v6 版）</h2>
+  <div class="canvas">
+    <div class="fold-spec">
+      <b>卡片自上而下：</b>
+      <ol style="margin:6px 0 0;padding-left:20px">
+        <li><b>状态徽章 + 级别徽章</b>（报名中 / 待官宣 / 已截止；金标 / 白金标 / 大满贯…）</li>
+        <li><b>赛事名</b></li>
+        <li><b>三行时间表</b>（核心信息，边框框住）：报名（强调色）/ 抽签（灰）/ 比赛（加粗）</li>
+        <li><b>事实行（新增）</b>：赛事规模 · 报名费，两枚「标签 + 值」横排，字号弱于时间表；缺值显示灰色「待补」</li>
+        <li><b>详情 ▾ 折叠</b>：官网上报名入口、城市、项目明细、分项目报名费差异（如全马 200 / 半马 150）、报名门槛、来源与报名通道</li>
+      </ol>
+    </div>
+    <div class="note">叫法依据：田协《中国马拉松及相关运动办赛指南》与《路跑赛事管理制度文件》都把「赛事规模」列为竞赛规程必备条款；报名金额在规程「报名办法」里叫「报名费」。「参赛人数」「比赛人数」不是官方口径，不上页面。</div>
+  </div>
+
+  <h2>③ 数据现状（决定缺值怎么显示）</h2>
+  <div class="changed">
+    <ul>
+      <li>schema v3 已有 <b>scale</b>（赛事规模）和 <b>fee</b>（报名费）两个可选字段，<b>不用改契约、不用升 schemaVersion</b>，只差数据。</li>
+      <li>存量覆盖很低：规模约 47/331、报名费约 10/331；<b>现有 10 条 2027 记录两项全空</b>。这就是当前线上卡一直没上这两项的原因（会长短不齐）。</li>
+      <li>两个字段的官方出处都是公开文件：赛事规模在<b>竞赛规程</b>里（田协审核必备条款），报名费在规程「报名办法」或<b>报名须知</b>里——2027 采集时把两项列为必采，入库照旧挂 sources 证据。</li>
+      <li>缺值策略（待你拍板，Q4）：<b>显示「待补」</b>（推荐，数据缺口可见、卡片对齐不受影响）或整项隐藏（卡片更干净、但缺口看不见）。</li>
+    </ul>
+  </div>
+
+  <h2>④ 移动端（390px）</h2>
+  <div class="mobile-canvas">
+    <div class="row between"><span class="site-title">马拉松赛事追踪</span><span class="muted">2027</span></div>
+    <div class="main-tabs" style="gap:20px;margin-top:10px">
+      <span class="main-tab active" style="font-size:17px">国内赛事<span class="cnt">7</span></span>
+      <span class="main-tab" style="font-size:17px">海外赛事<span class="cnt">14</span></span>
+    </div>
+    <div class="stat-cards" style="gap:8px;margin-top:10px">
+      <div class="stat-card" style="padding:5px 10px"><span class="stat-num" style="font-size:15px">1</span><span class="stat-label" style="font-size:11px">报名中</span></div>
+      <div class="stat-card zero" style="padding:5px 10px"><span class="stat-num" style="font-size:15px">0</span><span class="stat-label" style="font-size:11px">抽签中</span></div>
+    </div>
+    <div class="filterbar" style="margin-top:10px;padding:8px">
+      <input class="fb-input" placeholder="搜索赛事、城市…" readonly>
+      <button class="fb-select">筛选 (0)</button>
+    </div>
+
+    <div class="m-sticky">3 月（2 场）</div>
+    <div class="m-card">
+      <div class="badges" style="display:flex;gap:6px;margin-bottom:6px"><span class="pill accent">报名中</span><span class="pill">金标</span></div>
+      <div class="name-line">无锡马拉松</div>
+      <div class="times">
+        <div class="t-row"><span class="t-label">报名</span><span class="t-val accent">12-08 – 12-31 · 剩 18 天</span></div>
+        <div class="t-row"><span class="t-label">抽签</span><span class="t-val muted">待官方公告</span></div>
+        <div class="t-row"><span class="t-label">比赛</span><span class="t-val strong">2027-03-14</span></div>
+      </div>
+      <div class="facts">
+        <span><span class="f-label">赛事规模</span><b>3.5 万人</b></span>
+        <span><span class="f-label">报名费</span><b>200 元</b></span>
+      </div>
+      <div class="card-foot"><span class="more">详情 ▾</span></div>
+    </div>
+    <p class="muted">事实行在窄屏自然换行；两项都缺时一行灰字「规模 / 费用待补」，不撑高卡片。</p>
+  </div>
+
+  <h2>⑤ 待拍板</h2>
+  <ul class="qa">
+    <li><b>Q1</b>：一级分类用「大字 tab + 下划线」——还是你更想要两张真正的大卡片（但和状态卡明显不同形制，比如宽横幅式）？</li>
+    <li><b>Q2</b>：「今日开跑」条件显示（平时不出现）——沿用，对吗？（报名中 / 抽签中已按常显处理）</li>
+    <li><b>Q3</b>：状态筛选统一交给二级小卡、筛选条撤掉状态下拉，沿用 v4，对吗？</li>
+    <li><b>Q4</b>：规模 / 报名费缺值时显示灰色「待补」（推荐）还是整项隐藏？</li>
+  </ul>
+
+  <div class="collapse" style="margin-top:8px">
+    <span class="muted">草图 v6 · 2026-12-13 · 样张赛期取自库内真实 2027 记录与已官宣清单；规模/费用数值为排布示意</span>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 赛季页 · 低保真结构草图 v4</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif; background: #f2f2f2; color: #333; margin: 0; padding: 24px; line-height: 1.5; }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  .banner { border: 2px dashed #d0442e; background: #fff5f2; color: #b03a25; border-radius: 8px; padding: 14px 18px; font-size: 14px; margin-bottom: 18px; }
+  h1 { font-size: 20px; margin: 0 0 6px; }
+  h2 { font-size: 16px; margin: 36px 0 10px; border-bottom: 2px solid #999; padding-bottom: 6px; }
+  .muted { color: #888; font-size: 12px; }
+  .canvas { background: #fff; border: 2px solid #999; border-radius: 10px; padding: 18px; margin: 12px 0 8px; }
+  .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .between { justify-content: space-between; }
+  .site-title { font-weight: 700; font-size: 16px; }
+  .strip { margin-top: 10px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .card { border: 1.5px solid #888; border-radius: 8px; background: #fff; padding: 12px; font-size: 13px; }
+  .card .badges { display: flex; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
+  .pill { border: 1px solid #666; border-radius: 99px; padding: 1px 8px; font-size: 11px; background: #eee; }
+  .pill.accent { background: #333; color: #fff; border-color: #333; }
+  .name-line { font-weight: 700; font-size: 14px; margin-bottom: 8px; }
+  .times { border: 1.5px solid #ccc; border-radius: 6px; padding: 6px 10px; }
+  .t-row { display: flex; gap: 10px; font-size: 12px; padding: 2px 0; }
+  .t-label { color: #999; flex: none; width: 34px; }
+  .t-val { flex: 1; }
+  .t-val.accent { color: #b03a25; font-weight: 600; }
+  .t-val.strong { color: #111; font-weight: 700; font-size: 13px; }
+  .card-foot { display: flex; justify-content: flex-end; margin-top: 8px; }
+  .more { font-size: 12px; color: #888; }
+  .group-header { display: flex; justify-content: space-between; align-items: center; border-left: 4px solid #777; padding-left: 10px; margin: 24px 0 10px; font-weight: 600; font-size: 15px; }
+  .collapse { border: 1.5px dashed #999; border-radius: 8px; padding: 10px 14px; background: #f6f6f6; font-size: 13px; display: flex; justify-content: space-between; align-items: center; margin-top: 20px; }
+  .cat-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  .cat-card { border: 2px solid #999; border-radius: 10px; padding: 14px 18px; background: #fff; }
+  .cat-card.active { border-color: #333; background: #333; color: #fff; }
+  .cat-card.active .muted { color: #ccc; }
+  .cat-title { font-weight: 700; font-size: 16px; margin-bottom: 2px; }
+  .stat-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+  .stat-cards.three { grid-template-columns: 1fr 1fr 1fr; }
+  .stat-card { border: 1.5px solid #999; border-radius: 10px; background: #fff; padding: 10px 16px; display: flex; align-items: baseline; gap: 8px; }
+  .stat-card.sel { border-color: #333; box-shadow: inset 0 0 0 1px #333; }
+  .stat-card.today { border: 2px solid #d0442e; background: #fff5f2; }
+  .stat-num { font-size: 22px; font-weight: 800; }
+  .stat-label { font-size: 13px; font-weight: 600; }
+  .filterbar { display: flex; gap: 8px; border: 1.5px solid #ccc; border-radius: 10px; padding: 10px; background: #fafafa; margin-top: 12px; }
+  .fb-input { flex: 1; border: 1px solid #bbb; border-radius: 8px; padding: 6px 10px; font-size: 12px; color: #999; background: #fff; }
+  .fb-select { border: 1px solid #bbb; border-radius: 8px; padding: 6px 10px; font-size: 12px; color: #666; background: #fff; }
+  .note { border-left: 3px solid #d0442e; background: #fff5f2; padding: 6px 10px; font-size: 12px; color: #b03a25; margin-top: 10px; border-radius: 0 6px 6px 0; }
+  .mobile-canvas { width: 390px; background: #fff; border: 2px solid #999; border-radius: 14px; padding: 14px; }
+  .m-card { border: 1.5px solid #888; border-radius: 8px; padding: 10px; background: #fff; font-size: 12px; margin-bottom: 10px; }
+  .m-sticky { position: sticky; top: 0; background: #f1f1f1; border-left: 4px solid #777; padding: 6px 10px; font-weight: 600; font-size: 13px; margin: 14px 0 8px; }
+  .qa li { margin: 10px 0; }
+  .qa b { color: #b03a25; }
+  .changed { background: #fff; border: 1.5px solid #999; border-radius: 8px; padding: 12px 18px; font-size: 13px; }
+  .changed li { margin: 6px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="banner">
+    <strong>这是一张一次性布局草图（v4），不是最终长相。</strong><br>
+    本轮只改顶部状态区：两张统计数字卡 → 三张状态卡（报名中 / 抽签中 / 今日开跑），可点击筛选；筛选条保留；列表、卡片、月份分组沿用 v3。
+  </div>
+
+  <h1>2027 赛季页 · 低保真结构草图 v4</h1>
+
+  <h2>v3 → v4 改了什么</h2>
+  <div class="changed">
+    <ul>
+      <li><b>统计卡改为状态卡</b>：「报名中 x 场 / 抽签中 x 场 / 今日开跑 x 场」，<b>点击即筛选</b>（再点取消），列表仍按比赛月份排。</li>
+      <li><b>今日开跑卡是条件卡</b>：平时不出现（2027 赛季页大多数日子为 0）；比赛日当天自动出现在第一张并高亮，点击滚到置顶的「今日开跑」小节。</li>
+      <li><b>筛选条保留</b>：搜索 / 地区 / 项目 / 月份；<b>撤掉「状态」下拉</b>——状态统一由三张卡管，避免两个入口。</li>
+      <li>数字口径：跟随当前国内/海外分类（本分区），不受筛选条或状态筛选影响，避免数字跟着筛选跳来跳去。</li>
+    </ul>
+  </div>
+
+  <h2>① 桌面端 · 平时状态（国内 tab）</h2>
+  <div class="canvas">
+    <div class="row between">
+      <span class="site-title">马拉松赛事追踪</span>
+      <span class="muted">2027 赛季 · 数据核验至 2026-12-13</span>
+    </div>
+
+    <div class="cat-cards">
+      <div class="cat-card active">
+        <div class="cat-title">国内赛事</div>
+        <div class="muted">田协 A 类全收 · 江浙沪 B 类 ｜ 7 场</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-title">海外赛事</div>
+        <div class="muted">大满贯 · 白金标 ｜ 14 场</div>
+      </div>
+    </div>
+
+    <!-- 状态卡：平时两张 -->
+    <div class="stat-cards">
+      <div class="stat-card sel">
+        <span class="stat-num">1</span><span class="stat-label">场报名中</span>
+        <span class="muted" style="margin-left:auto">已筛选 · 再点取消</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">0</span><span class="stat-label">场抽签中</span>
+      </div>
+    </div>
+    <div class="note">今日没有 2027 赛事开跑 → 第三张「今日开跑」卡不出现。</div>
+
+    <!-- 筛选条（保留，撤掉状态下拉） -->
+    <div class="filterbar">
+      <input class="fb-input" placeholder="搜索赛事、城市、国家…" readonly>
+      <select class="fb-select"><option>全部地区</option></select>
+      <select class="fb-select"><option>全部项目</option></select>
+      <select class="fb-select"><option>全部月份</option></select>
+    </div>
+
+    <div class="group-header"><span>3 月</span><span class="muted">筛选后 1 场</span></div>
+    <div class="grid3">
+      <div class="card">
+        <div class="badges"><span class="pill accent">报名中</span><span class="pill">金标</span></div>
+        <div class="name-line">无锡马拉松</div>
+        <div class="times">
+          <div class="t-row"><span class="t-label">报名</span><span class="t-val accent">12-08 – 12-31 · 剩 18 天</span></div>
+          <div class="t-row"><span class="t-label">抽签</span><span class="t-val muted">待官方公告</span></div>
+          <div class="t-row"><span class="t-label">比赛</span><span class="t-val strong">2027-03-14</span></div>
+        </div>
+        <div class="card-foot"><span class="more">详情 ▾</span></div>
+      </div>
+    </div>
+
+    <div class="collapse">
+      <span class="muted">点「报名中 1 场」后，列表只剩报名中的场次，但月份分组与日期顺序不变；再点一次恢复全部。</span>
+    </div>
+  </div>
+
+  <h2>② 比赛日状态（今日开跑卡出现）</h2>
+  <div class="canvas">
+    <div class="stat-cards three">
+      <div class="stat-card today">
+        <span class="stat-num">1</span><span class="stat-label">场今日开跑</span>
+        <span class="muted" style="margin-left:auto">点击滚到下方小节</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">1</span><span class="stat-label">场报名中</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">0</span><span class="stat-label">场抽签中</span>
+      </div>
+    </div>
+    <div class="note">「今日开跑」只在比赛日当天出现，排在第一位并高亮（沿用现有站的仪式感）；点它滚到置顶的「🏃 今日开跑」小节，不当作筛选。</div>
+
+    <div class="group-header"><span>🏃 今日开跑</span><span class="muted">1 场</span></div>
+    <div class="grid3">
+      <div class="card" style="border-color:#d0442e">
+        <div class="badges"><span class="pill accent" style="background:#d0442e;border-color:#d0442e">今日开跑</span><span class="pill">白金标</span></div>
+        <div class="name-line">厦门马拉松</div>
+        <div class="times">
+          <div class="t-row"><span class="t-label">报名</span><span class="t-val">09-23 – 10-14 · 已截止</span></div>
+          <div class="t-row"><span class="t-label">抽签</span><span class="t-val muted">待核</span></div>
+          <div class="t-row"><span class="t-label">比赛</span><span class="t-val strong" style="color:#d0442e">2027-01-10 · 今日鸣枪</span></div>
+        </div>
+        <div class="card-foot"><span class="more">详情 ▾</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>③ 移动端（390px）</h2>
+  <div class="mobile-canvas">
+    <div class="row between"><span class="site-title">马拉松赛事追踪</span><span class="muted">2027</span></div>
+    <div class="cat-cards" style="gap:8px;margin-top:10px">
+      <div class="cat-card active" style="padding:10px 12px"><div class="cat-title" style="font-size:14px">国内赛事</div><div class="muted" style="font-size:11px">7 场</div></div>
+      <div class="cat-card" style="padding:10px 12px"><div class="cat-title" style="font-size:14px">海外赛事</div><div class="muted" style="font-size:11px">14 场</div></div>
+    </div>
+    <div class="stat-cards" style="gap:8px;margin-top:10px">
+      <div class="stat-card" style="padding:8px 12px"><span class="stat-num" style="font-size:18px">1</span><span class="stat-label" style="font-size:12px">报名中</span></div>
+      <div class="stat-card" style="padding:8px 12px"><span class="stat-num" style="font-size:18px">0</span><span class="stat-label" style="font-size:12px">抽签中</span></div>
+    </div>
+    <div class="filterbar" style="margin-top:10px;padding:8px">
+      <input class="fb-input" placeholder="搜索赛事、城市…" readonly>
+      <button class="fb-select">筛选 (0)</button>
+    </div>
+
+    <div class="m-sticky">3 月（2 场）</div>
+    <div class="m-card">
+      <div class="badges" style="display:flex;gap:6px;margin-bottom:6px"><span class="pill accent">报名中</span><span class="pill">金标</span></div>
+      <div class="name-line">无锡马拉松</div>
+      <div class="times">
+        <div class="t-row"><span class="t-label">报名</span><span class="t-val accent">12-08 – 12-31 · 剩 18 天</span></div>
+        <div class="t-row"><span class="t-label">抽签</span><span class="t-val muted">待官方公告</span></div>
+        <div class="t-row"><span class="t-label">比赛</span><span class="t-val strong">2027-03-14</span></div>
+      </div>
+      <div class="card-foot"><span class="more">详情 ▾</span></div>
+    </div>
+    <p class="muted">状态卡两列；筛选条手机上收成「搜索 + 筛选按钮」，与现有站一致。</p>
+  </div>
+
+  <h2>④ 待拍板</h2>
+  <ul class="qa">
+    <li><b>Q1</b>：「今日开跑」卡用条件显示（平时不出现）——可以吗？还是希望常年显示三张（0 也显示）？</li>
+    <li><b>Q2</b>：状态筛选撤出筛选条、统一交给三张卡——可以吗？（待官宣/已截止这两种状态就不可筛了，反正它们占绝大多数）</li>
+    <li><b>Q3</b>：卡内不列具体赛事名（点击后列表即答案）——还是你想在卡里直接看得到是哪几场？</li>
+  </ul>
+
+  <div class="collapse" style="margin-top:8px">
+    <span class="muted">草图 v4 · 2026-12-13 · 样张赛期取自库内真实 2027 记录与已官宣清单</span>
+  </div>
+
+</div>
+</body>
+</html>
