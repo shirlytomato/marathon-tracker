@@ -57,6 +57,15 @@ export function deriveStatus(race: Race, now: Date): DisplayStatus {
   return race.regStatus === "finished" ? "pending" : race.regStatus;
 }
 
+export const STATUS_LABEL: Record<DisplayStatus, string> = {
+  pending: "待报名",
+  open: "报名中",
+  drawing: "抽签中",
+  closed: "待开跑",
+  today: "今日开跑",
+  finished: "已完赛",
+};
+
 const order: Record<DisplayStatus, number> = { pending: 0, open: 1, drawing: 2, closed: 3, today: 4, finished: 5 };
 
 /**

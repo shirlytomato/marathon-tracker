@@ -56,9 +56,9 @@ describe("来源与报名通道契约", () => {
       expect(schemaIssues([{ ...race, registrationChannels: [entry] }], loadSchema())).toEqual([]);
     }
   });
-  it("schema v3 向后兼容旧赛事，同时严格校验新增嵌套字段", () => {
+  it("schema v4 向后兼容旧赛事，同时严格校验新增嵌套字段", () => {
     const schema = loadSchema();
-    expect(schema.schemaVersion).toBe(3);
+    expect(schema.schemaVersion).toBe(4);
     expect(schemaIssues([{ ...race }], schema)).toEqual([]);
     expect(schemaIssues([{ ...race, category: "unknown", sources: [], registrationChannels: [channel] }], schema)).toEqual([]);
     expect(schemaIssues([{ ...race, sources: [{ url: "javascript:x" }] }], schema).length).toBeGreaterThan(0);

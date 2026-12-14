@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { deriveStatus, sortRaces, computeStats, daysLeftUntil, toStoredStatus } from "./status";
+import { deriveStatus, sortRaces, computeStats, daysLeftUntil, toStoredStatus, STATUS_LABEL } from "./status";
 import type { Race } from "@/types/race";
 
 const now = new Date("2026-08-21T08:00:00+08:00");
@@ -117,5 +117,19 @@ describe("computeStats", () => {
     ];
     const s = computeStats(races, now);
     expect(s.open).toBe(1); expect(s.drawing).toBe(1); expect(s.countdown).toBe(1);
+  });
+});
+
+describe("STATUS_LABEL", () => {
+  it("六档展示文案与顺序：待报名 → 报名中 → 抽签中 → 待开跑 → 今日开跑 → 已完赛", () => {
+    expect(STATUS_LABEL).toEqual({
+      pending: "待报名",
+      open: "报名中",
+      drawing: "抽签中",
+      closed: "待开跑",
+      today: "今日开跑",
+      finished: "已完赛",
+    });
+    expect(Object.keys(STATUS_LABEL)).toEqual(["pending", "open", "drawing", "closed", "today", "finished"]);
   });
 });

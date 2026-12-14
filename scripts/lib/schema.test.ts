@@ -4,10 +4,16 @@ import { describe, expect, it } from "vitest";
 import { loadSchema, schemaIssues, type RaceSchema } from "./schema";
 
 const SCHEMA: RaceSchema = {
-  schemaVersion: 1,
+  schemaVersion: 4,
   required: ["id", "name", "country", "raceDate", "regStatus", "events", "category", "updatedAt"],
-  optional: ["shortName", "province", "city", "location", "regStart", "regEnd", "lotteryDate", "needLottery", "scale", "fee", "officialSite"],
-  types: { regStatus: "enum:pending,open,drawing,closed,finished", events: "string[]", category: "enum:A,B,platinum,gold,major", needLottery: "boolean" },
+  optional: ["shortName", "province", "city", "location", "regStart", "regEnd", "lotteryDate", "needLottery", "scale", "fee", "officialSite", "historicSites"],
+  types: {
+    regStatus: "enum:pending,open,drawing,closed,finished",
+    events: "string[]",
+    category: "enum:A,B,platinum,gold,elite,label,major,unknown",
+    needLottery: "boolean",
+    historicSites: "HistoricSite[]",
+  },
 };
 
 const validRace = {
@@ -34,6 +40,31 @@ describe("schemaIssues", () => {
     expect(schemaIssues([{ ...validRace, regStatus: "opened" }], SCHEMA).join()).toContain("regStatus 类型不符");
     expect(schemaIssues([{ ...validRace, events: "全程马拉松" }], SCHEMA).join()).toContain("events 类型不符");
     expect(schemaIssues([{ ...validRace, needLottery: "true" }], SCHEMA).join()).toContain("needLottery 类型不符");
+    expect(schemaIssues([{ ...validRace, category: "elite" }], SCHEMA)).toEqual([]);
+    expect(schemaIssues([{ ...validRace, category: "label" }], SCHEMA)).toEqual([]);
+  });
+
+  it("historicSites 合法条目通过（alive 可省略）", () => {
+    const race = {
+      ...validRace,
+      historicSites: [
+        { year: 2025, url: "https://example.com/marathon-2025" },
+        { year: 2024, url: "https://old.example.com", alive: false },
+      ],
+    };
+    expect(schemaIssues([race], SCHEMA)).toEqual([]);
+  });
+
+  it("historicSites 形状不合法被拦截", () => {
+    const bad = (historicSites: unknown) =>
+      schemaIssues([{ ...validRace, historicSites }], SCHEMA).join();
+    expect(bad("https://example.com")).toContain("historicSites 类型不符");
+    expect(bad([{ year: "2025", url: "https://example.com" }])).toContain("historicSites 类型不符");
+    expect(bad([{ year: 202, url: "https://example.com" }])).toContain("historicSites 类型不符");
+    expect(bad([{ year: 2025.5, url: "https://example.com" }])).toContain("historicSites 类型不符");
+    expect(bad([{ year: 2025, url: "ftp://example.com" }])).toContain("historicSites 类型不符");
+    expect(bad([{ year: 2025, url: "https://example.com", alive: "no" }])).toContain("historicSites 类型不符");
+    expect(bad([{ year: 2025, url: "https://example.com", note: "x" }])).toContain("historicSites 类型不符");
   });
 });
 
@@ -43,5 +74,13 @@ describe("真实数据与契约一致性（冒烟检查）", () => {
     const races = JSON.parse(readFileSync("data/races.json", "utf8")) as Record<string, unknown>[];
     expect(races.length).toBeGreaterThan(0);
     expect(schemaIssues(races, schema)).toEqual([]);
+  });
+
+  it("data/schema.json 为 v4：category 含 elite/label，historicSites 可选", () => {
+    const schema = loadSchema("data/schema.json");
+    expect(schema.schemaVersion).toBe(4);
+    expect(schema.optional).toContain("historicSites");
+    expect(schema.types.category).toBe("enum:A,B,platinum,gold,elite,label,major,unknown");
+    expect(schema.types.historicSites).toBe("HistoricSite[]");
   });
 });

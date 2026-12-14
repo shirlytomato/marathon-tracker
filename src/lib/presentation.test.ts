@@ -1,0 +1,124 @@
+import { describe, expect, it } from "vitest";
+import type { Race } from "@/types/race";
+import { formatFee, formatScale, historicSitesView, locationLine, lotteryRow, registrationRow } from "./presentation";
+
+const now = new Date("2026-12-13T08:00:00+08:00");
+const base: Race = {
+  id: "wuxi-marathon",
+  name: "无锡马拉松",
+  country: "中国",
+  province: "江苏",
+  city: "无锡",
+  raceDate: "2027-03-14",
+  regStart: "2026-12-08",
+  regEnd: "2026-12-31",
+  regStatus: "open",
+  events: ["全程马拉松"],
+  category: "A",
+  updatedAt: "2026-12-13T00:00:00Z",
+};
+
+describe("locationLine", () => {
+  it("国内显示 省 · 市，海外显示 国家 · 市", () => {
+    expect(locationLine(base)).toBe("江苏 · 无锡");
+    expect(locationLine({ ...base, country: "意大利", province: undefined, city: "Rome" })).toBe("意大利 · Rome");
+  });
+
+  it("city 缺失回落到省/国家，不挂待补", () => {
+    expect(locationLine({ ...base, city: undefined })).toBe("江苏");
+    expect(locationLine({ ...base, province: undefined, city: undefined })).toBe("中国");
+    expect(locationLine({ ...base, country: "意大利", province: undefined, city: undefined })).toBe("意大利");
+  });
+});
+
+describe("registrationRow", () => {
+  it("报名中：区间 + 剩 N 天", () => {
+    expect(registrationRow(base, now)).toBe("12-08 – 12-31 · 剩 18 天");
+  });
+
+  it("报名中截止当天：今天截止", () => {
+    expect(registrationRow(base, new Date("2026-12-31T08:00:00+08:00"))).toBe("12-08 – 12-31 · 今天截止");
+  });
+
+  it("待报名：有窗口显示区间，未公布显示待官方公告", () => {
+    expect(registrationRow(base, new Date("2026-12-01T08:00:00+08:00"))).toBe("12-08 – 12-31");
+    expect(registrationRow({ ...base, regStart: undefined, regEnd: undefined, regStatus: "pending" }, now)).toBe("待官方公告");
+  });
+
+  it("待开跑/已截止：区间 + 已截止；跨年区间补年份", () => {
+    expect(registrationRow(base, new Date("2027-01-05T08:00:00+08:00"))).toBe("12-08 – 12-31 已截止");
+    expect(registrationRow({ ...base, regStart: "2026-12-20", regEnd: "2027-01-10" }, new Date("2026-12-25T08:00:00+08:00")))
+      .toBe("2026-12-20 – 2027-01-10 · 剩 16 天");
+  });
+
+  it("只有单端日期也能读出窗口", () => {
+    expect(registrationRow({ ...base, regStart: undefined }, now)).toBe("截止 12-31 · 剩 18 天");
+    expect(registrationRow({ ...base, regEnd: undefined }, now)).toBe("开报 12-08 · 报名中");
+    expect(registrationRow({ ...base, regStart: undefined, regEnd: undefined, regStatus: "closed" }, now)).toBe("已截止");
+  });
+});
+
+describe("lotteryRow", () => {
+  it("有抽签日期显示日期", () => {
+    expect(lotteryRow({ ...base, lotteryDate: "2027-01-15" })).toBe("01-15");
+  });
+  it("明确无需抽签显示无需抽签", () => {
+    expect(lotteryRow({ ...base, needLottery: false })).toBe("无需抽签");
+  });
+  it("其余显示待官方公告", () => {
+    expect(lotteryRow(base)).toBe("待官方公告");
+    expect(lotteryRow({ ...base, needLottery: true })).toBe("待官方公告");
+  });
+});
+
+describe("事实行缺值口径", () => {
+  it("规模与报名费有值用值，缺值显示待补", () => {
+    expect(formatScale({ ...base, scale: " 3.5 万人 " })).toBe("3.5 万人");
+    expect(formatFee({ ...base, fee: "200 元" })).toBe("200 元");
+    expect(formatScale(base)).toBe("待补");
+    expect(formatFee(base)).toBe("待补");
+  });
+});
+
+describe("historicSitesView", () => {
+  it("按年份倒序；与官网同域（www 视作同域）标记 sameSite", () => {
+    const view = historicSitesView({
+      ...base,
+      officialSite: "https://www.wuxi.example.org/2027",
+      historicSites: [
+        { year: 2025, url: "https://www.wuxi.example.org/2025" },
+        { year: 2026, url: "https://wuxi.example.org/2026" },
+      ],
+    });
+    expect(view.sites.map(s => s.year)).toEqual([2026, 2025]);
+    expect(view.sites.every(s => s.sameSite && s.alive)).toBe(true);
+    expect(view.sites[0].label).toBe("2026 版");
+    expect(view.allSameSite).toBe(true);
+  });
+
+  it("混合域名与失效旧站：失效标已失效，allSameSite=false", () => {
+    const view = historicSitesView({
+      ...base,
+      officialSite: "https://new.example.com/",
+      historicSites: [
+        { year: 2025, url: "https://new.example.com/2025" },
+        { year: 2024, url: "https://old.example.com/", alive: false },
+        { year: 2023, url: "https://other.example.com/" },
+      ],
+    });
+    expect(view.allSameSite).toBe(false);
+    expect(view.sites.map(s => s.label)).toEqual(["2025 版", "2024 版（已失效）", "2023 版"]);
+    expect(view.sites.map(s => s.sameSite)).toEqual([true, false, false]);
+    expect(view.sites.map(s => s.alive)).toEqual([true, false, true]);
+  });
+
+  it("无历年官网返回空；无当前官网时不算同站", () => {
+    expect(historicSitesView(base)).toEqual({ allSameSite: false, sites: [] });
+    const view = historicSitesView({
+      ...base,
+      historicSites: [{ year: 2025, url: "https://old.example.com/" }],
+    });
+    expect(view.allSameSite).toBe(false);
+    expect(view.sites[0].sameSite).toBe(false);
+  });
+});

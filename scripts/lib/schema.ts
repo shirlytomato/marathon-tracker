@@ -4,7 +4,7 @@
 //   - schema 文件缺失/损坏 → 硬错误（不安全路径必须被拦截，不允许"没有契约就放行"）
 //   - 记录出现契约外字段 → 硬错误（防止 AI/代码写入无人消费的脏字段）
 //   - 必填字段缺失、类型不符 → 硬错误（防止新版本代码读取旧数据时静默丢字段）
-import { validSources, validChannels } from "../../src/lib/evidence";
+import { validSources, validChannels, validHistoricSites } from "../../src/lib/evidence";
 import { readFileSync } from "fs";
 
 export interface RaceSchema {
@@ -27,6 +27,7 @@ export function loadSchema(path: string = SCHEMA_PATH): RaceSchema {
 function typeOk(value: unknown, spec: string): boolean {
   if (spec === "RaceSource[]") return validSources(value);
   if (spec === "RegistrationChannel[]") return validChannels(value);
+  if (spec === "HistoricSite[]") return validHistoricSites(value);
   if (spec.startsWith("enum:")) return typeof value === "string" && spec.slice(5).split(",").includes(value);
   if (spec === "string[]") return Array.isArray(value) && value.every(v => typeof v === "string");
   if (spec === "boolean") return typeof value === "boolean";
