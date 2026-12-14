@@ -3240,7 +3240,7 @@
       "全程马拉松"
     ],
     "category": "major",
-    "officialSite": "https://londonmarathon.com",
+    "officialSite": "https://www.londonmarathonevents.co.uk/london-marathon",
     "updatedAt": "2026-11-30T02:01:33.495Z",
     "lotteryDate": "2026-07-09",
     "sources": [
@@ -3345,7 +3345,7 @@
       "半程马拉松"
     ],
     "category": "platinum",
-    "officialSite": "https://www.nnmarathonrotterdam.org",
+    "officialSite": "https://www.nnmarathonrotterdam.nl",
     "updatedAt": "2026-11-22T02:03:24.791Z"
   },
   {
@@ -3381,6 +3381,7 @@
       "全程马拉松"
     ],
     "category": "platinum",
+    "officialSite": "https://www.osaka-marathon.jp",
     "updatedAt": "2026-10-08T23:37:44.041Z"
   },
   {
@@ -5254,7 +5255,7 @@
     ],
     "scale": "40000人",
     "category": "platinum",
-    "officialSite": "https://seoulmarathon.org",
+    "officialSite": "https://seoul-marathon.com",
     "updatedAt": "2026-08-24T10:30:00+08:00"
   },
   {
@@ -5343,6 +5344,7 @@
       "全程马拉松"
     ],
     "category": "platinum",
+    "officialSite": "https://womens-marathon.nagoya",
     "updatedAt": "2026-12-13T14:13:19.201Z"
   },
   {
@@ -5502,6 +5504,7 @@
       "10公里"
     ],
     "category": "platinum",
+    "officialSite": "https://seoul-marathon.com",
     "updatedAt": "2026-11-30T02:06:51.302Z",
     "regEnd": "2026-11-30",
     "registrationChannels": [
