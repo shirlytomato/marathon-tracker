@@ -3298,7 +3298,7 @@
     ],
     "category": "platinum",
     "officialSite": "https://dubaimarathon.org/",
-    "updatedAt": "2026-12-13T13:21:44.266Z",
+    "updatedAt": "2026-12-16T13:51:53.619Z",
     "sources": [
       {
         "url": "https://dubaimarathon.ae/",
@@ -3376,12 +3376,12 @@
     "country": "日本",
     "city": "大阪",
     "raceDate": "2027-01-31",
-    "regStatus": "pending",
+    "regStatus": "closed",
     "events": [
       "全程马拉松"
     ],
     "category": "platinum",
-    "updatedAt": "2026-10-08T23:37:44.041Z"
+    "updatedAt": "2026-12-16T13:52:16.193Z"
   },
   {
     "id": "乌鲁木齐马拉松",
@@ -5114,7 +5114,7 @@
       "全程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-13T13:23:11.476Z",
+    "updatedAt": "2026-12-16T13:53:21.683Z",
     "officialSite": "https://sanya-marathon.irunner.mobi/"
   },
   {
@@ -5123,12 +5123,12 @@
     "country": "中国",
     "province": "福建",
     "raceDate": "2026-12-20",
-    "regStatus": "pending",
+    "regStatus": "closed",
     "events": [
       "全程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-13T13:28:01.123Z",
+    "updatedAt": "2026-12-16T13:53:47.685Z",
     "sources": [
       {
         "url": "https://view.inews.qq.com/a/LNK2026110636849600/",
@@ -5136,7 +5136,9 @@
         "observedAt": "2026-12-13T13:28:01.123Z",
         "verifiedAt": "2026-12-13T13:28:01.123Z"
       }
-    ]
+    ],
+    "regStart": "2026-11-06",
+    "regEnd": "2026-11-13"
   },
   {
     "id": "横琴马拉松",
