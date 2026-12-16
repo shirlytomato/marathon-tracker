@@ -8,6 +8,7 @@
 #
 # --scheduled 供 LaunchAgent 使用（scripts/run.pbrun.update-3day.plist）：
 # 每天 10:00 触发 + 每次登录补跑；距上次成功不满 68 小时就秒退，不花 token。
+# 「上次成功」以数据真的推上 GitHub 为准：判断间隔前先补推上一轮的欠账（见下方交付闸门）。
 # 手动触发不带这个参数，永远立刻跑。
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -94,6 +95,33 @@ wait_for_network() {
   trap release_lock EXIT
 
   if [ "$SCHEDULED" = "1" ]; then
+    # ── 交付闸门：没推上 GitHub 的"成功"不算成功 ──────────────────────
+    # lastSuccessfulRun 是 update-status.ts 在复查跑完那一刻盖的章，而 push 是之后的最后一步。
+    # 2026-12-13 实测：日志已经打印「✗ 推送失败，数据只落在本机」，12-14/15/16 三天的定时触发
+    # 却连续被判「距上次成功不足 68 小时」跳过 —— 线上停更 3 天、本机日志一片绿灯，
+    # 而且恢复路径是等满 68 小时重跑一整个复查（再花一次 token），而不是把欠的那次推送补上。
+    # 所以把补推放在间隔判断之前：
+    #   本机 main 领先远端 → 补推。推成 = 上一轮真正交付了，本轮照常判断间隔（多半直接跳过，不重花 token）；
+    #   推不成 = 那个章不可信，本次不许跳过，完整跑一轮让末尾的 push 再试一次。
+    # fetch 失败不算错：上一轮没推成时 origin/main 这个引用本就停在旧位置，
+    # 拿它比对恰好得出「本机领先」，正是这里要的效果。
+    # 先用 8 秒探活兜住 github.com：断网时 git push 不会快速失败，实测能挂到
+    # curl 28「Failed to connect ... after 942739 ms」（15 分钟），绝不能让它卡在这里。
+    # 探不通就本轮不补推（PUSH_PENDING 保持 0，行为与改动前一致），交给下一次触发再补。
+    PUSH_PENDING=0
+    if curl -s -o /dev/null --max-time 8 https://github.com/ 2>/dev/null; then
+      git fetch -q origin main 2>/dev/null || true
+      AHEAD=$(git rev-list --count origin/main..main 2>/dev/null || echo 0)
+      if [ "$AHEAD" -gt 0 ] 2>/dev/null; then
+        if git push -q origin main; then
+          echo "↻ 补推上一轮数据成功（本机曾领先 $AHEAD 个提交）"
+        else
+          PUSH_PENDING=1
+          echo "⚠ 补推失败（本机仍领先 $AHEAD 个提交），lastSuccessfulRun 不可信，本次不跳过"
+        fi
+      fi
+    fi
+
     AGE_H=$(node -e '
       const fs = require("fs");
       try {
@@ -104,11 +132,15 @@ wait_for_network() {
       } catch { process.exit(2); }
     ' 2>/dev/null || true)
     AGE_INT="${AGE_H%.*}"
-    if [ -n "$AGE_INT" ] && [ "$AGE_INT" -lt "$MIN_INTERVAL_H" ]; then
+    if [ -n "$AGE_INT" ] && [ "$AGE_INT" -lt "$MIN_INTERVAL_H" ] && [ "$PUSH_PENDING" = "0" ]; then
       echo "↷ 定时检查：距上次成功 ${AGE_H} 小时（不足 ${MIN_INTERVAL_H} 小时），本次跳过"
       exit 0
     fi
-    echo "⏰ 定时检查：距上次成功 ${AGE_H:-未知} 小时，开始更新"
+    if [ "$PUSH_PENDING" = "1" ]; then
+      echo "⏰ 距上次成功 ${AGE_H:-未知} 小时，但上一轮数据还没交付，强制跑一轮补推送"
+    else
+      echo "⏰ 定时检查：距上次成功 ${AGE_H:-未知} 小时，开始更新"
+    fi
     wait_for_network || fail "网络未就绪（已等 5 分钟），本次不跑，等下次触发"
   fi
 
