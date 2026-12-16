@@ -2796,7 +2796,8 @@
     "regStart": "2026-09-15",
     "regEnd": "2026-09-30",
     "scale": "12000人",
-    "fee": "马拉松150元/半程100元",
+    "feeFull": "150元",
+    "feeHalf": "100元",
     "location": "浙江省台州市椒江区台州体育中心",
     "needLottery": false,
     "officialSite": "https://tz.zjim.org/",
@@ -2917,7 +2918,7 @@
     "regStart": "2026-09-01",
     "officialSite": "https://www.guolongsports.com/event?id=886743&mid=49897",
     "scale": "4000人",
-    "fee": "150元",
+    "feeHalf": "150元",
     "location": "上海市金山区廊下镇·浙江省平湖市广陈镇",
     "needLottery": false,
     "registrationChannels": [
@@ -2951,7 +2952,7 @@
     "lotteryDate": "2026-09-28",
     "needLottery": true,
     "scale": "8000人",
-    "fee": "120元",
+    "feeHalf": "120元",
     "location": "上海市宝山区",
     "sources": [
       {
@@ -3116,7 +3117,6 @@
     "location": "霍普金顿（起点）",
     "regStatus": "finished",
     "needLottery": false,
-    "fee": "需达到 BQ 资格成绩",
     "events": [
       "全程马拉松"
     ],
@@ -4254,7 +4254,8 @@
     "lotteryDate": "2026-09-20",
     "needLottery": true,
     "scale": "12000人",
-    "fee": "全程马拉松120元、半程马拉松100元",
+    "feeFull": "120元",
+    "feeHalf": "100元",
     "sources": [
       {
         "url": "https://heilianapp.com/events/11365",
@@ -4352,7 +4353,8 @@
     "updatedAt": "2026-11-02T06:34:58.995Z",
     "regStart": "2026-09-29",
     "scale": "10000人",
-    "fee": "马拉松180元/半程150元",
+    "feeFull": "180元",
+    "feeHalf": "150元",
     "location": "璧山区人民广场",
     "needLottery": false,
     "sources": [
@@ -4486,7 +4488,7 @@
     "regStart": "2026-09-10",
     "regEnd": "2026-10-31",
     "scale": "5000人",
-    "fee": "138元",
+    "feeHalf": "138元",
     "location": "福建省龙岩市永定区土楼风情街",
     "needLottery": false,
     "sources": [
@@ -4841,7 +4843,8 @@
     "updatedAt": "2026-11-13T11:17:01.948Z",
     "regStart": "2026-10-15",
     "scale": "8000人",
-    "fee": "马拉松150元/半程120元",
+    "feeFull": "150元",
+    "feeHalf": "120元",
     "location": "重庆市忠县忠义广场",
     "needLottery": false,
     "sources": [
@@ -4897,7 +4900,8 @@
     "regStart": "2026-09-30",
     "regEnd": "2026-11-20",
     "scale": "12000人",
-    "fee": "马拉松168元/半程139元",
+    "feeFull": "168元",
+    "feeHalf": "139元",
     "location": "福建省宁德市",
     "needLottery": false,
     "sources": [
@@ -5034,7 +5038,8 @@
     "regStart": "2026-09-16",
     "regEnd": "2026-11-12",
     "scale": "11000人",
-    "fee": "全程马拉松180元/人、半程马拉松160元/人",
+    "feeFull": "180元/人",
+    "feeHalf": "160元/人",
     "sources": [
       {
         "url": "https://heilianapp.com/events/89955",
@@ -5290,7 +5295,7 @@
       "半程马拉松"
     ],
     "scale": "4000人",
-    "fee": "120元",
+    "feeHalf": "120元",
     "category": "B",
     "updatedAt": "2026-09-08T01:24:51.553Z"
   },
@@ -5309,7 +5314,7 @@
       "半程马拉松"
     ],
     "scale": "4000人",
-    "fee": "120元",
+    "feeHalf": "120元",
     "category": "B",
     "updatedAt": "2026-09-08T01:24:54.823Z"
   },

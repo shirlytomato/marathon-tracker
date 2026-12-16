@@ -1,6 +1,6 @@
 import type { Race } from "@/types/race";
 import { withGeneralRegistration, deriveStatus, daysLeftUntil } from "@/lib/status";
-import { formatFee, formatScale, locationLine, lotteryRow, registrationRow } from "@/lib/presentation";
+import { formatFee, formatScale, locationLine, lotteryRow, registrationRow, TBD } from "@/lib/presentation";
 import type { RaceTab } from "@/lib/categories";
 import { LevelBadge, StatusBadge } from "./Badge";
 import RaceDetails from "./RaceDetails";
@@ -16,7 +16,7 @@ export default function RaceCard({ race: input, now, tab }: { race: Race; now: D
   const scaleValue = formatScale(race);
   const feeValue = formatFee(race);
   const scaleKnown = !!race.scale?.trim();
-  const feeKnown = !!race.fee?.trim();
+  const feeKnown = feeValue !== null && feeValue !== TBD;
   const bothMissing = !!scaleValue && !!feeValue && !scaleKnown && !feeKnown;
 
   return (

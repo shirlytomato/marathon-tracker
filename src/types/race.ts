@@ -25,7 +25,9 @@ export interface Race {
   needLottery?: boolean;
   scale?: string;          // 参赛规模，如 "30000人"
   events: string[];        // ["全程马拉松","半程马拉松"]
-  fee?: string;            // 费用说明
+  feeFull?: string;        // 全程马拉松报名费
+  feeHalf?: string;        // 半程马拉松报名费
+  feeNote?: string;        // 其他项目 / 公益名额等费用备注
   category: RaceCategory;
   officialSite?: string;
   historicSites?: HistoricSite[];

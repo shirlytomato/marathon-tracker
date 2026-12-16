@@ -74,9 +74,32 @@ describe("lotteryRow", () => {
 describe("事实行缺值口径", () => {
   it("规模与报名费有值用值，缺值显示待补", () => {
     expect(formatScale({ ...base, scale: " 3.5 万人 " })).toBe("3.5 万人");
-    expect(formatFee({ ...base, fee: "200 元" })).toBe("200 元");
+    expect(formatFee({ ...base, feeFull: "200 元" })).toBe("全马 200 元");
     expect(formatScale(base)).toBe("待补");
     expect(formatFee(base)).toBe("待补");
+  });
+
+  it("全程/半程费用分项展示，缺一项该项待补", () => {
+    const both: Race = { ...base, events: ["全程马拉松", "半程马拉松"] };
+    expect(formatFee({ ...both, feeFull: "150元", feeHalf: "100元" })).toBe("全马 150元 · 半马 100元");
+    expect(formatFee({ ...both, feeFull: "150元" })).toBe("全马 150元 · 半马 待补");
+    expect(formatFee({ ...both, feeHalf: "100元" })).toBe("全马 待补 · 半马 100元");
+    expect(formatFee({ ...both, feeFull: " ", feeHalf: "" })).toBe("待补");
+  });
+
+  it("只办半程的赛事只显示半马费用", () => {
+    const half: Race = { ...base, events: ["半程马拉松"] };
+    expect(formatFee({ ...half, feeHalf: "120元" })).toBe("半马 120元");
+    expect(formatFee(half)).toBe("待补");
+    expect(formatFee({ ...half, feeFull: "200元" })).toBe("待补");
+  });
+
+  it("全/半费用都没填或非全半项目时，回落到费用备注", () => {
+    const other: Race = { ...base, events: ["10公里"] };
+    expect(formatFee({ ...other, feeNote: "50 元" })).toBe("50 元");
+    expect(formatFee(other)).toBe("待补");
+    expect(formatFee({ ...base, feeNote: "公益名额 5000 元" })).toBe("公益名额 5000 元");
+    expect(formatFee({ ...base, events: ["全程马拉松", "半程马拉松"], feeNote: "公益名额 5000 元" })).toBe("公益名额 5000 元");
   });
 });
 
@@ -152,8 +175,14 @@ describe("详情折叠补充文案", () => {
     expect(requirementsText(race)).toBe("全马需完赛证明；需持有效签证");
   });
 
-  it("项目 / 费用行拼接项目与费用，缺费用只留项目", () => {
-    expect(eventFeeLine({ ...base, events: ["全程马拉松", "半程马拉松"], fee: "全马 200 元 · 半马 150 元" })).toBe("全程马拉松 / 半程马拉松 · 全马 200 元 · 半马 150 元");
-    expect(eventFeeLine({ ...base, events: ["全程马拉松"], fee: "  " })).toBe("全程马拉松");
+  it("项目 / 费用行拼接项目与全程/半程费用，缺费用只留项目", () => {
+    expect(eventFeeLine({ ...base, events: ["全程马拉松", "半程马拉松"], feeFull: "200 元", feeHalf: "150 元" })).toBe("全程马拉松 / 半程马拉松 · 全马 200 元 · 半马 150 元");
+    expect(eventFeeLine({ ...base, events: ["全程马拉松"], feeFull: "  " })).toBe("全程马拉松");
+  });
+
+  it("项目 / 费用行只列已填费用，费用备注接在末尾", () => {
+    expect(eventFeeLine({ ...base, events: ["全程马拉松", "半程马拉松"], feeFull: "200 元" })).toBe("全程马拉松 / 半程马拉松 · 全马 200 元");
+    expect(eventFeeLine({ ...base, events: ["全程马拉松", "10公里"], feeFull: "USD 150", feeNote: "10km USD 100" })).toBe("全程马拉松 / 10公里 · 全马 USD 150 · 10km USD 100");
+    expect(eventFeeLine({ ...base, events: ["10公里"], feeNote: "50 元" })).toBe("10公里 · 50 元");
   });
 });

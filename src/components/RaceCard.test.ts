@@ -73,12 +73,20 @@ describe("RaceCard 三行时间表", () => {
 });
 
 describe("RaceCard 事实行与详情", () => {
-  it("规模与报名费固定卡面展示", () => {
-    const html = render({ ...base, scale: "3.5 万人", fee: "200 元" });
+  it("规模与报名费（全程/半程分项）固定卡面展示", () => {
+    const html = render({ ...base, scale: "3.5 万人", feeFull: "200 元", feeHalf: "150 元" });
     expect(html).toContain("赛事规模");
     expect(html).toContain("3.5 万人");
     expect(html).toContain("报名费");
-    expect(html).toContain("200 元");
+    expect(html).toContain("全马 200 元");
+    expect(html).toContain("半马 150 元");
+  });
+
+  it("只填了一项费用时该项照常、另一项待补", () => {
+    const html = render({ ...base, scale: "3.5 万人", feeFull: "200 元" });
+    expect(html).toContain("全马 200 元");
+    expect(html).toContain("半马 待补");
+    expect(html).toContain("font-semibold");
   });
 
   it("缺一项时该项灰显示待补，另一项照常", () => {

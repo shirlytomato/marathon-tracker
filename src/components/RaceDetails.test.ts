@@ -5,7 +5,7 @@ import RaceDetails from "./RaceDetails";
 import type { Race } from "@/types/race";
 vi.mock("../../data/pending-reviews.json", () => ({ default: [] }));
 const now = new Date("2026-12-14T04:00:00+08:00");
-const base: Race = { id: "demo", name: "测试赛事", country: "中国", province: "浙江省", city: "杭州市", raceDate: "2027-03-14", events: ["全程马拉松", "半程马拉松"], category: "gold", regStatus: "open", fee: "马拉松168元", updatedAt: "2026-12-13T16:30:00+08:00" };
+const base: Race = { id: "demo", name: "测试赛事", country: "中国", province: "浙江省", city: "杭州市", raceDate: "2027-03-14", events: ["全程马拉松", "半程马拉松"], category: "gold", regStatus: "open", feeFull: "168元", feeHalf: "139元", updatedAt: "2026-12-13T16:30:00+08:00" };
 const render = (race: Race) => renderToStaticMarkup(createElement(RaceDetails, { race, now }));
 
 describe("RaceDetails 链接区", () => {
@@ -61,10 +61,13 @@ describe("RaceDetails 链接区", () => {
 });
 
 describe("RaceDetails 事实与来源", () => {
-  it("有项目/费用时拼接成一行，无费用时只留项目", () => {
+  it("有项目/全程半程费用时拼接成一行，无费用时只留项目，费用备注接末尾", () => {
     expect(render(base)).toContain("项目 / 费用");
-    expect(render(base)).toContain("全程马拉松 / 半程马拉松 · 马拉松168元");
-    expect(render({ ...base, fee: undefined })).toContain("全程马拉松 / 半程马拉松");
+    expect(render(base)).toContain("全程马拉松 / 半程马拉松 · 全马 168元 · 半马 139元");
+    const noFee = render({ ...base, feeFull: undefined, feeHalf: undefined });
+    expect(noFee).toContain("全程马拉松 / 半程马拉松");
+    expect(noFee).not.toContain("全马");
+    expect(render({ ...base, feeFull: undefined, feeHalf: undefined, feeNote: "公益名额 5000 元" })).toContain("全程马拉松 / 半程马拉松 · 公益名额 5000 元");
   });
 
   it("报名门槛汇总通道要求，无要求时显示待补", () => {

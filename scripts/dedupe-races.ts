@@ -17,7 +17,7 @@ const PATH = "data/races.json";
 // 冲突字段取值：等级取更高（种子侧多为人工核实），状态取更靠后（不可逆）
 const CAT_RANK: Record<string, number> = { B: 0, A: 1, platinum: 2, gold: 3, major: 4 };
 const STATUS_RANK: Record<string, number> = { pending: 0, open: 1, drawing: 2, closed: 3, finished: 4 };
-const TEXT_FIELDS = ["province", "city", "location", "regStart", "regEnd", "lotteryDate", "scale", "fee", "officialSite"] as const;
+const TEXT_FIELDS = ["province", "city", "location", "regStart", "regEnd", "lotteryDate", "scale", "feeFull", "feeHalf", "feeNote", "officialSite"] as const;
 
 // 去掉冠名年份前缀，保留赞助商与括号部分（官方全称）
 const stripYear = (s: string) => s.replace(/^\s*20\d{2}\s*/, "").trim();
@@ -48,7 +48,7 @@ for (const r of races) {
   const before = JSON.stringify(r);
   r.province = cleanRegion(r.province);
   r.city = cleanRegion(r.city, "city");
-  for (const f of ["regStart", "regEnd", "lotteryDate", "scale", "fee", "location", "officialSite"] as const) {
+  for (const f of ["regStart", "regEnd", "lotteryDate", "scale", "feeFull", "feeHalf", "feeNote", "location", "officialSite"] as const) {
     r[f] = cleanText(r[f]);
   }
   r.events = cleanEvents(r.events);

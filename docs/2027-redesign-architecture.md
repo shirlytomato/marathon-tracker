@@ -9,7 +9,7 @@
 做：
 1. 2027 赛季页按 v18 草图重构：国内 / 海外两个 tab；状态卡（报名中 / 抽签中常驻，今日开跑条件显示）；五筛（地区 / 状态六档 / 项目三类 / 级别按 tab 分档 / 月份）+ 保留关键词搜索；月份分组卡片；卡片三行时间表、事实行（规模 / 费用）、详情折叠。
 2. 展示层口径统一：状态六档改名（待开放→待报名、已截止→待开跑、已结束→已完赛）；国内级别六档互斥（白金标 > 金标 > 精英标 > 普通标牌 > A 级 > B 级）；海外两档互斥（大满贯 / 白金标·非大满贯）。
-3. 数据契约 v3 → v4：`category` 枚举补 `elite`、`label`；新增可选字段 `historicSites`（历年官网，按年份标注）。
+3. 数据契约 v3 → v4 → v5：v4 `category` 枚举补 `elite`、`label`；新增可选字段 `historicSites`（历年官网，按年份标注）；12-16 v5 报名费拆分：`fee` 换为 `feeFull`（全程报名费）、`feeHalf`（半程报名费）、`feeNote`（其他项目/公益名额备注）。
 4. 2027 数据入库（国际 17 场 + 国内已公布场次，12/28–12/31 窗口；田协目录发布后 1 个月内补对账）。
 5. 调度器三层改造（**前置条件：她点头通过规则表**；不通过则不随 1/1 上线，退回春季小版本）。
 
@@ -18,18 +18,23 @@
 - 不把旧年份官方徽章改数字当 2027 用：2027 正式徽章/logo 未发布前用中性占位（文字徽章 + 统一样式），`badges/` 资产位留好，官方版到位后整张替换（春季小版本）。
 - 不动现有站点线上行为（发版前一切改动留本机分支）。
 
-## 2. 数据契约（schema v3 → v4）
+## 2. 数据契约（schema v3 → v4 → v5）
 
-改 `data/schema.json` 并 bump `schemaVersion: 4`，同步 `scripts/lib/schema.ts`、`scripts/verify-data.ts` 及测试：
+改 `data/schema.json` 并 bump `schemaVersion: 4`（12-16 再 bump 到 `5`），同步 `scripts/lib/schema.ts`、`scripts/verify-data.ts` 及测试：
 
 | 字段 | 变化 | 约束 |
 | --- | --- | --- |
 | `category` | 枚举加 `elite`、`label` | `enum:A,B,platinum,gold,elite,label,major,unknown`；单值即「最高头衔」，互斥靠单值天然成立 |
 | `historicSites` | 新增可选 | `{ year: number; url: string; alive?: boolean }[]`；url 必须 `https?://`（与 officialSite 同一道站规）；年份四位；仅人工/采集表核验后写入，AI 不得自行编造；`alive=false` 时卡片灰显划掉标「已失效」 |
+| `feeFull` | 新增可选（v5，替代 `fee`） | 全程马拉松报名费，官方公告原值文本；费用仍人工填写，AI 复查不自动写 |
+| `feeHalf` | 新增可选（v5） | 半程马拉松报名费，同上 |
+| `feeNote` | 新增可选（v5，原 `fee` 承接） | 其他项目（10km 等）/公益名额/缴费备注；无全/半费用时卡片回落显示这一项 |
 
 说明：
-- 规模 `scale`、报名费 `fee`、城市 `city`/`province`、项目 `events`、`sources`、`registrationChannels` 全部复用 v3 现有字段，**不需要改契约**。
-- `fee` 用自由文本承接「全马 200 元 · 半马 150 元（以规程为准）」这类分项差异；折叠里「项目 / 费用分项差异」行去留待她拍板（待拍板 #2），保留时只做展示、不加字段。
+- 规模 `scale`、城市 `city`/`province`、项目 `events`、`sources`、`registrationChannels` 全部复用 v3 现有字段。
+- 旧 `fee` 字段已删除，残留即被 `verify-data` 拦截（契约外字段）；存量 12 条已迁移，波士顿「需达到 BQ 资格成绩」不是费用、直接去掉。
+- 卡片按 `events` 动态显示「全马 X · 半马 Y」（缺失项显示「待补」；全/半都无值回落 `feeNote`）；详情折叠「项目 / 费用」行只列已填分项 + 备注。
+- 采集表 `docs/2027赛事数据收集表.xlsx` 4 个数据 sheet 的「报名费」列已拆为「报名费（全程）/ 报名费（半程）/ 报名费备注」三列。
 - 报名门槛从 `registrationChannels[].requirements` 汇总展示；无则显示「待补」，不新增字段。
 - 存量 331 条：`A/B/platinum/gold/major/unknown` 全部合法，无需批量迁移。`elite`/`label` 存量回填按世界田联赛季末名单人工核验后入库（不按往年经验猜）；2027 名单分批次公布，未公布前保持 `A`（国内）/ `unknown`（国际，按收录范围实际不会入）。
 - 校验口径不变：`findDuplicate` 同场判定、官网 HTTP 实测（`scripts/lib/site-reach.ts` 唯一实现）、`verify-data` 硬拦截。
@@ -37,14 +42,14 @@
 ## 3. 分层与模块地图
 
 ```
-data/races.json + data/schema.json (v4)
+data/races.json + data/schema.json (v5)
   │  scripts/verify-data.ts、scripts/lib/{schema,validation,site-reach}.ts
   ▼ 静态构建（src/app/page.tsx → loadRaces()）
 src/lib/（纯函数，全量单测）
   ├─ status.ts        deriveStatus / withGeneralRegistration / computeStats（保留）
   │                   ＋ 展示文案映射 STATUS_LABEL（待报名/报名中/抽签中/待开跑/今日开跑/已完赛）
   ├─ categories.ts    【新】级别六档/两档：顺序、文案、筛选匹配、徽章元数据（含占位/官方资产位）
-  ├─ presentation.ts  【新】卡片文案：地点行、报名/抽签/比赛三行、规模/费用缺值「待补」、历年官网「与官网同站/已失效」
+  ├─ presentation.ts  【新】卡片文案：地点行、报名/抽签/比赛三行、规模缺值「待补」、费用按全马/半马分项、历年官网「与官网同站/已失效」
   ├─ filters.ts       加 level 维度；六档状态值；URL 序列化保持兼容
   ├─ schedule.ts      调度（改版唯一非展示改动，待规则表点头后动）
   └─ freshness.ts / evidence.ts / races.ts / intl-scope.ts（复用）
@@ -102,7 +107,7 @@ src/components/
 4. 事实行：赛事规模 · 报名费，固定卡面不折叠；缺值显示灰「待补」（待拍板 #3，推荐默认；若拍板隐藏只需改 `presentation.ts` 一个开关）。
 5. 详情 ▾（原生 `<details>`，无 JS 状态）：
    - 链接区：当前官网 ↗（已核验时间）+ 历年官网（按年份；同域写「历年与官网同站」；失效灰显划掉标「已失效」）；
-   - 项目 / 费用分项（待拍板 #2，去留开关）；
+   - 项目 / 费用分项（全马/半马分项 + 备注；`SHOW_DETAIL_FACTS` 开关，原待拍板 #2 已由费用拆分落地覆盖）；
    - 报名门槛（汇总 channels requirements）；
    - 来源与报名通道（复用 RaceEvidence）+ 记录更新时间。
 
@@ -110,10 +115,10 @@ src/components/
 - 筛选项收进「筛选 (N)」折叠（沿用现有模式）；事实行可换行；两项都缺时一行灰字「规模 / 费用待补」，不撑高卡片。
 
 ## 5. 数据入库与校验（12/28–12/31 窗口）
-- 国际 17 场按 `docs/2027-intl-todos.md` D 节：已稳 6 场补录（波士顿、柏林、芝加哥、悉尼、开普敦、瓦伦西亚）；核验后 3 场（纽约、首尔、瓜达拉哈拉）；上海按最终身份；逐条过 `findDuplicate` + schema v4 + `verify-data`；xlsx 与 races.json 双向一致。
+- 国际 17 场按 `docs/2027-intl-todos.md` D 节：已稳 6 场补录（波士顿、柏林、芝加哥、悉尼、开普敦、瓦伦西亚）；核验后 3 场（纽约、首尔、瓜达拉哈拉）；上海按最终身份；逐条过 `findDuplicate` + schema v5 + `verify-data`；xlsx 与 races.json 双向一致。
 - 国内：田协 2027 目录发布（12 月底~1 月）后启动 235 场底表对账，1 月内定稿；上线当天用已公布场次顶着。
 - 采集表新增「历年官网（按年份标注）」列 → 入库为 `historicSites`；逐条实测可达。
-- `verify-data.ts` 增加：`category` 新枚举、`historicSites` 形状与 URL 实测（`raceDate` ≥ 东八区今天才测，沿用现口径）；`scripts/lib/schema.test.ts` 补 v4 契约用例。
+- `verify-data.ts` 增加：`category` 新枚举、`historicSites` 形状与 URL 实测（`raceDate` ≥ 东八区今天才测，沿用现口径）；`scripts/lib/schema.test.ts` 补 v4（v5 已含费用拆分）契约用例。
 
 ## 6. 调度器改造（单独成线，前置：规则表点头）
 按 `docs/2027-update-schedule-rules.md`：
@@ -124,7 +129,7 @@ src/components/
 - 数据结构零改动（schema 不改，schemaVersion 不因此 bump）；异常就退回春季小版本，不阻塞 1/1 上线。
 
 ## 7. 测试与验收
-- 单测：`categories.test.ts`（六档顺序/互斥/海外映射/unknown）、`presentation.test.ts`（三行文案、待补、同站/失效）、`filters.test.ts`（level、项目归类、URL 编解码兼容）、`status.test.ts`（六档文案、today）、`schedule.test.ts`（新规则加用例，若上线）、`scripts/lib/schema.test.ts`（v4）。
+- 单测：`categories.test.ts`（六档顺序/互斥/海外映射/unknown）、`presentation.test.ts`（三行文案、待补、同站/失效）、`filters.test.ts`（level、项目归类、URL 编解码兼容）、`status.test.ts`（六档文案、today）、`schedule.test.ts`（新规则加用例，若上线）、`scripts/lib/schema.test.ts`（v4/v5）。
 - 组件测试：RaceCard（徽章/事实行/折叠）、Badge、FilterBar（级别随 tab 切换、移动折叠）。
 - 门禁：`npm run lint` / `typecheck` / `test` / `build` + `verify-data`；本地 `npm run dev` 走通桌面 1440 与 390 移动端：筛选联动、状态卡点击、今日开跑置顶、零点后日期、空态。
 - 发版前：17 场逐条对官网终检、xlsx ↔ races.json 双向一致、CI 四项全绿、预发布冒烟。
@@ -139,7 +144,7 @@ src/components/
 
 ## 9. 待拍板 / 外部依赖（不阻塞骨架）
 1. 调度规则表（`docs/2027-update-schedule-rules.md`）——点头才动第 6 节代码。
-2. 折叠里「项目 / 费用」分项差异行：去还是留（默认留，开关在 `presentation.ts`）。
-3. 规模 / 费用缺值：显示「待补」（默认）还是整项隐藏。
+2. 折叠里「项目 / 费用」分项差异行：去还是留（12-16 起按「全马/半马分项 + 备注」展示，开关 `SHOW_DETAIL_FACTS`）。
+3. 规模 / 费用缺值：显示「待补」（默认）还是整项隐藏（开关 `SHOW_MISSING_FACTS`）。
 4. 草图 Q1/Q2/Q3 + 点击筛选态（状态卡点击=筛选已按 v18 设计；Q1 tab 形制、Q2 今日开跑条件显示默认沿用 v18）。
 5. 上海候选期间页面呈现（徽章位/文案）；世界田联 2027 标牌名单（1 月前后）；AWMM 上海公告；官方徽章/logo 2027 正式版；田协 2027 目录。
