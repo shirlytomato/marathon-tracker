@@ -43,19 +43,21 @@ describe("FilterBar 筛选项", () => {
     expect(html).toContain(">其他</option>");
   });
 
-  it("级别选项随 tab 切换并带提示文案", () => {
+  it("级别选项写成「机构 · 档位」，随 tab 切换并带提示文案", () => {
     const domestic = render({ tab: "domestic" });
-    for (const text of ["白金标", "金标", "精英标", "普通标牌", "A 级（无国际标牌）", "B 级（限江浙沪）"]) {
+    for (const text of ["世界田联 · 白金标", "世界田联 · 金标", "世界田联 · 精英标", "世界田联 · 普通标牌", "中国田协 · A 类（无国际标牌）", "中国田协 · B 类（限江浙沪）"]) {
       expect(domestic).toContain(`>${text}</option>`);
     }
-    expect(domestic).not.toContain("九星大满贯");
+    expect(domestic).not.toContain("九星");
+    expect(domestic).not.toContain("A 级");
     const intl = render({ tab: "international" });
-    expect(intl).toContain(">九星大满贯（扩容后九站）</option>");
-    expect(intl).toContain(">白金标（非大满贯）</option>");
-    expect(intl).not.toContain(">金标</option>");
-    expect(intl).not.toContain(">精英标");
-    expect(intl).not.toContain(">普通标牌");
-    expect(intl).not.toContain(">A 级");
+    expect(intl).toContain(">世界马拉松 · 大满贯</option>");
+    expect(intl).toContain(">世界田联 · 白金标（非大满贯）</option>");
+    expect(intl).not.toContain("九星");
+    expect(intl).not.toContain(">世界田联 · 金标</option>");
+    expect(intl).not.toContain(">世界田联 · 精英标");
+    expect(intl).not.toContain(">世界田联 · 普通标牌");
+    expect(intl).not.toContain(">中国田协 · A 类");
   });
 
   it("月份下拉按时间排序并带年份月份说明", () => {
@@ -72,7 +74,7 @@ describe("FilterBar 已选条件与移动端折叠", () => {
     expect(html).toContain("地区：浙江");
     expect(html).toContain("状态：报名中");
     expect(html).toContain("项目：全程马拉松");
-    expect(html).toContain("级别：A 级");
+    expect(html).toContain("级别：中国田协 · A 类");
     expect(html).toContain("月份：2027-03");
     expect(html).toContain("关键词：苏州");
     expect(html).toContain("筛选 (6)");

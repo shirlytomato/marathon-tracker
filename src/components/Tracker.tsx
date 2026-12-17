@@ -6,7 +6,7 @@ import { deriveStatus, computeStats } from "@/lib/status";
 import StatsBar from "./StatsBar";
 import FilterBar from "./FilterBar";
 import { DEFAULT_FILTERS, filterRaces, parseRaceView, serializeRaceView, type RaceView } from "@/lib/filters";
-import type { RaceTab } from "@/lib/categories";
+import { LEVEL_LEGEND, type RaceTab } from "@/lib/categories";
 import RaceCard from "./RaceCard";
 import { ArrowUpIcon, CalendarDaysIcon, InfoIcon, MedalIcon, SearchIcon } from "./icons";
 
@@ -155,8 +155,9 @@ export default function Tracker({ races, nowIso }: { races: Race[]; nowIso: stri
         </div>
         <p className="mt-2 flex items-start gap-1 text-xs text-slate-500">
           <InfoIcon className="mt-0.5 h-3.5 w-3.5" />
-          国内 = 田协 A 类全收 + 江浙沪 B 类；海外 = 九星大满贯 + 白金标
+          国内 = 田协 A 类全收 + 江浙沪 B 类；海外 = 世界马拉松大满贯 + 白金标
         </p>
+        <p className="mt-1 text-xs leading-relaxed text-slate-400">{LEVEL_LEGEND[tab]}</p>
         <div className="mt-3">
           <StatsBar open={stats.open} drawing={stats.drawing} todayCount={todayCount}
             activeStatus={activeStatus} onToggleStatus={toggleStatus} onJumpToday={jumpToToday}

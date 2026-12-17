@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>级别称谓标注小样 · 方案 B / 方案 C</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif; background: #f2f2f2; color: #333; margin: 0; padding: 24px; line-height: 1.5; font-size: 13px; }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 0 0 6px; }
+  h2 { font-size: 16px; margin: 32px 0 10px; border-bottom: 2px solid #999; padding-bottom: 6px; }
+  h3 { font-size: 14px; margin: 18px 0 8px; }
+  .banner { border: 2px dashed #d0442e; background: #fff5f2; color: #b03a25; border-radius: 8px; padding: 12px 16px; font-size: 13px; margin-bottom: 16px; }
+  .muted { color: #888; font-size: 12px; }
+  .canvas { background: #fff; border: 2px solid #999; border-radius: 10px; padding: 16px; margin: 10px 0; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+  .side { background: #fff; border: 2px solid #999; border-radius: 10px; padding: 14px 16px 16px; }
+  .side.plain { border-color: #bbb; }
+  .side-title { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+  .side-sub { color: #888; font-size: 12px; margin-bottom: 12px; }
+
+  /* 卡片 */
+  .card { border: 1.5px solid #888; border-radius: 8px; background: #fff; padding: 12px; margin-bottom: 10px; }
+  .badges { display: flex; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; align-items: center; }
+  .pill { border: 1px solid #666; border-radius: 99px; padding: 1px 8px; font-size: 11px; background: #eee; }
+  .pill.accent { background: #333; color: #fff; border-color: #333; }
+  .tier-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; }
+  .tier-tag img { width: 16px; height: 16px; }
+  .t-platinum { color: #5b6b7c; }
+  .t-gold { color: #a97600; }
+  .t-major { color: #3d5a80; }
+  .t-a { color: #999; font-weight: 600; }
+  .t-b { color: #bbb; font-weight: 500; }
+  /* 方案 C 的两段式徽章：机构小字 + 加粗档位，中间一个点 */
+  .org { font-size: 10.5px; font-weight: 400; color: #999; letter-spacing: .2px; }
+  .org::after { content: "·"; margin: 0 3px; color: #ccc; }
+  .name-line { font-weight: 700; font-size: 14px; margin-bottom: 2px; }
+  .loc { font-size: 12px; color: #777; margin-bottom: 6px; }
+  .mini { font-size: 12px; color: #555; }
+
+  /* 下拉 */
+  .fb-panel { border: 1.5px solid #999; border-radius: 6px; padding: 6px; width: 300px; max-width: 100%; }
+  .fb-opt { display: flex; align-items: center; gap: 6px; padding: 4px 8px; font-size: 12px; border-radius: 4px; }
+  .fb-opt img { width: 15px; height: 15px; }
+  .fb-opt.sel { background: #333; color: #fff; }
+  .fb-opt .hint { color: #aaa; font-size: 11px; margin-left: 6px; }
+
+  /* 详情折叠 */
+  .fold-open { border: 1.5px dashed #999; border-radius: 6px; padding: 8px 10px; background: #fafafa; }
+  .fo-row { display: flex; gap: 8px; font-size: 12px; padding: 3px 0; }
+  .fo-label { color: #999; flex: none; width: 44px; }
+
+  /* 图例 */
+  .legend { border: 1.5px solid #ccc; border-radius: 6px; background: #fbfbfb; padding: 8px 10px; font-size: 11.5px; color: #666; }
+  .legend b { color: #111; font-weight: 600; }
+  .legend.top { border-color: #d0442e; background: #fff8f6; }
+
+  table.fact { border-collapse: collapse; width: 100%; font-size: 12.5px; background: #fff; }
+  table.fact th, table.fact td { border: 1px solid #ccc; padding: 6px 8px; text-align: left; vertical-align: top; }
+  table.fact th { background: #f0f0f0; font-weight: 600; }
+
+  /* 窄屏 */
+  .phone { width: 390px; border: 2px solid #999; border-radius: 10px; background: #fff; padding: 12px; }
+  .m-card { border: 1.5px solid #999; border-radius: 8px; padding: 10px; margin-top: 8px; }
+
+  .note { background: #f6f6f6; border-left: 3px solid #999; padding: 8px 10px; font-size: 12px; color: #555; margin: 10px 0; }
+  .q { background: #fff5f2; border-left: 3px solid #d0442e; padding: 8px 10px; font-size: 12px; color: #8a3122; margin: 10px 0; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin: 3px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>级别称谓标注小样 · 方案 B / 方案 C</h1>
+  <p class="muted">2026-12-16 · 只看「级别」这一小块怎么标出是谁认证的，不是整页草图。v19 / v20 两份整页草图一个字没动。方案 A 按你说的不做了。</p>
+
+  <div class="banner">
+    先说一个前提，会影响你怎么选：<b>「A 级 / B 级」这个叫法本身就是错的</b>——田协官方文件写的是「A <b>类</b>、B <b>类</b>、C <b>类</b>」，我们页面上现在挂的是「A 级」「B 级」。另外 A1 / A2 <b>官方并没有合并</b>：2024 年 1 月 22 日施行的《中国田径协会路跑赛事认证管理办法》仍写「A 类（A1 和 A2 类）」，2026 年也还在单独发 A1 类认证，而且两者<b>对跑者的用处不一样</b>——A1 类成绩计入田协排名、能申报大众选手等级；A2 类成绩只能上传、不计排名。所以「不拆字段、统称 A 类」这个决定我建议照旧（字段不拆、卡面只写 A 类），但详情里要留半句说明，否则会把「成绩能不能算」这件事说漏。下面 B、C 两案都按「统称 A 类 + 详情补一句」画。
+  </div>
+
+  <h2>一、先摆清楚：这六档分别是谁认证的</h2>
+  <div class="canvas">
+    <table class="fact">
+      <tr><th style="width:190px">页面档位</th><th style="width:200px">谁认证的</th><th>说明</th></tr>
+      <tr><td>白金标 / 金标 / 精英标 / 普通标牌</td><td><b>世界田联</b>（World Athletics 标牌路跑，2023 赛季起就是这四级）</td><td>不是田协定的。拿标牌的场次本身基本也同时是田协 A 类，所以我们按「最高头衔」归到标牌档。</td></tr>
+      <tr><td>A 类</td><td><b>中国田径协会</b>（路跑赛事认证）</td><td>有田协认证、但没拿到任何世界田联标牌。官方口径是「类」不是「级」。</td></tr>
+      <tr><td>B 类</td><td><b>中国田径协会</b>（路跑赛事认证）</td><td>收录范围仍按我们的规矩只收江浙沪。</td></tr>
+      <tr><td>大满贯</td><td><b>Abbott 世界马拉松大满贯</b>联盟自己</td><td>跟上面两套体系无关。我们现在写的「九星大满贯（扩容后九站）」<b>查不到官方依据</b>——官方口径目前是 8 站（上海候选未官宣），建议直接改叫「世界马拉松大满贯」，不带星数。</td></tr>
+    </table>
+    <p class="muted">这一页两案共用，不受 B / C 选择影响。</p>
+  </div>
+
+  <h2>二、两案并排看</h2>
+  <div class="two">
+
+    <!-- ============ 方案 B ============ -->
+    <div class="side plain">
+      <div class="side-title">方案 B：卡面不变，认证方写在筛选和详情里</div>
+      <div class="side-sub">徽章还是只有档位两个字，卡片最干净；想知道谁认证的，去下拉括号里或展开详情看。</div>
+
+      <h3>卡面（国内 tab）</h3>
+      <div class="card">
+        <div class="badges"><span class="pill accent">报名中</span><span class="tier-tag t-gold"><img src="badges/gold.png" alt="">金标</span></div>
+        <div class="name-line">无锡马拉松</div>
+        <div class="loc">江苏 · 无锡</div>
+        <div class="mini">卡面上<b>看不出</b>金标是世界田联的</div>
+      </div>
+      <div class="card">
+        <div class="badges"><span class="pill">待报名</span><span class="tier-tag t-a">A 类</span></div>
+        <div class="name-line">宁波马拉松</div>
+        <div class="loc">浙江 · 宁波</div>
+        <div class="mini">「A 类」也没说是哪个协会</div>
+      </div>
+
+      <h3>「级别」下拉（这里补全称）</h3>
+      <div class="fb-panel">
+        <div class="fb-opt sel">全部级别</div>
+        <div class="fb-opt"><img src="badges/platinum.png" alt="">白金标<span class="hint">世界田联</span></div>
+        <div class="fb-opt"><img src="badges/gold.png" alt="">金标<span class="hint">世界田联</span></div>
+        <div class="fb-opt"><img src="badges/elite.png" alt="">精英标<span class="hint">世界田联</span></div>
+        <div class="fb-opt"><img src="badges/label.png" alt="">普通标牌<span class="hint">世界田联</span></div>
+        <div class="fb-opt">A 类<span class="hint">中国田协</span></div>
+        <div class="fb-opt">B 类<span class="hint">中国田协 · 限江浙沪</span></div>
+      </div>
+
+      <h3>详情展开里加一行</h3>
+      <div class="fold-open">
+        <div class="fo-row"><span class="fo-label">认证</span><span><b>世界田联金标</b>（同时是中国田协 A 类认证）<span class="muted"> · A1 类成绩才计入田协排名</span></span></div>
+        <div class="fo-row"><span class="fo-label">来源</span><span class="muted">年度标牌名单（已核验）↗</span></div>
+      </div>
+
+      <h3>页面底部图例（整站一处）</h3>
+      <div class="legend">
+        <b>级别说明：</b>白金标 / 金标 / 精英标 / 普通标牌 = <b>世界田联</b>标牌路跑；A 类 / B 类 = <b>中国田径协会</b>路跑赛事认证；大满贯 = <b>世界马拉松大满贯</b>联盟。一场赛事只按最高头衔显示一档。
+      </div>
+
+      <div class="note"><b>B 的代价：</b>朋友提的那个问题——「白金标是不是世界的一个白金标」——在<b>卡片上没被回答</b>。她要把卡片点开、或者去翻下拉和底部图例才知道。分享单张卡片截图到群里时也看不出来。</div>
+    </div>
+
+    <!-- ============ 方案 C ============ -->
+    <div class="side">
+      <div class="side-title">方案 C：徽章写成两段「机构 · 档位」</div>
+      <div class="side-sub">一眼就看出是谁认证的，卡片上直接解决；代价是徽章变长，窄屏要处理。</div>
+
+      <h3>卡面（国内 tab）</h3>
+      <div class="card">
+        <div class="badges"><span class="pill accent">报名中</span><span class="tier-tag t-gold"><span class="org">世界田联</span><img src="badges/gold.png" alt="">金标</span></div>
+        <div class="name-line">无锡马拉松</div>
+        <div class="loc">江苏 · 无锡</div>
+        <div class="mini">机构那截用浅灰小字，压住不抢戏</div>
+      </div>
+      <div class="card">
+        <div class="badges"><span class="pill">待报名</span><span class="tier-tag t-a"><span class="org">中国田协</span>A 类</span></div>
+        <div class="name-line">宁波马拉松</div>
+        <div class="loc">浙江 · 宁波</div>
+        <div class="mini">A 类没有官方图标，只有文字更该标机构</div>
+      </div>
+
+      <h3>卡面（海外 tab）</h3>
+      <div class="card">
+        <div class="badges"><span class="pill accent">报名中</span><span class="tier-tag t-major"><span class="org">世界马拉松</span>大满贯</span></div>
+        <div class="name-line">东京马拉松</div>
+        <div class="loc">日本 · 东京</div>
+        <div class="mini">「九星大满贯」→「世界马拉松大满贯」，不带星数</div>
+      </div>
+      <div class="card" style="margin-bottom:2px">
+        <div class="badges"><span class="pill">待报名</span><span class="tier-tag t-platinum"><span class="org">世界田联</span><img src="badges/platinum.png" alt="">白金标</span></div>
+        <div class="name-line">厦门马拉松</div>
+        <div class="loc">福建 · 厦门</div>
+      </div>
+
+      <h3>「级别」下拉（同样写全称）</h3>
+      <div class="fb-panel">
+        <div class="fb-opt sel">全部级别</div>
+        <div class="fb-opt"><img src="badges/platinum.png" alt="">世界田联 · 白金标</div>
+        <div class="fb-opt"><img src="badges/gold.png" alt="">世界田联 · 金标</div>
+        <div class="fb-opt">中国田协 · A 类<span class="hint">无国际标牌</span></div>
+        <div class="fb-opt">中国田协 · B 类<span class="hint">限江浙沪</span></div>
+      </div>
+
+      <h3>国内 tab 顶部加一行图例（一句话讲清两套体系）</h3>
+      <div class="legend top">
+        <b>先世界田联标牌，没标牌才看田协 A / B 类。</b>白金标、金标、精英标、普通标牌由世界田联认证；A 类、B 类由中国田径协会认证，一场只按最高头衔显示一档。
+      </div>
+
+      <div class="note"><b>C 的代价：</b>徽章从「金标」两个字变成「世界田联·金标」，宽度约多一倍。桌面三栏放得下（状态徽章 + 级别徽章一行还剩余量），<b>窄屏要先验证会不会挤到换行</b>——下面第四节给了两种收法。</div>
+    </div>
+  </div>
+
+  <h2>三、窄屏（390px）怎么收</h2>
+  <div class="two">
+    <div class="side plain">
+      <div class="side-title">C-1：徽章整行换到状态徽章下面</div>
+      <div class="side-sub">不缩字、不省略，级别徽章独占一行，最稳。卡片高度多约 18px。</div>
+      <div class="phone">
+        <div class="m-card">
+          <div class="badges"><span class="pill accent">报名中</span></div>
+          <div class="badges" style="margin-bottom:4px"><span class="tier-tag t-gold"><span class="org">世界田联</span><img src="badges/gold.png" alt="">金标</span></div>
+          <div class="name-line">无锡马拉松</div>
+          <div class="loc">江苏 · 无锡</div>
+        </div>
+      </div>
+    </div>
+    <div class="side plain">
+      <div class="side-title">C-2：窄屏只留机构首字，去掉图标</div>
+      <div class="side-sub">一行放得下，但「世」这种缩写跑者读不懂，我<em>不推荐</em>，列出来只为对比。</div>
+      <div class="phone">
+        <div class="m-card">
+          <div class="badges"><span class="pill accent">报名中</span><span class="tier-tag t-gold"><span class="org">田联</span>金标</span></div>
+          <div class="name-line">无锡马拉松</div>
+          <div class="loc">江苏 · 无锡</div>
+        </div>
+        <p class="muted" style="margin-top:8px">「田联」不是官方简称，官方中文叫「世界田联」；自造缩写在跑者里容易被读成中国田协，正好和真正想区分的东西撞车。</p>
+      </div>
+    </div>
+  </div>
+  <div class="note">窄屏这块我只做了结构示意，实际像素等选定方案后我在真机宽度上量一遍再定，不拍脑袋说「放得下」。</div>
+
+  <h2>四、不管选 B 还是 C，这三条一起改</h2>
+  <div class="canvas">
+    <ul>
+      <li><b>「A 级 / B 级」→「A 类 / B 类」</b>：跟着田协官方用字改，涉及筛选下拉、卡片徽章、列表口径那行说明（「国内 = 田协 A 类全收 + 江浙沪 B 类」已经是「类」，只有筛选和徽章是「级」）。</li>
+      <li><b>「九星大满贯」→「世界马拉松大满贯」</b>：星数没有官方依据，官方口径现在是 8 站、上海候选未官宣。这条要你点头我才改。</li>
+      <li><b>A1 / A2 不拆字段，但详情留半句</b>：类别字段还是一个 <code>A</code>，schema 不动、不升版本；只在详情「认证」行写一句「A1 类成绩计入田协排名，A2 类不计」，来源挂田协目录。这样既不细分数据，也不把成绩效力说漏。</li>
+    </ul>
+  </div>
+
+  <h2>五、我的推荐</h2>
+  <div class="canvas">
+    <p>倾向 <b>方案 C + 窄屏用 C-1</b>。理由很直白：你朋友的问题是<b>看着卡片</b>产生的，B 方案恰恰在卡片上不回答，等于把她的疑问推给下拉和页脚。C 的宽度代价只在窄屏，而窄屏换成徽章独占一行就能解决，不动字号也不造简称。</p>
+    <p>如果你更在意卡片干净、不想让徽章变长，就选 B——B 的实现更省，只动下拉文案 + 详情加一行 + 页脚图例，卡片组件一行不改。</p>
+  </div>
+
+  <div class="q">
+    <b>等你三句话：</b>① 选 B 还是 C（窄屏按 C-1 处理，还是你有别的收法）；② 「九星大满贯」要不要改成「世界马拉松大满贯」；③ A1 / A2 那句「只有 A1 成绩计入排名」要不要放进详情。<br>
+    你点头之前我不动代码，也不提交。选定后要改的是 <code>src/lib/categories.ts</code> 的档位文案，以及筛选栏、徽章、详情面板三处和它们对应的测试。
+  </div>
+
+  <p class="muted" style="margin-top:26px">小样 · 2026-12-16 · 级别称谓标注方案 B / C 对比；灰框是结构示意，配色和字号不代表正式样。</p>
+</div>
+</body>
+</html>

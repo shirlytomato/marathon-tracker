@@ -25,7 +25,7 @@ export default function RaceCard({ race: input, now, tab }: { race: Race; now: D
     }`}>
       <div className="flex flex-wrap items-center gap-2">
         <StatusBadge status={status} />
-        <LevelBadge category={race.category} tab={resolvedTab} />
+        <LevelBadge category={race.category} tab={resolvedTab} className="basis-full lg:basis-auto" />
         {urgent && daysLeft !== null && (
           <span className="ml-auto inline-flex items-center gap-1 rounded-md bg-red-50 px-2 py-0.5 text-xs font-bold text-red-600">
             <TimerIcon className="h-3.5 w-3.5" />

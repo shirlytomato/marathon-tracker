@@ -83,4 +83,13 @@ describe("RaceDetails 事实与来源", () => {
     expect(html).toContain("来源与报名通道");
     expect(html).toContain("记录更新 2026-12-13 16:30（北京时间）");
   });
+
+  it("田协 A 类补一行成绩效力说明，其他档位不出现", () => {
+    const a = render({ ...base, category: "A" });
+    expect(a).toContain("中国田协 A 类");
+    expect(a).toContain("A1 类成绩计入田协排名");
+    expect(a).toContain("A2 类不计");
+    expect(render(base)).not.toContain("A1 类成绩计入田协排名");
+    expect(render({ ...base, category: "B" })).not.toContain("A1 类成绩计入田协排名");
+  });
 });

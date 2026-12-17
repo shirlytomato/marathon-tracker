@@ -20,7 +20,7 @@ export function StatusBadge({ status }: { status: DisplayStatus }) {
   );
 }
 
-/** 官方徽章未到位前 icon 留空 = 纯文字；A/B 级无官方图标，纯文字灰显，统一不加胶囊外框 */
+/** 官方徽章未到位前 icon 留空 = 纯文字；A/B 类无官方图标，纯文字灰显，统一不加胶囊外框。机构前缀压成浅灰小字，避免抢档位。 */
 const LEVEL_TONE: Record<string, string> = {
   platinum: "text-slate-600",
   gold: "text-amber-700",
@@ -31,12 +31,13 @@ const LEVEL_TONE: Record<string, string> = {
   b: "text-slate-400 font-medium",
 };
 
-export function LevelBadge({ category, tab }: { category: RaceCategory; tab: RaceTab }) {
+export function LevelBadge({ category, tab, className = "" }: { category: RaceCategory; tab: RaceTab; className?: string }) {
   const meta = levelOf(category, tab);
   if (!meta) return null;
   return (
-    <span className={`inline-flex items-center gap-1 text-xs font-bold lg:text-sm ${LEVEL_TONE[meta.tone] ?? "text-slate-500"}`}>
-      {meta.icon && <img src={meta.icon} alt="" className="h-4 w-4 shrink-0" />}
+    <span className={`inline-flex items-center text-xs font-bold lg:text-sm ${LEVEL_TONE[meta.tone] ?? "text-slate-500"} ${className}`}>
+      <span className="mr-1 shrink-0 text-[11px] font-normal text-slate-400">{meta.org} ·</span>
+      {meta.icon && <img src={meta.icon} alt="" className="mr-1 h-4 w-4 shrink-0" />}
       {meta.label}
     </span>
   );

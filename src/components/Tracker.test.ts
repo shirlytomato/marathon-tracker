@@ -43,13 +43,19 @@ describe("Tracker 页头与分区", () => {
     const html = render();
     expect(html).toContain("国内赛事");
     expect(html).toContain("海外赛事");
-    expect(html).toContain("国内 = 田协 A 类全收 + 江浙沪 B 类；海外 = 九星大满贯 + 白金标");
+    expect(html).toContain("国内 = 田协 A 类全收 + 江浙沪 B 类；海外 = 世界马拉松大满贯 + 白金标");
+    expect(html).not.toContain("九星");
     expect(html).toContain('aria-pressed="true"');
     expect(html).toContain("border-orange-500");
     expect(html).not.toContain("🇨🇳");
     expect(html).not.toContain("🌍");
     expect(html).not.toContain("全国赛事");
     expect(html).not.toContain("国际赛事");
+  });
+
+  it("页头图例一句话讲清认证方，随 tab 切换", () => {
+    expect(render()).toContain("一场只按最高头衔显示一档");
+    expect(render()).toContain("中国田径协会");
   });
 
   it("状态卡计数按当前 tab 全量，今日开跑置顶小节紧随筛选区", () => {

@@ -27,7 +27,7 @@ describe("StatusBadge", () => {
 
 describe("LevelBadge", () => {
   it("国内六档按最高头衔打一枚、无胶囊外框", () => {
-    const expected = { platinum: "白金标", gold: "金标", elite: "精英标", label: "普通标牌", A: "A 级", B: "B 级" } as const;
+    const expected = { platinum: "白金标", gold: "金标", elite: "精英标", label: "普通标牌", A: "A 类", B: "B 类" } as const;
     for (const [category, label] of Object.entries(expected)) {
       const html = renderToStaticMarkup(createElement(LevelBadge, { category: category as keyof typeof expected, tab: "domestic" }));
       expect(html).toContain(label);
@@ -35,11 +35,24 @@ describe("LevelBadge", () => {
     }
   });
 
-  it("海外只认九星大满贯与白金标，其他档位不硬凑", () => {
+  it("徽章带认证方前缀，机构与档位分两段", () => {
+    const gold = renderToStaticMarkup(createElement(LevelBadge, { category: "gold", tab: "domestic" }));
+    expect(gold).toContain("世界田联");
+    expect(gold).toContain("金标");
+    const a = renderToStaticMarkup(createElement(LevelBadge, { category: "A", tab: "domestic" }));
+    expect(a).toContain("中国田协");
+    expect(a).toContain("A 类");
+    expect(a).not.toContain("世界田联");
+  });
+
+  it("海外只认世界马拉松大满贯与白金标，其他档位不硬凑", () => {
     const major = renderToStaticMarkup(createElement(LevelBadge, { category: "major", tab: "international" }));
-    expect(major).toContain("九星大满贯");
+    expect(major).toContain("大满贯");
+    expect(major).toContain("世界马拉松");
+    expect(major).not.toContain("九星");
     const platinum = renderToStaticMarkup(createElement(LevelBadge, { category: "platinum", tab: "international" }));
     expect(platinum).toContain("白金标");
+    expect(platinum).toContain("世界田联");
     for (const category of ["gold", "elite", "label", "A", "B", "unknown", "major"] as const) {
       if (category === "major") {
         expect(renderToStaticMarkup(createElement(LevelBadge, { category, tab: "domestic" }))).toBe("");

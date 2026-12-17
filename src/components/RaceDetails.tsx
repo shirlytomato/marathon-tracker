@@ -43,6 +43,8 @@ export default function RaceDetails({ race, now }: { race: Race; now: Date }) {
           </p>
         )}
         {feeLine && <p><span className="text-slate-500">项目 / 费用</span> <span className="text-slate-700">{feeLine}</span></p>}
+        {/* 田协 A 类内部仍分 A1 / A2，成绩效力不同；类别字段不拆，这里补半句免得说漏。 */}
+        {race.category === "A" && <p><span className="text-slate-500">认证</span> <span className="text-slate-700">中国田协 A 类 · A1 类成绩计入田协排名，A2 类不计</span></p>}
         <p><span className="text-slate-500">报名门槛</span> <span className="text-slate-700">{requirementsText(race)}</span></p>
         <RaceEvidence race={race} now={now} showSite={false} />
         <p className="text-slate-400">记录更新 {formatCheckedAt(race.updatedAt)}（北京时间）</p>

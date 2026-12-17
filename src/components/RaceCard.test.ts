@@ -19,16 +19,24 @@ describe("RaceCard 头部", () => {
     const html = render({ ...base, officialSite: "https://example.org/site" });
     expect(html).toContain("报名中");
     expect(html).toContain("金标");
+    expect(html).toContain("世界田联");
     expect(html).toContain("<h3");
     expect(html).toContain("测试马拉松");
     expect(html).toContain("浙江 · 杭州");
     expect(html).not.toContain("认证待核验");
   });
 
-  it("海外 tab 认九星大满贯与白金标，unknown 不硬凑级别", () => {
+  it("窄屏级别徽章独占一行，桌面回到同一行（C-1）", () => {
+    expect(render(base)).toContain("basis-full");
+    expect(render(base)).toContain("lg:basis-auto");
+  });
+
+  it("海外 tab 认世界马拉松大满贯与白金标，unknown 不硬凑级别", () => {
     const intl: Race = { ...base, name: "波士顿马拉松", country: "美国", province: undefined, city: "波士顿", category: "major" };
     const html = render(intl, "international");
-    expect(html).toContain("九星大满贯");
+    expect(html).toContain("大满贯");
+    expect(html).toContain("世界马拉松");
+    expect(html).not.toContain("九星");
     expect(html).toContain("美国 · 波士顿");
     const unknown = render({ ...base, category: "unknown" });
     expect(unknown).not.toContain("认证待核验");

@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { DisplayStatus } from "@/types/race";
 import { STATUS_LABEL } from "@/lib/status";
 import { EVENT_OPTIONS, type Filters } from "@/lib/filters";
-import { levelOptions, type RaceTab } from "@/lib/categories";
+import { levelOptionLabel, levelOptions, type RaceTab } from "@/lib/categories";
 import { RotateCcwIcon, SearchIcon, SlidersHorizontalIcon } from "./icons";
 
 const controlCls = "min-h-11 w-full rounded-xl border border-orange-100 bg-white px-3 text-sm text-slate-700 shadow-sm focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-200";
@@ -19,7 +19,8 @@ export default function FilterBar({ filters, regions, months, tab, onChange, onR
   const levelOpts = levelOptions(tab);
   const levelValue = levelOpts.some(level => level.key === filters.level) ? filters.level : "";
   const eventLabel = EVENT_OPTIONS.find(option => option.key === filters.event)?.label ?? filters.event;
-  const levelLabel = levelOpts.find(level => level.key === filters.level)?.label ?? filters.level;
+  const pickedLevel = levelOpts.find(level => level.key === filters.level);
+  const levelLabel = pickedLevel ? levelOptionLabel(pickedLevel) : filters.level;
   const chips: { name: string; value: string; clear: Partial<Filters> }[] = [
     { name: "地区", value: filters.region, clear: { region: "" } },
     { name: "状态", value: STATUS_LABEL[statusValue as DisplayStatus] || (filters.quick === "all" ? "全部赛期" : ""), clear: { status: "", quick: "unfinished" as const } },
@@ -72,7 +73,7 @@ export default function FilterBar({ filters, regions, months, tab, onChange, onR
           <select className={controlCls} value={levelValue} onChange={e => onChange({ level: e.target.value })}>
             <option value="">全部级别</option>
             {levelOpts.map(level => (
-              <option key={level.key} value={level.key}>{level.label}{level.hint ? `（${level.hint}）` : ""}</option>
+              <option key={level.key} value={level.key}>{levelOptionLabel(level)}{level.hint ? `（${level.hint}）` : ""}</option>
             ))}
           </select>
         </label>
