@@ -9,8 +9,8 @@
 做：
 1. 2027 赛季页按 v18 草图重构：国内 / 海外两个 tab；状态卡（报名中 / 抽签中常驻，今日开跑条件显示）；五筛（地区 / 状态六档 / 项目三类 / 级别按 tab 分档 / 月份）+ 保留关键词搜索；月份分组卡片；卡片三行时间表、事实行（规模 / 费用）、详情折叠。
 2. 展示层口径统一：状态六档改名（待开放→待报名、已截止→待开跑、已结束→已完赛）；国内级别六档互斥（白金标 > 金标 > 精英标 > 普通标牌 > A 级 > B 级）；海外两档互斥（大满贯 / 白金标·非大满贯）。
-3. 数据契约 v3 → v4 → v5：v4 `category` 枚举补 `elite`、`label`；新增可选字段 `historicSites`（历年官网，按年份标注）；12-16 v5 报名费拆分：`fee` 换为 `feeFull`（全程报名费）、`feeHalf`（半程报名费）、`feeNote`（其他项目/公益名额备注）。
-4. 2027 数据入库（国际 17 场 + 国内已公布场次，12/28–12/31 窗口；田协目录发布后 1 个月内补对账）。
+3. 数据契约 v3 → v4 → v5 → v6：v4 `category` 枚举补 `elite`、`label`；新增可选字段 `historicSites`（历年官网，按年份标注）；12-16 v5 报名费拆分：`fee` 换为 `feeFull`（全程报名费）、`feeHalf`（半程报名费）、`feeNote`（其他项目/公益名额备注）；12-18 v6 赛事规模拆分：`scale` 换为 `scaleFull`（全程规模）、`scaleHalf`（半程规模）、`scaleNote`（只公布总规模/其他项目规模）。
+4. 2027 数据入库（国际 17 场 + 国内已公布场次，12/28–12/31 窗口；田协《2027年全国马拉松赛事名录》已于 12-18 发布、12-19 完成 484 场解析与 235 场底表对账，余下 34 条待核与名录新增场次补录在 1 月内收口）。
 5. 调度器三层改造（**前置条件：她点头通过规则表**；不通过则不随 1/1 上线，退回春季小版本）。
 
 不做：
@@ -18,9 +18,9 @@
 - 不把旧年份官方徽章改数字当 2027 用：2027 正式徽章/logo 未发布前用中性占位（文字徽章 + 统一样式），`badges/` 资产位留好，官方版到位后整张替换（春季小版本）。
 - 不动现有站点线上行为（发版前一切改动留本机分支）。
 
-## 2. 数据契约（schema v3 → v4 → v5）
+## 2. 数据契约（schema v3 → v4 → v5 → v6）
 
-改 `data/schema.json` 并 bump `schemaVersion: 4`（12-16 再 bump 到 `5`），同步 `scripts/lib/schema.ts`、`scripts/verify-data.ts` 及测试：
+改 `data/schema.json` 并 bump `schemaVersion: 4`（12-16 再 bump 到 `5`，12-18 bump 到 `6`），同步 `scripts/lib/schema.ts`、`scripts/verify-data.ts` 及测试：
 
 | 字段 | 变化 | 约束 |
 | --- | --- | --- |
@@ -29,12 +29,16 @@
 | `feeFull` | 新增可选（v5，替代 `fee`） | 全程马拉松报名费，官方公告原值文本；费用仍人工填写，AI 复查不自动写 |
 | `feeHalf` | 新增可选（v5） | 半程马拉松报名费，同上 |
 | `feeNote` | 新增可选（v5，原 `fee` 承接） | 其他项目（10km 等）/公益名额/缴费备注；无全/半费用时卡片回落显示这一项 |
+| `scaleFull` | 新增可选（v6，替代 `scale`） | 全程马拉松参赛规模，官方规程原值文本（如「30000人」）；不做全/半推算，官方只给总数就留空 |
+| `scaleHalf` | 新增可选（v6） | 半程马拉松参赛规模，同上 |
+| `scaleNote` | 新增可选（v6，原 `scale` 承接） | 只公布总规模、或其他项目（10km 等）规模说明；无全/半分项时卡片回落显示这一项 |
 
 说明：
-- 规模 `scale`、城市 `city`/`province`、项目 `events`、`sources`、`registrationChannels` 全部复用 v3 现有字段。
+- 城市 `city`/`province`、项目 `events`、`sources`、`registrationChannels` 全部复用 v3 现有字段。
 - 旧 `fee` 字段已删除，残留即被 `verify-data` 拦截（契约外字段）；存量 12 条已迁移，波士顿「需达到 BQ 资格成绩」不是费用、直接去掉。
-- 卡片按 `events` 动态显示「全马 X · 半马 Y」（缺失项显示「待补」；全/半都无值回落 `feeNote`）；详情折叠「项目 / 费用」行只列已填分项 + 备注。
-- 采集表 `docs/2027赛事数据收集表.xlsx` 4 个数据 sheet 的「报名费」列已拆为「报名费（全程）/ 报名费（半程）/ 报名费备注」三列。
+- 旧 `scale` 字段已删除，残留同样被 `verify-data` 拦截；存量 50 条（只公布总人数）**原值迁到 `scaleNote`**，全/半分项一律不猜，等 2027 官方规程出台后人工回填。
+- 卡片按 `events` 动态显示「全马 X · 半马 Y」（缺失项显示「待补」；全/半都无值回落 `feeNote`/`scaleNote`）；详情折叠「项目 / 费用」行只列已填分项 + 备注。
+- 采集表 `docs/2027赛事数据收集表.xlsx` 4 个数据 sheet 的「报名费」「赛事规模」列均已拆为「（全程）/（半程）/备注」三列，存量总人数落在备注列。
 - 报名门槛从 `registrationChannels[].requirements` 汇总展示；无则显示「待补」，不新增字段。
 - 存量 331 条：`A/B/platinum/gold/major/unknown` 全部合法，无需批量迁移。`elite`/`label` 存量回填按世界田联赛季末名单人工核验后入库（不按往年经验猜）；2027 名单分批次公布，未公布前保持 `A`（国内）/ `unknown`（国际，按收录范围实际不会入）。
 - 校验口径不变：`findDuplicate` 同场判定、官网 HTTP 实测（`scripts/lib/site-reach.ts` 唯一实现）、`verify-data` 硬拦截。
@@ -42,14 +46,14 @@
 ## 3. 分层与模块地图
 
 ```
-data/races.json + data/schema.json (v5)
+data/races.json + data/schema.json (v6)
   │  scripts/verify-data.ts、scripts/lib/{schema,validation,site-reach}.ts
   ▼ 静态构建（src/app/page.tsx → loadRaces()）
 src/lib/（纯函数，全量单测）
   ├─ status.ts        deriveStatus / withGeneralRegistration / computeStats（保留）
   │                   ＋ 展示文案映射 STATUS_LABEL（待报名/报名中/抽签中/待开跑/今日开跑/已完赛）
   ├─ categories.ts    【新】级别六档/两档：顺序、文案、筛选匹配、徽章元数据（含占位/官方资产位）
-  ├─ presentation.ts  【新】卡片文案：地点行、报名/抽签/比赛三行、规模缺值「待补」、费用按全马/半马分项、历年官网「与官网同站/已失效」
+  ├─ presentation.ts  【新】卡片文案：地点行、报名/抽签/比赛三行、规模与费用均按全马/半马分项（缺值「待补」，无分项回落备注）、历年官网「与官网同站/已失效」
   ├─ filters.ts       加 level 维度；六档状态值；URL 序列化保持兼容
   ├─ schedule.ts      调度（改版唯一非展示改动，待规则表点头后动）
   └─ freshness.ts / evidence.ts / races.ts / intl-scope.ts（复用）
@@ -115,10 +119,11 @@ src/components/
 - 筛选项收进「筛选 (N)」折叠（沿用现有模式）；事实行可换行；两项都缺时一行灰字「规模 / 费用待补」，不撑高卡片。
 
 ## 5. 数据入库与校验（12/28–12/31 窗口）
-- 国际 17 场按 `docs/2027-intl-todos.md` D 节：已稳 6 场补录（波士顿、柏林、芝加哥、悉尼、开普敦、瓦伦西亚）；核验后 3 场（纽约、首尔、瓜达拉哈拉）；上海按最终身份；逐条过 `findDuplicate` + schema v5 + `verify-data`；xlsx 与 races.json 双向一致。
-- 国内：田协 2027 目录发布（12 月底~1 月）后启动 235 场底表对账，1 月内定稿；上线当天用已公布场次顶着。
+- 国际 17 场按 `docs/2027-intl-todos.md` D 节：已稳 6 场补录（波士顿、柏林、芝加哥、悉尼、开普敦、瓦伦西亚）；核验后 3 场（纽约、首尔、瓜达拉哈拉）；上海按最终身份；逐条过 `findDuplicate` + schema v6 + `verify-data`；xlsx 与 races.json 双向一致。
+- 国内：田协《2027年全国马拉松赛事名录》12-18 已发布（TZ2026107001，484 场），12-19 已全量解析进收集表并完成 235 场底表对账（匹配 201 / 待核 34，未认到的一律标「待核」不按往年推算）。剩下的入库动作：34 条待核逐条比对官方公告 + 按收录口径（A 类全收、江浙沪 B 类）补录名录新增场次，1 月内定稿；上线当天用已公布场次顶着。名录仅公布到月的 245 场按「YYYY-MM」呈现，前端要能吃月份精度的赛期。
 - 采集表新增「历年官网（按年份标注）」列 → 入库为 `historicSites`；逐条实测可达。
-- `verify-data.ts` 增加：`category` 新枚举、`historicSites` 形状与 URL 实测（`raceDate` ≥ 东八区今天才测，沿用现口径）；`scripts/lib/schema.test.ts` 补 v4（v5 已含费用拆分）契约用例。
+- **月份精度缺口（12-19 新发现，入库前要定）**：名录 484 场里 245 场只公布到月（另 #484 连月份都空缺、给到日的 238 场），而 `src/types/race.ts:19` 的 `raceDate` 是 `YYYY-MM-DD`、327 条存量记录无一例外，倒计时与状态六档都按整天算。三条路：① 契约加可选 `raceMonth`（`YYYY-MM`），`raceDate` 缺省时卡片只显示「X 月」、不进倒计时（改动最小，语义最诚实）；② 只入库已给到日的场次，剩下的等规程；③ 用月初填 `raceDate`——**违背「不按经验推测赛期」纪律，不选**。倾向 ①，需要你点头。
+- `verify-data.ts` 增加：`category` 新枚举、`historicSites` 形状与 URL 实测（`raceDate` ≥ 东八区今天才测，沿用现口径）；`scripts/lib/schema.test.ts` 补 v4（v5 已含费用拆分、v6 已含规模拆分）契约用例。
 
 ## 6. 调度器改造（单独成线，前置：规则表点头）
 按 `docs/2027-update-schedule-rules.md`：
@@ -129,7 +134,7 @@ src/components/
 - 数据结构零改动（schema 不改，schemaVersion 不因此 bump）；异常就退回春季小版本，不阻塞 1/1 上线。
 
 ## 7. 测试与验收
-- 单测：`categories.test.ts`（六档顺序/互斥/海外映射/unknown）、`presentation.test.ts`（三行文案、待补、同站/失效）、`filters.test.ts`（level、项目归类、URL 编解码兼容）、`status.test.ts`（六档文案、today）、`schedule.test.ts`（新规则加用例，若上线）、`scripts/lib/schema.test.ts`（v4/v5）。
+- 单测：`categories.test.ts`（六档顺序/互斥/海外映射/unknown）、`presentation.test.ts`（三行文案、待补、同站/失效）、`filters.test.ts`（level、项目归类、URL 编解码兼容）、`status.test.ts`（六档文案、today）、`schedule.test.ts`（新规则加用例，若上线）、`scripts/lib/schema.test.ts`（v4/v5/v6）。
 - 组件测试：RaceCard（徽章/事实行/折叠）、Badge、FilterBar（级别随 tab 切换、移动折叠）。
 - 门禁：`npm run lint` / `typecheck` / `test` / `build` + `verify-data`；本地 `npm run dev` 走通桌面 1440 与 390 移动端：筛选联动、状态卡点击、今日开跑置顶、零点后日期、空态。
 - 发版前：17 场逐条对官网终检、xlsx ↔ races.json 双向一致、CI 四项全绿、预发布冒烟。
