@@ -23,7 +23,9 @@ export interface Race {
   regStatus: RegStatus;    // 数据管道维护的显式状态
   lotteryDate?: string;    // 抽签日期
   needLottery?: boolean;
-  scale?: string;          // 参赛规模，如 "30000人"
+  scaleFull?: string;      // 全程马拉松参赛规模，如 "30000人"
+  scaleHalf?: string;      // 半程马拉松参赛规模
+  scaleNote?: string;      // 只公布总规模、或其他项目的规模说明
   events: string[];        // ["全程马拉松","半程马拉松"]
   feeFull?: string;        // 全程马拉松报名费
   feeHalf?: string;        // 半程马拉松报名费

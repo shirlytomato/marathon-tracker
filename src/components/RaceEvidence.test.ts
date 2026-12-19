@@ -139,7 +139,7 @@ describe("通道公告优先：一台卡片只留一个核验网址", () => {
 // 2027 改版 v18：规模与报名费固定卡面展示，三行时间表取代旧「报名日期未收录」说法。
 describe("卡片事实行与报名窗口的 v18 口径", () => {
   it("规模与报名费固定卡面展示", () => {
-    const html = renderToStaticMarkup(createElement(RaceCard, { race: { ...race, scale: "12000人", feeFull: "168元", feeHalf: "139元", location: "福建省宁德市" }, now }));
+    const html = renderToStaticMarkup(createElement(RaceCard, { race: { ...race, scaleNote: "12000人", feeFull: "168元", feeHalf: "139元", location: "福建省宁德市" }, now }));
     expect(html).toContain("12000人");
     expect(html).toContain("168元");
     expect(html).toContain("赛事规模");

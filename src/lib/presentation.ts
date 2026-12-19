@@ -50,31 +50,41 @@ function fact(value?: string): string | null {
   return SHOW_MISSING_FACTS ? TBD : null;
 }
 
-export const formatScale = (race: Race): string | null => fact(race.scale);
-
 const FULL_EVENT = "全程马拉松";
 const HALF_EVENT = "半程马拉松";
 
-function feeParts(race: Race): Array<{ label: string; value?: string }> {
+interface FactPart {
+  label: string;
+  value?: string;
+}
+
+/** 按赛事实际开办的项目决定显示全马/半马哪几档 */
+function eventParts(race: Race, full?: string, half?: string): FactPart[] {
   const events = new Set(race.events.map(event => event.trim()));
-  const parts: Array<{ label: string; value?: string }> = [];
-  if (events.has(FULL_EVENT)) parts.push({ label: "全马", value: race.feeFull });
-  if (events.has(HALF_EVENT)) parts.push({ label: "半马", value: race.feeHalf });
+  const parts: FactPart[] = [];
+  if (events.has(FULL_EVENT)) parts.push({ label: "全马", value: full });
+  if (events.has(HALF_EVENT)) parts.push({ label: "半马", value: half });
   return parts;
 }
 
+/** 有任一分项就按分项显示，缺的那项走「待补」；一项都没填则返回 null 交给备注回落 */
+function partsLine(parts: FactPart[]): string | null {
+  if (!parts.some(part => part.value?.trim())) return null;
+  const lines = parts
+    .map(part => {
+      const value = fact(part.value);
+      return value ? `${part.label} ${value}` : null;
+    })
+    .filter((line): line is string => !!line);
+  return lines.length ? lines.join(" · ") : null;
+}
+
+export function formatScale(race: Race): string | null {
+  return partsLine(eventParts(race, race.scaleFull, race.scaleHalf)) ?? fact(race.scaleNote);
+}
+
 export function formatFee(race: Race): string | null {
-  const parts = feeParts(race);
-  if (parts.some(part => part.value?.trim())) {
-    const lines = parts
-      .map(part => {
-        const value = fact(part.value);
-        return value ? `${part.label} ${value}` : null;
-      })
-      .filter((line): line is string => !!line);
-    if (lines.length) return lines.join(" · ");
-  }
-  return fact(race.feeNote);
+  return partsLine(eventParts(race, race.feeFull, race.feeHalf)) ?? fact(race.feeNote);
 }
 
 export interface HistoricSiteView {
@@ -123,7 +133,7 @@ export function requirementsText(race: Race): string {
 export function eventFeeLine(race: Race): string | null {
   if (!SHOW_DETAIL_FACTS) return null;
   const events = race.events.map(event => event.trim()).filter(Boolean).join(" / ");
-  const fees = feeParts(race)
+  const fees = eventParts(race, race.feeFull, race.feeHalf)
     .map(part => (part.value?.trim() ? `${part.label} ${part.value.trim()}` : null))
     .filter((line): line is string => !!line);
   return [events, ...fees, race.feeNote?.trim()].filter(Boolean).join(" · ") || null;

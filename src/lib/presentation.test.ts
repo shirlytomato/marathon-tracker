@@ -73,7 +73,7 @@ describe("lotteryRow", () => {
 
 describe("事实行缺值口径", () => {
   it("规模与报名费有值用值，缺值显示待补", () => {
-    expect(formatScale({ ...base, scale: " 3.5 万人 " })).toBe("3.5 万人");
+    expect(formatScale({ ...base, scaleNote: " 3.5 万人 " })).toBe("3.5 万人");
     expect(formatFee({ ...base, feeFull: "200 元" })).toBe("全马 200 元");
     expect(formatScale(base)).toBe("待补");
     expect(formatFee(base)).toBe("待补");
@@ -100,6 +100,26 @@ describe("事实行缺值口径", () => {
     expect(formatFee(other)).toBe("待补");
     expect(formatFee({ ...base, feeNote: "公益名额 5000 元" })).toBe("公益名额 5000 元");
     expect(formatFee({ ...base, events: ["全程马拉松", "半程马拉松"], feeNote: "公益名额 5000 元" })).toBe("公益名额 5000 元");
+  });
+
+  it("全程/半程规模分项，缺一项该项待补", () => {
+    const both: Race = { ...base, events: ["全程马拉松", "半程马拉松"] };
+    expect(formatScale({ ...both, scaleFull: "3万人", scaleHalf: "1万人" })).toBe("全马 3万人 · 半马 1万人");
+    expect(formatScale({ ...both, scaleFull: "3万人" })).toBe("全马 3万人 · 半马 待补");
+    expect(formatScale({ ...both, scaleHalf: "1万人" })).toBe("全马 待补 · 半马 1万人");
+  });
+
+  it("规模分项都没填时回落到规模备注（存量只有总人数）", () => {
+    const both: Race = { ...base, events: ["全程马拉松", "半程马拉松"] };
+    expect(formatScale({ ...both, scaleNote: "4万人" })).toBe("4万人");
+    expect(formatScale({ ...both, scaleFull: "3万人", scaleNote: "4万人" })).toBe("全马 3万人 · 半马 待补");
+    expect(formatScale(both)).toBe("待补");
+  });
+
+  it("只办半程的赛事只显示半马规模", () => {
+    const half: Race = { ...base, events: ["半程马拉松"] };
+    expect(formatScale({ ...half, scaleHalf: "1万人" })).toBe("半马 1万人");
+    expect(formatScale({ ...half, scaleFull: "3万人" })).toBe("待补");
   });
 });
 

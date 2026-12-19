@@ -15,7 +15,7 @@ export default function RaceCard({ race: input, now, tab }: { race: Race; now: D
 
   const scaleValue = formatScale(race);
   const feeValue = formatFee(race);
-  const scaleKnown = !!race.scale?.trim();
+  const scaleKnown = scaleValue !== null && scaleValue !== TBD;
   const feeKnown = feeValue !== null && feeValue !== TBD;
   const bothMissing = !!scaleValue && !!feeValue && !scaleKnown && !feeKnown;
 

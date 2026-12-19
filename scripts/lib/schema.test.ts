@@ -4,14 +4,17 @@ import { describe, expect, it } from "vitest";
 import { loadSchema, schemaIssues, type RaceSchema } from "./schema";
 
 const SCHEMA: RaceSchema = {
-  schemaVersion: 5,
+  schemaVersion: 6,
   required: ["id", "name", "country", "raceDate", "regStatus", "events", "category", "updatedAt"],
-  optional: ["shortName", "province", "city", "location", "regStart", "regEnd", "lotteryDate", "needLottery", "scale", "feeFull", "feeHalf", "feeNote", "officialSite", "historicSites"],
+  optional: ["shortName", "province", "city", "location", "regStart", "regEnd", "lotteryDate", "needLottery", "scaleFull", "scaleHalf", "scaleNote", "feeFull", "feeHalf", "feeNote", "officialSite", "historicSites"],
   types: {
     regStatus: "enum:pending,open,drawing,closed,finished",
     events: "string[]",
     category: "enum:A,B,platinum,gold,elite,label,major,unknown",
     needLottery: "boolean",
+    scaleFull: "string",
+    scaleHalf: "string",
+    scaleNote: "string",
     feeFull: "string",
     feeHalf: "string",
     feeNote: "string",
@@ -55,6 +58,14 @@ describe("schemaIssues", () => {
     expect(schemaIssues([{ ...validRace, fee: "200 元" }], SCHEMA).join()).toContain("契约外字段 fee");
   });
 
+  it("旧 scale 字段已拆分为 scaleFull/scaleHalf，残留旧字段被拦截", () => {
+    const withNewFields = { ...validRace, scaleFull: "30000人", scaleHalf: "10000人", scaleNote: "总规模 4 万人" };
+    expect(schemaIssues([withNewFields], SCHEMA)).toEqual([]);
+    expect(schemaIssues([{ ...validRace, scale: "30000人" }], SCHEMA).join()).toContain("契约外字段 scale");
+    expect(schemaIssues([{ ...validRace, scaleFull: 30000 }], SCHEMA).join()).toContain("scaleFull 类型不符");
+    expect(schemaIssues([{ ...validRace, scaleHalf: 10000 }], SCHEMA).join()).toContain("scaleHalf 类型不符");
+  });
+
   it("historicSites 合法条目通过（alive 可省略）", () => {
     const race = {
       ...validRace,
@@ -87,17 +98,24 @@ describe("真实数据与契约一致性（冒烟检查）", () => {
     expect(schemaIssues(races, schema)).toEqual([]);
   });
 
-  it("data/schema.json 为 v5：报名费拆为 feeFull/feeHalf/feeNote，category 含 elite/label，historicSites 可选", () => {
+  it("data/schema.json 为 v6：报名费与赛事规模均拆为全程/半程分项，category 含 elite/label，historicSites 可选", () => {
     const schema = loadSchema("data/schema.json");
-    expect(schema.schemaVersion).toBe(5);
+    expect(schema.schemaVersion).toBe(6);
     expect(schema.optional).toContain("historicSites");
     expect(schema.optional).toContain("feeFull");
     expect(schema.optional).toContain("feeHalf");
     expect(schema.optional).toContain("feeNote");
     expect(schema.optional).not.toContain("fee");
+    expect(schema.optional).toContain("scaleFull");
+    expect(schema.optional).toContain("scaleHalf");
+    expect(schema.optional).toContain("scaleNote");
+    expect(schema.optional).not.toContain("scale");
     expect(schema.types.feeFull).toBe("string");
     expect(schema.types.feeHalf).toBe("string");
     expect(schema.types.feeNote).toBe("string");
+    expect(schema.types.scaleFull).toBe("string");
+    expect(schema.types.scaleHalf).toBe("string");
+    expect(schema.types.scaleNote).toBe("string");
     expect(schema.types.category).toBe("enum:A,B,platinum,gold,elite,label,major,unknown");
     expect(schema.types.historicSites).toBe("HistoricSite[]");
   });

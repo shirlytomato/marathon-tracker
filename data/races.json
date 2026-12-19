@@ -41,7 +41,7 @@
     "updatedAt": "2026-08-21T16:00:00+08:00",
     "needLottery": true,
     "officialSite": "https://www.xmim.org",
-    "scale": "35000人"
+    "scaleNote": "35000人"
   },
   {
     "id": "重庆马拉松",
@@ -56,7 +56,7 @@
     ],
     "category": "gold",
     "updatedAt": "2026-08-21T16:00:00+08:00",
-    "scale": "30000人"
+    "scaleNote": "30000人"
   },
   {
     "id": "普洱思茅马拉松",
@@ -319,7 +319,7 @@
     "updatedAt": "2026-08-21T16:00:00+08:00",
     "needLottery": true,
     "officialSite": "https://wuxi.marathon.org.cn",
-    "scale": "35000人"
+    "scaleNote": "35000人"
   },
   {
     "id": "西湖半程马拉松",
@@ -404,7 +404,7 @@
     "updatedAt": "2026-08-21T16:00:00+08:00",
     "needLottery": true,
     "officialSite": "http://www.wuhanmarathon.org",
-    "scale": "30000人"
+    "scaleNote": "30000人"
   },
   {
     "id": "重庆垫江马拉松",
@@ -473,7 +473,7 @@
     ],
     "category": "A",
     "updatedAt": "2026-08-21T16:00:00+08:00",
-    "scale": "35000人"
+    "scaleNote": "35000人"
   },
   {
     "id": "盐城马拉松",
@@ -978,7 +978,7 @@
     "category": "A",
     "updatedAt": "2026-08-21T16:00:00+08:00",
     "needLottery": true,
-    "scale": "25000人"
+    "scaleNote": "25000人"
   },
   {
     "id": "荣成滨海马拉松",
@@ -1089,7 +1089,7 @@
     ],
     "category": "A",
     "updatedAt": "2026-08-21T16:00:00+08:00",
-    "scale": "30000人"
+    "scaleNote": "30000人"
   },
   {
     "id": "蚌埠马拉松",
@@ -1250,7 +1250,7 @@
     ],
     "category": "A",
     "updatedAt": "2026-08-21T16:00:00+08:00",
-    "scale": "30000人"
+    "scaleNote": "30000人"
   },
   {
     "id": "弥勒半程马拉松",
@@ -1294,7 +1294,7 @@
     "updatedAt": "2026-08-21T16:00:00+08:00",
     "needLottery": true,
     "officialSite": "http://www.lzmarathon.com",
-    "scale": "40000人"
+    "scaleNote": "40000人"
   },
   {
     "id": "吉林市马拉松",
@@ -1488,7 +1488,7 @@
     "category": "A",
     "updatedAt": "2026-09-09T01:23:05.187Z",
     "needLottery": true,
-    "scale": "30000人",
+    "scaleNote": "30000人",
     "officialSite": "https://hrb-marathon.chinaath.com/#/"
   },
   {
@@ -1575,7 +1575,7 @@
     "category": "A",
     "updatedAt": "2026-09-04T01:17:29.870Z",
     "needLottery": true,
-    "scale": "25000人",
+    "scaleNote": "25000人",
     "officialSite": "http://www.symarathon.com/"
   },
   {
@@ -1648,7 +1648,7 @@
     "updatedAt": "2026-09-09T01:23:18.562Z",
     "needLottery": true,
     "officialSite": "http://www.tymarathon.org",
-    "scale": "35000人"
+    "scaleNote": "35000人"
   },
   {
     "id": "延安红色半程马拉松",
@@ -1746,7 +1746,7 @@
     "updatedAt": "2026-09-09T01:23:33.954Z",
     "needLottery": true,
     "officialSite": "https://www.beijing-marathon.com",
-    "scale": "30000人",
+    "scaleNote": "30000人",
     "regStart": "2026-06-20",
     "regEnd": "2026-06-30"
   },
@@ -1765,7 +1765,7 @@
     "updatedAt": "2026-09-09T01:23:36.253Z",
     "needLottery": true,
     "officialSite": "https://xi-ma.com",
-    "scale": "38000人",
+    "scaleNote": "38000人",
     "regStart": "2026-08-04",
     "regEnd": "2026-08-20",
     "lotteryDate": "2026-08-31"
@@ -1785,7 +1785,7 @@
     "updatedAt": "2026-09-28T06:45:33.001Z",
     "needLottery": true,
     "officialSite": "https://www.nj-marathon.cn/",
-    "scale": "30000人",
+    "scaleNote": "30000人",
     "regStart": "2026-07-28",
     "regEnd": "2026-08-28",
     "lotteryDate": "2026-09-04"
@@ -1807,7 +1807,7 @@
     "regEnd": "2026-08-11",
     "lotteryDate": "2026-08-25",
     "needLottery": true,
-    "scale": "35000人",
+    "scaleNote": "35000人",
     "officialSite": "http://www.changsha-marathon.com"
   },
   {
@@ -1826,7 +1826,7 @@
     "regStart": "2026-08-08",
     "regEnd": "2026-08-18",
     "needLottery": true,
-    "scale": "32000人",
+    "scaleNote": "32000人",
     "officialSite": "https://www.nanchangmarathon.cn",
     "lotteryDate": "2026-09-01"
   },
@@ -1847,7 +1847,7 @@
     "regEnd": "2026-07-30",
     "lotteryDate": "2026-08-20",
     "needLottery": true,
-    "scale": "12000人",
+    "scaleNote": "12000人",
     "officialSite": "http://www.hengshuilakemarathon.com"
   },
   {
@@ -1867,7 +1867,7 @@
     "regEnd": "2026-07-15",
     "lotteryDate": "2026-07-31",
     "needLottery": true,
-    "scale": "36000人",
+    "scaleNote": "36000人",
     "officialSite": "https://hm.zhetiyu.cn"
   },
   {
@@ -1887,7 +1887,7 @@
     "regEnd": "2026-05-29",
     "lotteryDate": "2026-06-30",
     "needLottery": true,
-    "scale": "30000人",
+    "scaleNote": "30000人",
     "officialSite": "https://www.shang-ma.com",
     "location": "外滩金牛广场"
   },
@@ -1906,7 +1906,7 @@
     "updatedAt": "2026-10-07T23:30:51.965Z",
     "needLottery": true,
     "officialSite": "http://shenzhenmarathon.org.cn",
-    "scale": "30000人",
+    "scaleNote": "30000人",
     "regStart": "2026-09-20",
     "regEnd": "2026-09-28"
   },
@@ -1925,7 +1925,7 @@
     "updatedAt": "2026-10-11T13:06:12.002Z",
     "needLottery": true,
     "officialSite": "https://www.guangzhou-marathon.com",
-    "scale": "26000人",
+    "scaleNote": "26000人",
     "regStart": "2026-09-02",
     "regEnd": "2026-09-11",
     "lotteryDate": "2026-09-22"
@@ -1962,7 +1962,7 @@
     "category": "A",
     "updatedAt": "2026-09-09T01:23:57.220Z",
     "needLottery": true,
-    "scale": "30000人",
+    "scaleNote": "30000人",
     "officialSite": "https://www.hefeimarathon.com/",
     "regStart": "2026-08-20",
     "regEnd": "2026-08-26"
@@ -2795,7 +2795,7 @@
     "updatedAt": "2026-10-17T03:46:24.320Z",
     "regStart": "2026-09-15",
     "regEnd": "2026-09-30",
-    "scale": "12000人",
+    "scaleNote": "12000人",
     "feeFull": "150元",
     "feeHalf": "100元",
     "location": "浙江省台州市椒江区台州体育中心",
@@ -2917,7 +2917,7 @@
     ],
     "regStart": "2026-09-01",
     "officialSite": "https://www.guolongsports.com/event?id=886743&mid=49897",
-    "scale": "4000人",
+    "scaleNote": "4000人",
     "feeHalf": "150元",
     "location": "上海市金山区廊下镇·浙江省平湖市广陈镇",
     "needLottery": false,
@@ -2951,7 +2951,7 @@
     "regEnd": "2026-09-22",
     "lotteryDate": "2026-09-28",
     "needLottery": true,
-    "scale": "8000人",
+    "scaleNote": "8000人",
     "feeHalf": "120元",
     "location": "上海市宝山区",
     "sources": [
@@ -3029,7 +3029,7 @@
     "regStart": "2026-08-18",
     "regEnd": "2026-09-17",
     "needLottery": true,
-    "scale": "约4000人"
+    "scaleNote": "约4000人"
   },
   {
     "id": "富川马拉松",
@@ -3594,7 +3594,7 @@
     "lotteryDate": "2026-09-08",
     "city": "济南",
     "regEnd": "2026-09-01",
-    "scale": "25000人",
+    "scaleNote": "25000人",
     "shortName": "济南马拉松"
   },
   {
@@ -3771,7 +3771,7 @@
     "regEnd": "2026-07-22",
     "lotteryDate": "2026-07-30",
     "city": "重庆",
-    "scale": "16000人",
+    "scaleNote": "16000人",
     "shortName": "长嘉汇半程马拉松"
   },
   {
@@ -4014,7 +4014,7 @@
     "lotteryDate": "2026-09-25",
     "needLottery": true,
     "city": "南京市高淳区",
-    "scale": "12000人",
+    "scaleNote": "12000人",
     "shortName": "高淳马拉松"
   },
   {
@@ -4253,7 +4253,7 @@
     "regEnd": "2026-09-10",
     "lotteryDate": "2026-09-20",
     "needLottery": true,
-    "scale": "12000人",
+    "scaleNote": "12000人",
     "feeFull": "120元",
     "feeHalf": "100元",
     "sources": [
@@ -4352,7 +4352,7 @@
     "category": "unknown",
     "updatedAt": "2026-11-02T06:34:58.995Z",
     "regStart": "2026-09-29",
-    "scale": "10000人",
+    "scaleNote": "10000人",
     "feeFull": "180元",
     "feeHalf": "150元",
     "location": "璧山区人民广场",
@@ -4487,7 +4487,7 @@
     "officialSite": "https://yongding.sport-china.cn",
     "regStart": "2026-09-10",
     "regEnd": "2026-10-31",
-    "scale": "5000人",
+    "scaleNote": "5000人",
     "feeHalf": "138元",
     "location": "福建省龙岩市永定区土楼风情街",
     "needLottery": false,
@@ -4606,7 +4606,7 @@
         "verifiedAt": "2026-10-16T15:34:03.001Z"
       }
     ],
-    "scale": "16000人",
+    "scaleNote": "16000人",
     "location": "惠州体育馆（云山西路）",
     "needLottery": true
   },
@@ -4805,7 +4805,7 @@
     "officialSite": "https://chengmai.jinshensports.com",
     "regStart": "2026-09-09",
     "regEnd": "2026-11-06",
-    "scale": "6000人",
+    "scaleNote": "6000人",
     "sources": [
       {
         "url": "https://heilianapp.com/events/89590",
@@ -4842,7 +4842,7 @@
     "category": "unknown",
     "updatedAt": "2026-11-13T11:17:01.948Z",
     "regStart": "2026-10-15",
-    "scale": "8000人",
+    "scaleNote": "8000人",
     "feeFull": "150元",
     "feeHalf": "120元",
     "location": "重庆市忠县忠义广场",
@@ -4899,7 +4899,7 @@
     "updatedAt": "2026-11-13T11:17:59.470Z",
     "regStart": "2026-09-30",
     "regEnd": "2026-11-20",
-    "scale": "12000人",
+    "scaleNote": "12000人",
     "feeFull": "168元",
     "feeHalf": "139元",
     "location": "福建省宁德市",
@@ -4955,7 +4955,7 @@
     ],
     "regStart": "2026-09-22",
     "regEnd": "2026-11-06",
-    "scale": "12000人",
+    "scaleNote": "12000人",
     "registrationChannels": [
       {
         "name": "最酷赛事报名",
@@ -5037,7 +5037,7 @@
     "officialSite": "http://danma.cn/",
     "regStart": "2026-09-16",
     "regEnd": "2026-11-12",
-    "scale": "11000人",
+    "scaleNote": "11000人",
     "feeFull": "180元/人",
     "feeHalf": "160元/人",
     "sources": [
@@ -5174,7 +5174,7 @@
     "category": "unknown",
     "updatedAt": "2026-11-22T02:10:21.840Z",
     "regEnd": "2026-11-26",
-    "scale": "12000人",
+    "scaleNote": "12000人",
     "location": "梅县人民广场（起点）",
     "needLottery": true,
     "sources": [
@@ -5231,7 +5231,7 @@
     ],
     "regStart": "2026-11-02",
     "regEnd": "2026-11-20",
-    "scale": "8000人",
+    "scaleNote": "8000人",
     "registrationChannels": [
       {
         "name": "最酷赛事报名",
@@ -5258,7 +5258,7 @@
     "events": [
       "全程马拉松"
     ],
-    "scale": "40000人",
+    "scaleNote": "40000人",
     "category": "platinum",
     "officialSite": "https://seoul-marathon.com",
     "updatedAt": "2026-08-24T10:30:00+08:00"
@@ -5294,7 +5294,7 @@
     "events": [
       "半程马拉松"
     ],
-    "scale": "4000人",
+    "scaleNote": "4000人",
     "feeHalf": "120元",
     "category": "B",
     "updatedAt": "2026-09-08T01:24:51.553Z"
@@ -5313,7 +5313,7 @@
     "events": [
       "半程马拉松"
     ],
-    "scale": "4000人",
+    "scaleNote": "4000人",
     "feeHalf": "120元",
     "category": "B",
     "updatedAt": "2026-09-08T01:24:54.823Z"
@@ -5344,7 +5344,7 @@
     "regStart": "2026-08-11",
     "regEnd": "2026-08-24",
     "regStatus": "closed",
-    "scale": "22000人",
+    "scaleNote": "22000人",
     "events": [
       "全程马拉松"
     ],
@@ -5360,7 +5360,7 @@
     "city": "北京",
     "raceDate": "2026-09-26",
     "regStatus": "pending",
-    "scale": "5000人",
+    "scaleNote": "5000人",
     "events": [
       "半程马拉松"
     ],
@@ -5400,7 +5400,7 @@
     "category": "unknown",
     "updatedAt": "2026-10-29T11:52:11.353Z",
     "needLottery": true,
-    "scale": "15000人",
+    "scaleNote": "15000人",
     "location": "肇庆市七星岩牌坊广场",
     "sources": [
       {
@@ -5451,7 +5451,7 @@
     "regStart": "2026-09-10",
     "regEnd": "2026-09-28",
     "regStatus": "closed",
-    "scale": "20000人",
+    "scaleNote": "20000人",
     "events": [
       "全程马拉松",
       "半程马拉松"
@@ -5487,7 +5487,7 @@
     "regStart": "2026-09-23",
     "regEnd": "2026-10-14",
     "regStatus": "open",
-    "scale": "35000人",
+    "scaleNote": "35000人",
     "events": [
       "全程马拉松"
     ],
@@ -5503,7 +5503,7 @@
     "raceDate": "2027-03-21",
     "regStart": "2026-09-01",
     "regStatus": "open",
-    "scale": "40000人",
+    "scaleNote": "40000人",
     "events": [
       "全程马拉松",
       "10公里"
