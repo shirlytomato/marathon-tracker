@@ -3217,14 +3217,21 @@
     "location": "东京都厅（起点）",
     "regStart": "2026-08-05",
     "regEnd": "2026-09-30",
-    "regStatus": "open",
+    "regStatus": "closed",
     "needLottery": true,
     "events": [
       "全程马拉松"
     ],
     "category": "major",
-    "officialSite": "https://www.marathon.tokyo",
-    "updatedAt": "2026-09-29T02:44:54.173Z"
+    "officialSite": "https://www.tokyo42195.org/en/",
+    "updatedAt": "2026-12-20T02:01:11.260Z",
+    "sources": [
+      {
+        "url": "https://www.tokyo42195.org/en/",
+        "observedAt": "2026-12-20T02:00:09.290Z",
+        "scope": "general"
+      }
+    ]
   },
   {
     "id": "london-marathon-2027",
@@ -3298,7 +3305,7 @@
     ],
     "category": "platinum",
     "officialSite": "https://dubaimarathon.org/",
-    "updatedAt": "2026-12-16T13:51:53.619Z",
+    "updatedAt": "2026-12-20T02:02:28.819Z",
     "sources": [
       {
         "url": "https://dubaimarathon.ae/",
@@ -3354,19 +3361,24 @@
     "country": "西班牙",
     "city": "塞维利亚",
     "raceDate": "2027-02-21",
-    "regStatus": "pending",
+    "regStatus": "closed",
     "events": [
       "全程马拉松"
     ],
     "category": "platinum",
     "officialSite": "https://www.zurichmaratonsevilla.es",
-    "updatedAt": "2026-12-13T13:41:31.156Z",
+    "updatedAt": "2026-12-20T02:04:25.313Z",
     "sources": [
       {
         "url": "https://www.zurichmaratonsevilla.es/",
         "scope": "raceDate",
         "observedAt": "2026-12-13T13:41:31.156Z",
         "verifiedAt": "2026-12-13T13:41:31.156Z"
+      },
+      {
+        "url": "https://www.sevillamarathon.com/",
+        "observedAt": "2026-12-20T02:00:09.290Z",
+        "scope": "general"
       }
     ]
   },
@@ -5109,12 +5121,12 @@
     "country": "中国",
     "province": "海南",
     "raceDate": "2026-12-27",
-    "regStatus": "pending",
+    "regStatus": "closed",
     "events": [
       "全程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-16T13:53:21.683Z",
+    "updatedAt": "2026-12-20T02:04:47.782Z",
     "officialSite": "https://sanya-marathon.irunner.mobi/"
   },
   {
