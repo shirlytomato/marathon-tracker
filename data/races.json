@@ -3305,7 +3305,7 @@
     ],
     "category": "platinum",
     "officialSite": "https://dubaimarathon.org/",
-    "updatedAt": "2026-12-20T02:02:28.819Z",
+    "updatedAt": "2026-12-24T02:00:46.508Z",
     "sources": [
       {
         "url": "https://dubaimarathon.ae/",
@@ -5121,12 +5121,12 @@
     "country": "中国",
     "province": "海南",
     "raceDate": "2026-12-27",
-    "regStatus": "closed",
+    "regStatus": "pending",
     "events": [
       "全程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-20T02:04:47.782Z",
+    "updatedAt": "2026-12-24T02:02:06.394Z",
     "officialSite": "https://sanya-marathon.irunner.mobi/"
   },
   {
