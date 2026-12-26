@@ -11,11 +11,37 @@
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-10-06T23:34:12.476Z",
+    "updatedAt": "2026-12-26T09:25:38.000Z",
     "officialSite": "https://www.fuzhou-marathon.com/",
     "regStart": "2026-09-10",
     "regEnd": "2026-09-19",
-    "lotteryDate": "2026-09-30"
+    "lotteryDate": "2026-09-30",
+    "needLottery": true,
+    "scaleFull": "20,000 人",
+    "scaleHalf": "15,000 人",
+    "feeFull": "200元",
+    "feeHalf": "180元",
+    "feeNote": "外籍 全马 400元（60 USD）／半马 360元（50 USD）（2026-12-26 人工核验）",
+    "sources": [
+      {
+        "url": "http://fj.news.cn/20260911/3b14446b3db940adb53de45db3919b52/c.html",
+        "scope": "registration",
+        "observedAt": "2026-12-26T09:25:38.000Z",
+        "verifiedAt": "2026-12-26T09:25:38.000Z"
+      },
+      {
+        "url": "https://m.fz.bendibao.com/news/81326.shtm",
+        "scope": "registration",
+        "observedAt": "2026-12-26T09:25:38.000Z",
+        "verifiedAt": "2026-12-26T09:25:38.000Z"
+      },
+      {
+        "url": "https://zuicool.com/event/76249",
+        "scope": "registration",
+        "observedAt": "2026-12-26T09:25:38.000Z",
+        "verifiedAt": "2026-12-26T09:25:38.000Z"
+      }
+    ]
   },
   {
     "id": "河源万绿湖马拉松",
@@ -23,31 +49,54 @@
     "country": "中国",
     "province": "广东",
     "raceDate": "2026-12-27",
-    "regStatus": "open",
+    "regStatus": "closed",
     "events": [
       "全程马拉松",
       "半程马拉松"
     ],
     "category": "B",
-    "updatedAt": "2026-11-13T11:09:46.467Z",
+    "updatedAt": "2026-12-26T09:25:38.000Z",
     "regStart": "2026-10-26",
-    "regEnd": "2026-11-15",
+    "regEnd": "2026-11-30",
     "needLottery": true,
     "registrationChannels": [
       {
         "name": "双鱼赛事小程序",
         "kind": "general",
         "entranceType": "wechat_miniprogram",
-        "sourceUrl": "https://zuicool.com/event/37587",
-        "verifiedAt": "2026-11-07T01:43:52.858+08:00",
-        "status": "open",
+        "sourceUrl": "https://m.sohu.com/a/1101915807_121106875/",
+        "verifiedAt": "2026-12-26T09:25:38.000Z",
+        "status": "closed",
         "entranceHint": "微信搜索「双鱼赛事」小程序，选择 2026 河源万绿湖马拉松。",
-        "requirements": "11 月 15 日 17:00 截止，超额抽签，11 月 23 日公布结果。",
+        "requirements": "原定 11 月 15 日 17:00 截止，官方延期至 11 月 30 日 18:00；超额抽签，延期后抽签公布日期待官方公告。",
         "regStart": "2026-10-26",
-        "regEnd": "2026-11-15"
+        "regEnd": "2026-11-30"
       }
     ],
-    "lotteryDate": "2026-11-23"
+    "scaleFull": "3,000 人",
+    "scaleHalf": "7,000 人",
+    "feeFull": "180元",
+    "feeHalf": "150元",
+    "sources": [
+      {
+        "url": "https://m.sohu.com/a/1101915807_121106875/",
+        "scope": "registration",
+        "observedAt": "2026-12-26T09:25:38.000Z",
+        "verifiedAt": "2026-12-26T09:25:38.000Z"
+      },
+      {
+        "url": "https://m.sohu.com/a/1093403873_121147031/",
+        "scope": "registration",
+        "observedAt": "2026-12-26T09:25:38.000Z",
+        "verifiedAt": "2026-12-26T09:25:38.000Z"
+      },
+      {
+        "url": "https://www.paobuba.com/6399/",
+        "scope": "registration",
+        "observedAt": "2026-12-26T09:25:38.000Z",
+        "verifiedAt": "2026-12-26T09:25:38.000Z"
+      }
+    ]
   },
   {
     "id": "tokyo-marathon-2027",
@@ -310,19 +359,53 @@
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-11-07T16:19:51.000Z",
+    "updatedAt": "2026-12-26T09:25:38.000Z",
     "officialSite": "http://huizhou-marathon.com/",
     "regStart": "2026-10-15",
     "regEnd": "2026-11-02",
+    "lotteryDate": "2026-11-13",
     "sources": [
       {
         "url": "http://huizhou.bendibao.com/cyfw/20261015/113624.shtm",
         "observedAt": "2026-10-16T15:34:03.001Z",
         "scope": "registration",
         "verifiedAt": "2026-10-16T15:34:03.001Z"
+      },
+      {
+        "url": "https://www.huizhou.gov.cn/zmhd/xwfbh/content/post_5920716.html",
+        "scope": "registration",
+        "observedAt": "2026-12-26T09:25:38.000Z",
+        "verifiedAt": "2026-12-26T09:25:38.000Z"
+      },
+      {
+        "url": "https://m.huizhou.bendibao.com/news/113692.shtm",
+        "scope": "registration",
+        "observedAt": "2026-12-26T09:25:38.000Z",
+        "verifiedAt": "2026-12-26T09:25:38.000Z"
+      },
+      {
+        "url": "https://m.huizhou.bendibao.com/news/113764.shtm",
+        "scope": "registration",
+        "observedAt": "2026-12-26T09:25:38.000Z",
+        "verifiedAt": "2026-12-26T09:25:38.000Z"
+      },
+      {
+        "url": "http://www.huizhou.gov.cn/wsfw/bmzx/content/post_5894811.html",
+        "scope": "registration",
+        "observedAt": "2026-12-26T09:25:38.000Z",
+        "verifiedAt": "2026-12-26T09:25:38.000Z"
+      },
+      {
+        "url": "http://wgltj.huizhou.gov.cn/wsfw/yytd/content/post_5874240.html",
+        "scope": "registration",
+        "observedAt": "2026-12-26T09:25:38.000Z",
+        "verifiedAt": "2026-12-26T09:25:38.000Z"
       }
     ],
-    "scaleNote": "16000人",
+    "scaleFull": "5,000 人",
+    "scaleHalf": "11,000 人",
+    "feeFull": "198元",
+    "feeHalf": "188元",
     "location": "惠州体育馆（云山西路）",
     "needLottery": true
   },
@@ -337,10 +420,39 @@
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-10-07T03:02:47.644Z",
+    "updatedAt": "2026-12-26T09:25:38.000Z",
     "regStart": "2026-08-26",
     "regEnd": "2026-09-24",
-    "lotteryDate": "2026-10-13"
+    "lotteryDate": "2026-10-13",
+    "needLottery": true,
+    "scaleHalf": "20,000 人",
+    "feeHalf": "180元",
+    "sources": [
+      {
+        "url": "https://reg.zuicool.com/en/79019",
+        "scope": "registration",
+        "observedAt": "2026-12-26T09:25:38.000Z",
+        "verifiedAt": "2026-12-26T09:25:38.000Z"
+      },
+      {
+        "url": "https://m.cq.bendibao.com/xiuxian/167266.shtm",
+        "scope": "registration",
+        "observedAt": "2026-12-26T09:25:38.000Z",
+        "verifiedAt": "2026-12-26T09:25:38.000Z"
+      },
+      {
+        "url": "https://m.sohu.com/a/1087432230_121123783/",
+        "scope": "registration",
+        "observedAt": "2026-12-26T09:25:38.000Z",
+        "verifiedAt": "2026-12-26T09:25:38.000Z"
+      },
+      {
+        "url": "https://www.cq.gov.cn/zjcq/ydjs/tyss/202612/t20261203_16520538.html",
+        "scope": "registration",
+        "observedAt": "2026-12-26T09:25:38.000Z",
+        "verifiedAt": "2026-12-26T09:25:38.000Z"
+      }
+    ]
   },
   {
     "id": "三亚马拉松",
@@ -364,13 +476,52 @@
     "raceDate": "2026-12-27",
     "regStatus": "closed",
     "events": [
-      "全程马拉松"
+      "全程马拉松",
+      "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-09-29T02:52:21.375Z",
+    "updatedAt": "2026-12-26T09:25:38.000Z",
     "officialSite": "http://www.hengqinmarathon.com/",
     "regStart": "2026-08-18",
-    "regEnd": "2026-09-12"
+    "regEnd": "2026-09-12",
+    "lotteryDate": "2026-09-21",
+    "needLottery": true,
+    "scaleFull": "5,000 人",
+    "scaleHalf": "15,000 人",
+    "feeFull": "200元",
+    "feeHalf": "200元",
+    "sources": [
+      {
+        "url": "https://www.hengqinmarathon.com/",
+        "scope": "registration",
+        "observedAt": "2026-12-26T09:25:38.000Z",
+        "verifiedAt": "2026-12-26T09:25:38.000Z"
+      },
+      {
+        "url": "https://zuicool.com/event/23165",
+        "scope": "registration",
+        "observedAt": "2026-12-26T09:25:38.000Z",
+        "verifiedAt": "2026-12-26T09:25:38.000Z"
+      },
+      {
+        "url": "https://view.inews.qq.com/wxn/20260921A0BGDO00",
+        "scope": "registration",
+        "observedAt": "2026-12-26T09:25:38.000Z",
+        "verifiedAt": "2026-12-26T09:25:38.000Z"
+      },
+      {
+        "url": "https://m.sohu.com/a/1085209799_121124664/",
+        "scope": "registration",
+        "observedAt": "2026-12-26T09:25:38.000Z",
+        "verifiedAt": "2026-12-26T09:25:38.000Z"
+      },
+      {
+        "url": "https://m.sohu.com/a/1088423460_121124408/",
+        "scope": "registration",
+        "observedAt": "2026-12-26T09:25:38.000Z",
+        "verifiedAt": "2026-12-26T09:25:38.000Z"
+      }
+    ]
   },
   {
     "id": "梅州马拉松",
@@ -378,23 +529,38 @@
     "country": "中国",
     "province": "广东",
     "raceDate": "2026-12-27",
-    "regStatus": "open",
+    "regStatus": "closed",
     "events": [
       "全程马拉松",
       "半程马拉松"
     ],
     "category": "unknown",
-    "updatedAt": "2026-11-22T02:10:21.840Z",
+    "updatedAt": "2026-12-26T09:25:38.000Z",
     "regEnd": "2026-11-26",
-    "scaleNote": "12000人",
     "location": "梅县人民广场（起点）",
     "needLottery": true,
+    "scaleFull": "3,000 人",
+    "scaleHalf": "9,000 人",
+    "feeFull": "180元",
+    "feeHalf": "180元",
     "sources": [
       {
         "url": "https://m.sohu.com/a/1083106134_327710/",
         "scope": "registration",
         "observedAt": "2026-10-17T04:30:00.000Z",
         "verifiedAt": "2026-10-17T04:30:00.000Z"
+      },
+      {
+        "url": "https://mzrb.meizhou.cn/html/2026-10/02/content_414084.htm",
+        "scope": "registration",
+        "observedAt": "2026-12-26T09:25:38.000Z",
+        "verifiedAt": "2026-12-26T09:25:38.000Z"
+      },
+      {
+        "url": "https://reg.zuicool.com/en/12088",
+        "scope": "registration",
+        "observedAt": "2026-12-26T09:25:38.000Z",
+        "verifiedAt": "2026-12-26T09:25:38.000Z"
       }
     ],
     "registrationChannels": [
@@ -403,8 +569,8 @@
         "kind": "general",
         "entranceType": "platform",
         "sourceUrl": "https://reg.zuicool.com/en/12088",
-        "verifiedAt": "2026-11-07T01:43:52.858+08:00",
-        "status": "open",
+        "verifiedAt": "2026-12-26T09:25:38.000Z",
+        "status": "closed",
         "regEnd": "2026-11-26",
         "requirements": "预报名与缴费于 11 月 26 日 18:00 截止，先缴费后抽签，12 月初公布结果；也可通过「梅州马拉松赛」公众号或「第一赛道」APP。",
         "url": "https://reg.zuicool.com/en/12088"
@@ -418,12 +584,12 @@
     "country": "中国",
     "province": "四川",
     "raceDate": "2026-12-27",
-    "regStatus": "open",
+    "regStatus": "closed",
     "events": [
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-11-13T11:34:33.733Z",
+    "updatedAt": "2026-12-26T09:25:38.000Z",
     "sources": [
       {
         "url": "https://www.zhaobiao.cn/",
@@ -439,11 +605,31 @@
         "url": "https://heilianapp.com/events/86435",
         "scope": "registration",
         "observedAt": "2026-11-02T12:47:34.736Z"
+      },
+      {
+        "url": "https://c.m.163.com/news/a/LE9MI4850514D8NK.html",
+        "scope": "registration",
+        "observedAt": "2026-12-26T09:25:38.000Z",
+        "verifiedAt": "2026-12-26T09:25:38.000Z"
+      },
+      {
+        "url": "https://reg.zuicool.com/49987",
+        "scope": "registration",
+        "observedAt": "2026-12-26T09:25:38.000Z",
+        "verifiedAt": "2026-12-26T09:25:38.000Z"
+      },
+      {
+        "url": "https://m.cd.bendibao.com/xiuxian/215951.shtm",
+        "scope": "registration",
+        "observedAt": "2026-12-26T09:25:38.000Z",
+        "verifiedAt": "2026-12-26T09:25:38.000Z"
       }
     ],
     "regStart": "2026-11-02",
     "regEnd": "2026-11-20",
-    "scaleNote": "8000人",
+    "needLottery": false,
+    "scaleHalf": "8,000 人",
+    "feeHalf": "180元",
     "registrationChannels": [
       {
         "name": "最酷赛事报名",
@@ -451,8 +637,8 @@
         "url": "https://reg.zuicool.com/49987",
         "entranceType": "platform",
         "sourceUrl": "https://reg.zuicool.com/49987",
-        "verifiedAt": "2026-11-07T01:43:52.858+08:00",
-        "status": "open",
+        "verifiedAt": "2026-12-26T09:25:38.000Z",
+        "status": "closed",
         "regStart": "2026-11-02",
         "regEnd": "2026-11-20",
         "requirements": "不抽签、先报先得、额满即止；运营方公众号「中体大健康」（ZTDJK306）"
