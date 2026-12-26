@@ -128,8 +128,8 @@
       "10公里"
     ],
     "category": "platinum",
-    "officialSite": "https://dubaimarathon.org/",
-    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "officialSite": "https://www.dubaimarathon.org/",
+    "updatedAt": "2026-12-26T09:05:59.020Z",
     "sources": [
       {
         "url": "https://dubaimarathon.ae/",
@@ -353,7 +353,7 @@
       "全程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-13T13:23:11.476Z",
+    "updatedAt": "2026-12-26T09:06:35.662Z",
     "officialSite": "https://sanya-marathon.irunner.mobi/"
   },
   {
@@ -686,7 +686,7 @@
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "updatedAt": "2026-12-26T09:06:49.991Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -939,7 +939,7 @@
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "updatedAt": "2026-12-26T09:07:09.754Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -1616,7 +1616,7 @@
     "scaleHalf": "9,000 人",
     "feeFull": "200元",
     "feeHalf": "200元",
-    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "updatedAt": "2026-12-26T09:08:36.484Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -1857,7 +1857,7 @@
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "updatedAt": "2026-12-26T09:09:03.951Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -1893,7 +1893,7 @@
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "updatedAt": "2026-12-26T09:09:29.308Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -1930,7 +1930,7 @@
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "updatedAt": "2026-12-26T09:09:51.250Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -1967,7 +1967,7 @@
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "updatedAt": "2026-12-26T09:10:14.031Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -2003,12 +2003,12 @@
     "province": "浙江",
     "city": "温州",
     "raceDate": "2027-03-07",
-    "regStatus": "open",
+    "regStatus": "pending",
     "events": [
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "updatedAt": "2026-12-26T09:10:50.499Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -2033,7 +2033,8 @@
     "needLottery": true,
     "feeHalf": "150元",
     "feeNote": "报名截止据聚合平台，待组委会复核（2026-12-26 人工核验）",
-    "scaleHalf": "10,000 人"
+    "scaleHalf": "10,000 人",
+    "officialSite": "http://longwan.zjim.org"
   },
   {
     "id": "重庆铜梁马拉松-2027",
@@ -2048,7 +2049,7 @@
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "updatedAt": "2026-12-26T09:12:10.407Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -2067,6 +2068,11 @@
         "scope": "registration",
         "observedAt": "2026-12-26T00:00:00.000Z",
         "verifiedAt": "2026-12-26T00:00:00.000Z"
+      },
+      {
+        "url": "http://tongliang.9running.com",
+        "observedAt": "2026-12-26T09:04:56.041Z",
+        "scope": "general"
       }
     ],
     "regStart": "2026-12-07",
@@ -2090,7 +2096,7 @@
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "updatedAt": "2026-12-26T09:12:31.348Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -2131,7 +2137,7 @@
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "updatedAt": "2026-12-26T09:13:38.976Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -2144,6 +2150,11 @@
         "scope": "registration",
         "observedAt": "2026-12-26T00:00:00.000Z",
         "verifiedAt": "2026-12-26T00:00:00.000Z"
+      },
+      {
+        "url": "https://www.fenghuataohuamarathon.com",
+        "observedAt": "2026-12-26T09:04:56.041Z",
+        "scope": "general"
       }
     ],
     "regStart": "2026-12-22",
@@ -2211,7 +2222,7 @@
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "updatedAt": "2026-12-26T09:14:30.821Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -2246,7 +2257,7 @@
     ],
     "category": "A",
     "officialSite": "https://www.sqmarathon.com",
-    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "updatedAt": "2026-12-26T09:15:40.730Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -2322,7 +2333,7 @@
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "updatedAt": "2026-12-26T09:16:00.228Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -2335,6 +2346,16 @@
         "scope": "registration",
         "observedAt": "2026-12-26T00:00:00.000Z",
         "verifiedAt": "2026-12-26T00:00:00.000Z"
+      },
+      {
+        "url": "https://www.jsyc-marathon.com",
+        "observedAt": "2026-12-26T09:04:56.041Z",
+        "scope": "general"
+      },
+      {
+        "url": "https://finance.sina.com.cn/wm/2026-12-23/doc-inkfamzn7822346.shtml",
+        "observedAt": "2026-12-26T09:04:56.041Z",
+        "scope": "general"
       }
     ],
     "regStart": "2026-12-18",
@@ -2344,7 +2365,8 @@
     "feeHalf": "160元",
     "feeNote": "报名平台资料，待组委会复核（2026-12-26 人工核验）",
     "scaleFull": "5,000 人",
-    "scaleHalf": "10,000 人"
+    "scaleHalf": "10,000 人",
+    "officialSite": "https://www.jsyc-marathon.com"
   },
   {
     "id": "芜湖马拉松-2027",
@@ -2363,7 +2385,7 @@
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "updatedAt": "2026-12-26T09:16:21.720Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -2438,7 +2460,7 @@
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "updatedAt": "2026-12-26T09:16:31.734Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -2592,13 +2614,18 @@
     ],
     "category": "major",
     "officialSite": "https://www.nyrr.org/races/tcs-new-york-city-marathon",
-    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "updatedAt": "2026-12-26T09:17:41.792Z",
     "sources": [
       {
         "url": "https://www.nyrr.org/tcsnycmarathon/home",
         "scope": "registration",
         "observedAt": "2026-12-26T00:00:00.000Z",
         "verifiedAt": "2026-12-26T00:00:00.000Z"
+      },
+      {
+        "url": "https://www.nyrr.org/tcsnycmarathon",
+        "observedAt": "2026-12-26T09:04:56.041Z",
+        "scope": "general"
       }
     ]
   },
