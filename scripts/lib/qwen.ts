@@ -30,9 +30,28 @@ const TIMEOUT_MS = 180000;
 // 配置类错误（密钥失效、模型名不存在）：重试没有意义，立刻抛出让任务变红
 class FatalApiError extends Error {}
 
+// HTTP 200 回来了，但"这一次到底联网搜没搜"无法确认 —— 和连不上网是两种病。
+// 原先它只是个普通 Error，被下面的 catch 统一贴上"网络失败"，于是排查方向一路偏到
+// 换密钥、查网络上（Issue #47）。日志口径：连接问题看 `网络失败`，采信问题看 `无法确认联网搜索`。
+class UnverifiedResponseError extends Error {}
+
+// 兜底阈值：强制搜索生效时检索内容会灌进上下文（实测 3200~3600），没搜索时只剩提示词本身（实测 90）。
+// 只在响应里拿不到可核验的搜索元数据时才用它当证据——单看总量，短响应有误拒风险，
+// 长提示词也可能在没搜索的情况下通过（Issue #47）。
+const MIN_PROMPT_TOKENS = 800;
+
 // token 用量累计：联网搜索会把检索结果塞进上下文，输入 token 是成本大头（实测占 75% 以上），
 // 不计量就看不见——2026-09 之前跑了两个月都不知道每场花多少
-export const usage = { calls: 0, promptTokens: 0, completionTokens: 0, totalTokens: 0 };
+// requests=服务端回过 HTTP 200 的全部请求，calls=其中真正采信的次数。
+// 拒采的那几次钱一样花了，只记 calls 会把成本算漏（Issue #47 第 3 条）。
+export const usage = {
+  requests: 0,
+  calls: 0,
+  rejected: 0,
+  promptTokens: 0,
+  completionTokens: 0,
+  totalTokens: 0,
+};
 
 /** cause 里的真实原因必须带出来：只打 e.message 的话日志里只有"fetch failed"，无法定位 */
 function causeSuffix(e: Error & { cause?: { code?: string; errno?: number; message?: string } }): string {
@@ -41,6 +60,12 @@ function causeSuffix(e: Error & { cause?: { code?: string; errno?: number; messa
   const parts = [c.code, c.message].filter(Boolean);
   if (c.errno !== undefined) parts.push(`errno=${c.errno}`);
   return parts.length ? `（cause: ${parts.join(" / ")}）` : "";
+}
+
+/** 请求体里开了 enable_source，服务端会回搜索元数据；拿得到就用它当硬证据，比猜 token 数准 */
+function searchResultCount(data: Record<string, unknown>): number | null {
+  const list = (data.search_info as { search_results?: unknown } | undefined)?.search_results;
+  return Array.isArray(list) ? list.length : null;
 }
 
 export async function qwenSearch(prompt: string): Promise<string> {
@@ -76,23 +101,41 @@ export async function qwenSearch(prompt: string): Promise<string> {
         if (res.status !== 429 && res.status < 500) throw new FatalApiError(`千问 API ${res.status}: ${text}`);
         lastError = `千问 API ${res.status}: ${text}`; // 429/5xx 属临时故障，可重试
       } else {
-        const data = await res.json();
-        const u = (data.usage ?? {}) as { prompt_tokens?: number; completion_tokens?: number; total_tokens?: number };
-        // 拿输入 token 量做兜底判定“搜索到底有没有发生”：强制搜索生效时检索内容会灌进上下文
-        // （实测 3200~3600），没搜索时只剩提示词本身（实测 90）。低于阈值当失败，
-        // 走重试→报错→不写库，绝不让“没联网的模型猜测”混进 races.json。
-        if ((u.prompt_tokens ?? 0) < 800)
-          throw new Error(`千问 API 疑似未执行联网搜索（输入仅 ${u.prompt_tokens} token），拒绝采信`);
-        usage.calls++;
+        const data = await res.json() as Record<string, unknown>;
+        const u = ((data.usage ?? {}) as { prompt_tokens?: number; completion_tokens?: number; total_tokens?: number });
+        // 服务端已计费，先入账再判采信：拒采和重试的那几次同样花 token
+        usage.requests++;
         usage.promptTokens += u.prompt_tokens ?? 0;
         usage.completionTokens += u.completion_tokens ?? 0;
         usage.totalTokens += u.total_tokens ?? 0;
-        return data.choices[0].message.content as string;
+
+        const refuse = (why: string): never => {
+          usage.rejected++;
+          throw new UnverifiedResponseError(`无法确认联网搜索（${why}），拒绝采信`);
+        };
+        const found = searchResultCount(data);
+        if (found !== null) {
+          if (found === 0) refuse("搜索元数据结果条数为 0");
+        } else if (u.prompt_tokens === undefined || u.prompt_tokens === null) {
+          refuse("计量字段 usage.prompt_tokens 缺失，且响应无搜索元数据");
+        } else if (u.prompt_tokens < MIN_PROMPT_TOKENS) {
+          refuse(`输入仅 ${u.prompt_tokens} token，低于阈值 ${MIN_PROMPT_TOKENS}，且响应无搜索元数据`);
+        }
+        // 非字符串（多模态数组等）一律归一成空串走拒采，报错口径与"缺字段"保持一致
+        const raw = (data.choices as { message?: { content?: unknown } }[] | undefined)?.[0]?.message?.content;
+        const content = typeof raw === "string" ? raw : "";
+        if (!content) refuse("响应缺少 choices[0].message.content");
+        usage.calls++;
+        return content;
       }
     } catch (e) {
       if (e instanceof FatalApiError) throw e;
-      const err = e as Error & { cause?: { code?: string; errno?: number; message?: string } };
-      lastError = `千问 API 网络失败: ${err.message}${causeSuffix(err)}`;
+      if (e instanceof UnverifiedResponseError) {
+        lastError = `千问 API ${e.message}`; // 不加"网络失败"前缀：这不是连接问题
+      } else {
+        const err = e as Error & { cause?: { code?: string; errno?: number; message?: string } };
+        lastError = `千问 API 网络失败: ${err.message}${causeSuffix(err)}`;
+      }
     } finally {
       clearTimeout(timer);
     }
@@ -101,12 +144,12 @@ export async function qwenSearch(prompt: string): Promise<string> {
   throw new Error(lastError || "千问 API 未知错误");
 }
 
-/** 打印本次运行的 token 账单：每次跑完都打，成本可见才谈得上控制 */
+/** 打印本次运行的 token 账单：每次跑完都打，成本可见才谈得上控制。均值按请求数算，不按采信数 */
 export function logUsage(label: string): void {
-  const avg = usage.calls ? Math.round(usage.totalTokens / usage.calls) : 0;
-  const avgIn = usage.calls ? Math.round(usage.promptTokens / usage.calls) : 0;
+  const avg = usage.requests ? Math.round(usage.totalTokens / usage.requests) : 0;
+  const avgIn = usage.requests ? Math.round(usage.promptTokens / usage.requests) : 0;
   console.log(
-    `【token 账单】${label}：${usage.calls} 次调用｜输入 ${usage.promptTokens}（均值 ${avgIn}）｜` +
-    `输出 ${usage.completionTokens}｜合计 ${usage.totalTokens}（单次均值 ${avg}）｜模型 ${MODEL}`,
+    `【token 账单】${label}：请求 ${usage.requests} 次（采信 ${usage.calls}｜拒采 ${usage.rejected}）｜` +
+    `输入 ${usage.promptTokens}（均值 ${avgIn}）｜输出 ${usage.completionTokens}｜合计 ${usage.totalTokens}（单次均值 ${avg}）｜模型 ${MODEL}`,
   );
 }
