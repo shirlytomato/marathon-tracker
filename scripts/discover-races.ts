@@ -51,7 +51,9 @@ const VERIFY_PROMPT = (c: Candidate) =>
   `若找不到任何官方公告，confirmed 必须为 false、其余字段留空。只返回一个 JSON 对象：` +
   `{"confirmed":true或false,"raceDate":"官方公告的比赛日期 YYYY-MM-DD","regStart":"报名开始日期，非官方确切信息则为空字符串",` +
   `"regEnd":"报名截止日期，非官方确切信息则为空字符串","lotteryDate":"抽签日期，无则为空字符串",` +
-  `"events":["全程马拉松","半程马拉松" 等项目],"scale":"规模如 20000人，不确定则空字符串",` +
+  `"events":["全程马拉松","半程马拉松" 等项目],` +
+  `"scaleFull":"全程规模如 20000人，不确定则空字符串","scaleHalf":"半程规模如 10000人，不确定则空字符串",` +
+  `"scaleNote":"只公布总规模或其他项目规模时填这里，否则空字符串",` +
   `"officialSite":"赛事官网URL，未知则为空字符串","source":"官方公告来源一句话","sourceUrls":["对应官方公告的完整URL；无则空数组"]}`;
 
 interface Candidate {
@@ -62,7 +64,8 @@ interface Candidate {
 interface Verified {
   sourceUrls?: string[];
   confirmed?: boolean; raceDate?: string; regStart?: string; regEnd?: string;
-  lotteryDate?: string; events?: string[]; scale?: string; officialSite?: string; source?: string;
+  lotteryDate?: string; events?: string[]; scaleFull?: string; scaleHalf?: string; scaleNote?: string;
+  officialSite?: string; source?: string;
 }
 
 // API 调用失败计数：全部失败时必须让任务变红。
@@ -158,7 +161,9 @@ async function main() {
       regEnd: cleanText(v.regEnd),
       lotteryDate: cleanText(v.lotteryDate),
       regStatus: "pending",
-      scale: cleanText(v.scale),
+      scaleFull: cleanText(v.scaleFull),
+      scaleHalf: cleanText(v.scaleHalf),
+      scaleNote: cleanText(v.scaleNote),
       events: events.length ? events : ["全程马拉松"],
       category: "unknown", // 未核验认证不能自动标为 B 类
       sources: collectSourceHints([], v.sourceUrls, now.toISOString()),

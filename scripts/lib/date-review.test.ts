@@ -29,4 +29,23 @@ describe("赛期人工复核", () => {
     expect(() => approveDate([{ ...race, raceDate: "2026-11-02" }], proposal, "https://example.org/notice", now)).toThrow("已变化");
     expect(() => approveDate([race], { ...proposal, to: "2026-10-20" }, "https://example.org/notice", now)).toThrow("截止");
   });
+
+  // v7：名录只公布到月的场次，候选是"把月份落成具体日"，from 记的就是那个月份
+  it("赛期只到月：以 raceMonth 作为候选原值，批准写入精确日并撤掉月份字段", () => {
+    const monthRace: Race = { ...race, raceDate: undefined, raceMonth: "2026-11" };
+    const p = proposeDate(monthRace, "2026-11-08", ["https://example.org/notice"], "官宣具体比赛日", now)!;
+    expect(p.from).toBe("2026-11");
+    expect(p.id).toBe("demo:2026-11:2026-11-08");
+    const [next] = approveDate([monthRace], p, "https://example.org/notice", now);
+    expect(next.raceDate).toBe("2026-11-08");
+    // 精确日入库后若仍留着旧月份，两个字段一旦跨月就自相矛盾，verify-data 会拦下整批发布
+    expect(next.raceMonth).toBeUndefined();
+  });
+
+  it("赛期只到月：跨届候选照样不入队，批准时仍按新精确日拦报名冲突", () => {
+    const monthRace: Race = { ...race, raceDate: undefined, raceMonth: "2026-11" };
+    expect(proposeDate(monthRace, "2027-11-08", [], "跨届", now)).toBeNull();
+    const p = proposeDate(monthRace, "2026-10-20", [], "提前到上月", now)!;
+    expect(() => approveDate([monthRace], p, "https://example.org/notice", now)).toThrow("截止");
+  });
 });

@@ -17,7 +17,7 @@ const INTERNATIONAL: Race[] = [
   {
     id: "boston-marathon", name: "波士顿马拉松", country: "美国", city: "波士顿",
     raceDate: "2026-04-20", location: "霍普金顿（起点）", regStatus: "finished",
-    needLottery: false, fee: "需达到 BQ 资格成绩", events: ["全程马拉松"], category: "major",
+    needLottery: false, events: ["全程马拉松"], category: "major",
     officialSite: "https://www.baa.org", updatedAt: UPDATED,
   },
   {

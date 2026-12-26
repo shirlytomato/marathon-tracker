@@ -1,94 +1,144 @@
-import { withGeneralRegistration } from "@/lib/status";
-import RaceEvidence from "./RaceEvidence";
-import type { Race, DisplayStatus } from "@/types/race";
-import { formatCheckedAt } from "@/lib/freshness";
-import { deriveStatus, daysLeftUntil } from "@/lib/status";
+import type { Race } from "@/types/race";
+import { dayGap, deriveStatus, daysLeftUntil, STATUS_LABEL, withGeneralRegistration } from "@/lib/status";
+import { factBits, locationLine, lotteryRow, registrationRow, type FactChunk } from "@/lib/presentation";
+import { raceDateLabel, raceYear } from "@/lib/race-date";
+import { bandDate, bandTone, bibCount } from "@/lib/bib";
+import type { RaceTab } from "@/lib/categories";
+import { LevelMark } from "./Badge";
+import RaceDetails from "./RaceDetails";
 
-const STATUS_STYLE: Record<DisplayStatus, { label: string; cls: string }> = {
-  open: { label: "报名中", cls: "bg-emerald-50 text-emerald-700 border-emerald-200" },
-  today: { label: "今日开跑", cls: "bg-orange-500 text-white border-orange-500" },
-  drawing: { label: "抽签中", cls: "bg-amber-50 text-amber-700 border-amber-200" },
-  pending: { label: "待开放", cls: "bg-violet-50 text-violet-700 border-violet-200" },
-  closed: { label: "报名已截止", cls: "bg-slate-100 text-slate-600 border-slate-200" },
-  finished: { label: "已结束", cls: "bg-slate-50 text-slate-400 border-slate-100" },
-};
+const FULL = "全程马拉松";
+const HALF = "半程马拉松";
 
-const CATEGORY_STYLE: Record<Race["category"], { label: string; cls: string }> = {
-  unknown: { label: "认证待核验", cls: "bg-slate-100 text-slate-600" },
-  A: { label: "A类", cls: "bg-amber-50 text-amber-700" },
-  B: { label: "B类", cls: "bg-blue-50 text-blue-700" },
-  platinum: { label: "白金标", cls: "bg-slate-800 text-white" },
-  gold: { label: "金标", cls: "bg-yellow-100 text-yellow-800" },
-  major: { label: "大满贯", cls: "bg-indigo-600 text-white" },
-};
+/** 项目行：只办一项说「只办」，两项并列写「设」，还有别的就缀个「等」 */
+function eventsLabel(race: Race): string {
+  const set = new Set(race.events.map(e => e.trim()).filter(Boolean));
+  const others = [...set].filter(e => e !== FULL && e !== HALF);
+  const base = set.has(FULL) && set.has(HALF) ? "设全马 · 半马" : set.has(FULL) ? "只办全马" : set.has(HALF) ? "只办半马" : null;
+  if (!base) return [...set].join(" · ") || "项目待公布";
+  return others.length ? `${base} 等` : base;
+}
 
-export default function RaceCard({ race, now }: { race: Race; now: Date }) {
-  race = withGeneralRegistration(race);
+/** 数值脚注：项目名/文字前缀 + 数字 + 小字单位，段与段之间只用一个点，不列格子 */
+function Chunks({ chunks }: { chunks: FactChunk[] }) {
+  return (
+    <>
+      {chunks.map((chunk, i) => (
+        <span key={i}>
+          {i > 0 && <u>·</u>}
+          {chunk.name && `${chunk.name} `}
+          {chunk.text && `${chunk.text} `}
+          {chunk.num && (
+            <>
+              <b>{chunk.num}</b>
+              {chunk.unit && <em>{chunk.unit}</em>}
+            </>
+          )}
+        </span>
+      ))}
+    </>
+  );
+}
+
+export default function RaceCard({ race: input, now, tab, no }: { race: Race; now: Date; tab?: RaceTab; no?: number }) {
+  const race = withGeneralRegistration(input);
   const status = deriveStatus(race, now);
-  const st = STATUS_STYLE[status];
-  const cat = CATEGORY_STYLE[race.category];
-
-  // 倒计时按自然日算：今天截止 = 0
+  const resolvedTab: RaceTab = tab ?? (race.country === "中国" ? "domestic" : "international");
   const daysLeft = race.regEnd ? daysLeftUntil(race.regEnd, now) : null;
-
-  // 报名中且 7 天内截止 → 红色高亮
   const urgent = status === "open" && daysLeft !== null && daysLeft <= 7;
+  const count = bibCount(race, now);
 
-  // 规模与报名费刻意不上卡片：全站仅 47/331 与 10/331 有值，逐场显示会让卡片长短不齐；数据字段保留
-  const details = [
-    race.events.join(" / "),
-    race.lotteryDate && `抽签 ${race.lotteryDate.slice(5)}`,
-    `记录更新 ${formatCheckedAt(race.updatedAt)}（北京时间）`,
-  ].filter(Boolean);
+  const scale = factBits(race, "scale");
+  const fee = factBits(race, "fee");
+  const hasScale = scale.chunks.length > 0;
+  const hasFee = fee.chunks.length > 0;
+  const bothMissing = !hasScale && !hasFee;
+  /** 全马半马都办了、分项费用只填了一档：缺的那档明写待补，免得被当成两档同价 */
+  const feeGap = (() => {
+    const events = new Set(race.events.map(e => e.trim()));
+    if (!events.has(FULL) || !events.has(HALF)) return null;
+    const named = fee.chunks.map(c => c.name);
+    if (named.includes("全马") && !named.includes("半马")) return "半马 待补";
+    if (named.includes("半马") && !named.includes("全马")) return "全马 待补";
+    return null;
+  })();
 
-  const dateLabel = `${race.raceDate.slice(5, 7)}月${race.raceDate.slice(8)}日`;
+  const regCls = !race.regStart && !race.regEnd && status === "pending" ? "na" : status === "open" ? "now" : status === "pending" ? (race.regStart ? "next" : "na") : "done";
+  const lotteryCls =
+    race.needLottery === false ? "na"
+      : status === "drawing" ? "now"
+      : race.lotteryDate ? (dayGap(race.lotteryDate, now) <= 0 ? "done" : "next")
+      : "na";
 
   return (
-    <div className={`rounded-xl border bg-white p-5 shadow-sm transition-shadow hover:shadow-md lg:p-6 ${
-      urgent ? "border-red-300 ring-1 ring-red-200" : "border-slate-200"
-    }`}>
-      <div className="flex flex-wrap items-center gap-2">
-        <span className={`rounded-md border px-2 py-0.5 text-xs font-semibold lg:text-sm ${st.cls}`}>{status === "pending" && race.registrationChannels?.length && !race.registrationChannels.some(channel => channel.kind === "general") ? "普通报名待核验" : st.label}</span>
-        <span className={`rounded px-1.5 py-0.5 text-xs font-medium lg:text-sm ${cat.cls}`}>{race.category === "B" && !race.sources?.some(source => source.scope === "category" && source.verifiedAt) ? "B类（待核验）" : cat.label}</span>
-        {race.needLottery && (
-          <span className="rounded-md bg-violet-50 px-2 py-0.5 text-xs font-medium text-violet-700 lg:text-sm">需抽签</span>
-        )}
-        {urgent && daysLeft !== null && (
-          <span className="ml-auto rounded-md bg-red-50 px-2 py-0.5 text-xs font-bold text-red-600">
-            ⏰ {daysLeft === 0 ? "今天截止" : `${daysLeft} 天后截止`}
+    <article className={`bib band-${bandTone(status)}${status === "finished" ? " fin" : ""}`}>
+      <div className="band">
+        <span className="no">{no !== undefined ? `NO. ${String(no).padStart(2, "0")}` : ""}</span>
+        <span className="st">{STATUS_LABEL[status]}</span>
+        <span className="rt">{bandDate(race)}</span>
+      </div>
+      <div className="card">
+        <div className="num">
+          <span className={`cd${count.wide ? " l3" : ""}${count.value === "—" ? " dash" : ""}`}>
+            {count.value}
+            {count.unit && <i>{count.unit}</i>}
           </span>
-        )}
+          <span className="cl">{count.label}</span>
+        </div>
+        <div className="info">
+          <h3 className="nm">
+            {race.name}
+            <LevelMark category={race.category} tab={resolvedTab} year={raceYear(race)} />
+          </h3>
+          <p className="mt">
+            <span>{locationLine(race)}</span>
+            <span className="dv">/</span>
+            {hasScale ? (
+              <>
+                <span>
+                  {scale.combined && "全马 · 半马 合计 "}
+                  <Chunks chunks={scale.chunks} />
+                </span>
+                {scale.combined && <span className="np">未分项</span>}
+              </>
+            ) : (
+              <span>{eventsLabel(race)}</span>
+            )}
+          </p>
+          <div className="chain">
+            <div className={`r ${regCls}`}>
+              <span className="k">报名</span>
+              <span className={status === "open" ? "live" : "past"}>{registrationRow(race, now)}</span>
+              {urgent && <span className="urgent">{daysLeft === 0 ? "今天截止" : `${daysLeft} 天后截止`}</span>}
+            </div>
+            <div className={`r ${lotteryCls}`}>
+              <span className="k">抽签</span>
+              <span className={race.needLottery === false || !race.lotteryDate ? "miss" : "past"}>{lotteryRow(race)}</span>
+            </div>
+            <div className={`r ${status === "finished" ? "done" : status === "today" ? "now" : "next"}`}>
+              <span className="k">比赛</span>
+              <span className="race">{raceDateLabel(race)}</span>
+            </div>
+          </div>
+          {bothMissing ? (
+            <div className="fn pale">
+              <span>规模与报名费均未公布</span>
+            </div>
+          ) : hasFee ? (
+            <div className="fn">
+              <span className="lb">报名费</span>
+              <Chunks chunks={fee.chunks} />
+              {feeGap && <span className="np">{feeGap}</span>}
+            </div>
+          ) : (
+            <div className="fn pale">
+              <span className="lb">报名费</span>
+              <span>待公布</span>
+            </div>
+          )}
+          <RaceDetails race={race} now={now} />
+        </div>
       </div>
-
-      {/* 主信息行：赛事名。officialSite 不再单独成链接行，仅作信息来源并入「来源与报名通道」面板 */}
-      <div className="mt-2 flex flex-wrap items-start gap-x-3 gap-y-1">
-        <h3 className="min-w-0 break-words text-xl font-bold tracking-tight text-slate-900 lg:text-2xl">{race.name}</h3>
-      </div>
-
-      {/* 关键行：比赛日期 · 地点 · 报名截止（跑者最关心的三件事） */}
-      <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-500 lg:text-base">
-        <span className="font-semibold text-slate-800">
-          {race.raceDate.slice(0, 4)}年{dateLabel}
-        </span>
-        <span>{[race.country === "中国" ? race.province : race.country, race.city].filter(Boolean).join(" · ")}</span>
-        {status === "today" ? (
-          <span className="font-bold text-orange-600">{race.location ? `今日鸣枪 · ${race.location}` : "今日鸣枪开跑"}</span>
-        ) : status === "open" && race.regEnd && daysLeft !== null ? (
-          <span className={urgent ? "font-bold text-red-600" : "font-semibold text-emerald-600"}>
-            报名 {daysLeft === 0 ? "今天截止" : `还剩 ${daysLeft} 天`}
-          </span>
-        ) : race.regStart && race.regEnd ? (
-          <span>报名 {race.regStart.slice(5)} 至 {race.regEnd.slice(5)}</span>
-        ) : status !== "finished" ? (
-          <span>报名日期未收录</span>
-        ) : null}
-      </div>
-
-      {/* 次要信息：弱化一行，无需交互 */}
-      {details.length > 0 && (
-        <p className="mt-1.5 text-xs text-slate-400 lg:text-sm">{details.join(" · ")}</p>
-      )}
-      <RaceEvidence race={race} now={now} />
-    </div>
+    </article>
   );
 }

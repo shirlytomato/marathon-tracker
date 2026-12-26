@@ -1,4 +1,4 @@
-import type { Race, RaceSource, RegistrationChannel } from "@/types/race";
+import type { HistoricSite, Race, RaceSource, RegistrationChannel } from "@/types/race";
 
 export function isHttpUrl(value: unknown): value is string {
   if (typeof value !== "string") return false;
@@ -12,6 +12,14 @@ export function isCalendarDate(value: unknown): value is string {
   return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
 }
 const object = (value: unknown): value is Record<string, unknown> => !!value && typeof value === "object" && !Array.isArray(value);
+
+export function validHistoricSites(value: unknown): value is HistoricSite[] {
+  return Array.isArray(value) && value.every(site => object(site)
+    && Object.keys(site).every(key => ["year", "url", "alive"].includes(key))
+    && typeof site.year === "number" && Number.isInteger(site.year) && site.year >= 1000 && site.year <= 9999
+    && isHttpUrl(site.url)
+    && (site.alive === undefined || typeof site.alive === "boolean"));
+}
 
 export function validSources(value: unknown): value is RaceSource[] {
   return Array.isArray(value) && value.every(source => object(source)

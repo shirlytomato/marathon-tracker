@@ -44,14 +44,24 @@ describe("screenRace", () => {
 
 describe("validYear", () => {
   it("只放行与赛期同年的合法日期", () => {
-    expect(validYear("2026-10-01", "2026-12-06")).toBe(true);
-    expect(validYear("2025-10-01", "2026-12-06")).toBe(false); // 往年数据污染
-    expect(validYear("2027-10-01", "2026-12-06")).toBe(false);
+    expect(validYear("2026-10-01", { raceDate: "2026-12-06" })).toBe(true);
+    expect(validYear("2025-10-01", { raceDate: "2026-12-06" })).toBe(false); // 往年数据污染
+    expect(validYear("2027-10-01", { raceDate: "2026-12-06" })).toBe(false);
   });
 
   it("格式非法一律拒绝", () => {
-    expect(validYear("2026-1-1", "2026-12-06")).toBe(false);
-    expect(validYear("2026", "2026-12-06")).toBe(false);
+    expect(validYear("2026-1-1", { raceDate: "2026-12-06" })).toBe(false);
+    expect(validYear("2026", { raceDate: "2026-12-06" })).toBe(false);
+  });
+
+  // v7：田协名录里 245 场只公布到月，校验口径必须跟着降到"同年"而不是拿空串比年份
+  it("赛期只公布到月时按该月所属年份校验", () => {
+    expect(validYear("2027-03-15", { raceMonth: "2027-11" })).toBe(true);
+    expect(validYear("2026-12-01", { raceMonth: "2027-03" })).toBe(false);
+  });
+
+  it("没有赛期时无从校验，一律拒绝", () => {
+    expect(validYear("2027-03-15", {})).toBe(false);
   });
 });
 
@@ -70,6 +80,20 @@ describe("dateConflict", () => {
 
   it("格式非法的日期不参与比较（交给格式检查那条规则拦）", () => {
     expect(dateConflict({ raceDate: "2026-10-25", regEnd: "10-25" })).toBeNull();
+  });
+
+  // v7：只到月的场次证不出"截止日早于比赛日"，只能拦明显跨到比赛月之后的
+  it("赛期只到月：截止落在比赛月之后才拦，同月内放过", () => {
+    expect(dateConflict({ raceMonth: "2027-03", regEnd: "2027-04-02" })).toContain("比赛月");
+    expect(dateConflict({ raceMonth: "2027-03", regEnd: "2027-03-20" })).toBeNull();
+  });
+
+  it("赛期只到月也照样拦报名窗口倒挂", () => {
+    expect(dateConflict({ raceMonth: "2027-03", regStart: "2027-02-10", regEnd: "2027-01-10" })).toContain("晚于截止");
+  });
+
+  it("两个赛期字段都缺时不做赛期比较", () => {
+    expect(dateConflict({ regEnd: "2027-04-02" })).toBeNull();
   });
 });
 
@@ -144,6 +168,37 @@ describe("findDuplicate", () => {
 
   it("赛期不同则不走包含与同城规则", () => {
     expect(findDuplicate({ name: "2026北京昌平马拉松", raceDate: "2026-11-29" }, 库)).toBeUndefined();
+  });
+});
+
+// v7：名录里 245 场只公布到月。这些场次入库后就是"库里的一条"，
+// 若去重仍只比 raceDate，巡检发现的同名到日赛事会绕过去重重复入库。
+describe("findDuplicate：赛期只公布到月", () => {
+  const 月库 = [
+    { id: "顺德容桂马拉松", name: "顺德容桂马拉松", raceMonth: "2027-12", city: "顺德" },
+    { id: "昌平马拉松", name: "昌平马拉松", raceMonth: "2027-10" },
+  ];
+
+  it("库内只到月、候选到日：同名同年仍算同一场", () => {
+    expect(findDuplicate({ name: "2027顺德容桂马拉松", raceDate: "2027-12-05", city: "顺德" }, 月库)?.id)
+      .toBe("顺德容桂马拉松");
+  });
+
+  it("库内只到月：候选落到同一月份才走包含规则", () => {
+    expect(findDuplicate({ name: "2027容桂马拉松", raceDate: "2027-12-05" }, 月库)?.id)
+      .toBe("顺德容桂马拉松");
+    expect(findDuplicate({ name: "2027容桂马拉松", raceDate: "2027-11-05" }, 月库)).toBeUndefined();
+  });
+
+  it("双方都只到月：同月才算，跨月不算", () => {
+    expect(findDuplicate({ name: "北京昌平马拉松", raceMonth: "2027-10" }, 月库)?.id).toBe("昌平马拉松");
+    expect(findDuplicate({ name: "北京昌平马拉松", raceMonth: "2027-11" }, 月库)).toBeUndefined();
+  });
+
+  it("任一方没有赛期时不判重复（无赛期 ≠ 同年）", () => {
+    expect(findDuplicate({ name: "顺德容桂马拉松" }, 月库)).toBeUndefined();
+    expect(findDuplicate({ name: "顺德容桂马拉松", raceDate: "2027-12-05" }, [{ id: "x", name: "顺德容桂马拉松" }]))
+      .toBeUndefined();
   });
 });
 

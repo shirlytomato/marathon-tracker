@@ -3,11 +3,14 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import type { Race } from "@/types/race";
 import { deriveStatus, computeStats } from "@/lib/status";
+import { formatCheckedAt } from "@/lib/freshness";
+import { raceMonthKey, raceSortKey } from "@/lib/race-date";
 import StatsBar from "./StatsBar";
 import FilterBar from "./FilterBar";
 import { DEFAULT_FILTERS, filterRaces, parseRaceView, serializeRaceView, type RaceView } from "@/lib/filters";
+import { levelOptions, type RaceTab } from "@/lib/categories";
 import RaceCard from "./RaceCard";
-import RegistrationList from "./RegistrationList";
+import { ArrowUpIcon, MedalIcon, RotateCcwIcon, SearchIcon } from "./icons";
 
 const subscribeToUrl = (listener: () => void) => {
   window.addEventListener("popstate", listener);
@@ -22,6 +25,10 @@ const getServerSearch = () => "";
 
 /** 备案号预留位：完成 ICP 备案后填入备案号（如 "京ICP备XXXXXXXX号"），页脚会自动展示 */
 const ICP_NUMBER = "";
+
+const DOMESTIC_LEVELS = levelOptions("domestic");
+const WA_TIERS = DOMESTIC_LEVELS.filter(level => level.icon);
+const CAA_TIERS = DOMESTIC_LEVELS.filter(level => !level.icon);
 
 export default function Tracker({ races, nowIso }: { races: Race[]; nowIso: string }) {
   // 页面是构建时一次性生成的静态页，nowIso 只代表构建那一刻，只用作首屏兜底；
@@ -67,6 +74,7 @@ export default function Tracker({ races, nowIso }: { races: Race[]; nowIso: stri
   const tabRaces = tab === "domestic" ? domestic : international;
 
   const stats = useMemo(() => computeStats(tabRaces, now), [tabRaces, now]);
+  const todayCount = useMemo(() => tabRaces.filter(r => deriveStatus(r, now) === "today").length, [tabRaces, now]);
   const regions = useMemo(() => {
     const set = new Set<string>();
     for (const r of tabRaces) {
@@ -76,150 +84,206 @@ export default function Tracker({ races, nowIso }: { races: Race[]; nowIso: stri
     return [...set].sort((a, b) => a.localeCompare(b, "zh-Hans-CN"));
   }, [tabRaces, tab]);
 
-  const events = useMemo(() => [...new Set(tabRaces.flatMap(r => r.events))].sort(), [tabRaces]);
   const filtered = useMemo(() => filterRaces(races, view, now), [races, view, now]);
 
-  // 今日开跑：比赛日当天的赛事单独成组置顶（当天不再标"已结束"）
+  // 今日开跑：比赛日当天的赛事单独成组置顶（当天不再标"已完赛"）
   const racingToday = useMemo(
     () => filtered.filter(r => deriveStatus(r, now) === "today"),
     [filtered, now],
   );
-  // 报名雷达：报名中的赛事置顶横滑，按截止紧迫度排序
-  const openRaces = useMemo(
-    () => filtered.filter(r => deriveStatus(r, now) === "open"),
-    [filtered, now],
-  );
-  // 月份分组：筹备/抽签/已截止的未开赛赛事
+  // 月份分组：报名中 / 筹备 / 抽签 / 待开跑的未开赛赛事
+  // 只公布到月（契约 v7）的场次按当月 1 日参与排序，落进同一个月份分组；没有赛期的沉底到「赛期待定」组
   const upcoming = useMemo(
-    () => filtered.filter(r => ["pending", "drawing", "closed"].includes(deriveStatus(r, now)))
-      .sort((a, b) => a.raceDate.localeCompare(b.raceDate)),
+    () => filtered.filter(r => ["pending", "open", "drawing", "closed"].includes(deriveStatus(r, now)))
+      .sort((a, b) => raceSortKey(a) - raceSortKey(b)),
     [filtered, now],
   );
   const finished = useMemo(
     () => filtered.filter(r => deriveStatus(r, now) === "finished")
-      .sort((a, b) => b.raceDate.localeCompare(a.raceDate)),
+      .sort((a, b) => raceSortKey(b) - raceSortKey(a)),
     [filtered, now],
   );
-  const monthOptions = useMemo(() => [...new Set(filterRaces(races, { tab, filters: { ...filters, month: "" } }, now).map(r => r.raceDate.slice(0, 7)))].sort(), [races, tab, filters, now]);
-  const months = useMemo(() => [...new Set(upcoming.map(r => r.raceDate.slice(0, 7)))], [upcoming]);
+  const monthOptions = useMemo(() => [...new Set(filterRaces(races, { tab, filters: { ...filters, month: "" } }, now).map(raceMonthKey).filter(Boolean))].sort(), [races, tab, filters, now]);
+  const months = useMemo(() => [...new Set(upcoming.map(raceMonthKey))], [upcoming]);
   const byMonth = useMemo(() => {
     const map = new Map<string, Race[]>();
     for (const r of upcoming) {
-      const m = r.raceDate.slice(0, 7);
+      const m = raceMonthKey(r);
       map.set(m, [...(map.get(m) ?? []), r]);
     }
     return map;
   }, [upcoming]);
 
-  return (
-    <div className="min-h-screen bg-orange-50">
-      {/* 品牌头图：21:9 宽幅 banner（源自朋友圈主图素材），底部淡出已做进图片本体 */}
-      <header>
-        <h1 className="sr-only">国内外马拉松赛事追踪 — 愿你每一次奔跑，都是 Personal Best</h1>
-        <img
-          src="/hero.jpg"
-          alt="国内外马拉松赛事追踪 — Run Your Personal Best，愿你每一次奔跑都是自己的 PB"
-          className="block w-full"
-        />
-      </header>
+  const activeStatus: "open" | "drawing" | "" =
+    filters.quick !== "finished" && (filters.status === "open" || filters.status === "drawing") ? filters.status : "";
+  const toggleStatus = (status: "open" | "drawing") => setView({
+    tab,
+    filters: { ...filters, status: activeStatus === status ? "" : status, quick: "unfinished" },
+  });
+  const jumpToToday = () => document.getElementById("racing-today")?.scrollIntoView({ behavior: "smooth" });
 
-      <main className="mx-auto mt-6 max-w-6xl px-4 pb-10">
-        {/* 国内 / 国际切换：小按钮置于统计卡片上方 */}
-        <div className="mb-2 flex gap-1.5">
-          {([["domestic", "🇨🇳 全国赛事"], ["international", "🌍 国际赛事"]] as const).map(([k, label]) => (
+  const tabs: { key: RaceTab; label: string; count: number }[] = [
+    { key: "domestic", label: "国内赛事", count: domestic.length },
+    { key: "international", label: "海外赛事", count: international.length },
+  ];
+
+  return (
+    <div className="page">
+      <h1 className="sr-only">国内外马拉松赛事追踪 — 愿你每一次奔跑，都是 Personal Best</h1>
+      <main className="wrap">
+        {/* 头图：一张摊开的大号码布，替掉原来的 hero.jpg 位图（文字不再烙死在图里） */}
+        <article className="bib hero">
+          <span className="perf" />
+          <div className="top">
+            <span className="brand">PBRUN.RUN</span>
+            <span className="sep" />
+            <span className="tag">号码布 No.2027 赛季</span>
+            <span className={`live${todayCount > 0 ? "" : " idle"}`}>今日开跑 {todayCount} 场</span>
+          </div>
+          <div className="body">
+            <div>
+              <p className="eyebrow">国内外马拉松赛事追踪</p>
+              <p className="title">
+                每一次奔跑，<br />
+                都是 <span className="hl"><em>Personal Best</em></span>
+              </p>
+              <p className="legend">
+                <b>国内</b> = 田协 A 类全收 + 江浙沪 B 类；<b>海外</b> = 世界马拉松大满贯 + 白金标。
+              </p>
+              <div className="lvl-legend" aria-label="认证标牌等级：世界田联由高到低，中国田协 A 类、B 类">
+                <span className="lg-grp">
+                  <span className="lg-title">世界田联标牌</span>
+                  <span className="lg-hint">由高到低</span>
+                  {WA_TIERS.map((tier, i) => (
+                    <span className="lg-tier" key={tier.key}>
+                      {i > 0 && <span className="lg-arrow" aria-hidden="true">›</span>}
+                      <img src={tier.icon} alt={`${tier.org}${tier.label}`} />
+                      <b>{tier.label}</b>
+                    </span>
+                  ))}
+                </span>
+                <span className="lg-grp">
+                  <span className="lg-title">中国田协</span>
+                  {CAA_TIERS.map((tier, i) => (
+                    <span className="lg-tier" key={tier.key}>
+                      {i > 0 && <span className="lg-arrow" aria-hidden="true">·</span>}
+                      <b>{tier.label}</b>
+                    </span>
+                  ))}
+                </span>
+              </div>
+            </div>
+            <div className="plate">
+              <p className="ph">已收录赛事</p>
+              <p className="pv">{races.length}</p>
+              <p className="pl">
+                国内 <b>{domestic.length}</b> · 海外 <b>{international.length}</b><br />
+                更新至 {formatCheckedAt(nowIso).slice(0, 10)}
+              </p>
+            </div>
+          </div>
+        </article>
+
+        {/* 一级切换 = 起点道次板：选中整块填墨，与下面的白布状态卡拉开两级 */}
+        <div className="lanes">
+          {tabs.map((item, i) => (
             <button
-              key={k}
-              onClick={() => setView({ tab: k, filters: DEFAULT_FILTERS })}
-              aria-pressed={tab === k}
-              className={`min-h-11 rounded-full px-4 py-2 text-sm font-semibold transition-colors lg:px-4 lg:py-1.5 lg:text-sm ${
-                tab === k ? "bg-orange-500 text-white shadow-sm" : "border border-orange-200 bg-white text-slate-600 hover:bg-orange-50"
-              }`}
+              key={item.key}
+              onClick={() => setView({ tab: item.key, filters: DEFAULT_FILTERS })}
+              aria-pressed={tab === item.key}
+              className={`lane${tab === item.key ? " on" : ""}`}
             >
-              {label}
-              <span className="ml-1 opacity-70">{k === "domestic" ? domestic.length : international.length}</span>
+              <span className="idx">LANE {i + 1}</span>
+              <span className="lb">{item.label}</span>
+              <span className="ct">{item.count}</span>
             </button>
           ))}
         </div>
-        <StatsBar open={stats.open} drawing={stats.drawing} races={tabRaces} now={now} deployedAt={nowIso} />
+
+        <StatsBar open={stats.open} drawing={stats.drawing} todayCount={todayCount}
+          activeStatus={activeStatus} onToggleStatus={toggleStatus} onJumpToday={jumpToToday}
+          races={tabRaces} now={now} deployedAt={nowIso} />
 
         {/* 先筛选再浏览：手机上无需越过整排报名卡片寻找搜索框。 */}
-        <section aria-label="筛选赛事" className="race-filter-toolbar sticky top-0 z-10 -mx-4 mt-4 bg-orange-50/90 px-4 py-2 backdrop-blur-xl">
-          <FilterBar filters={filters} regions={regions} events={events} months={monthOptions}
+        <section aria-label="筛选赛事" className="race-filter-toolbar">
+          <FilterBar filters={filters} regions={regions} months={monthOptions} tab={tab} total={filtered.length}
             onChange={patch => setView({ tab, filters: { ...filters, ...patch } }, "keyword" in patch)}
             onReset={resetFilters} />
-          <p role="status" aria-live="polite" aria-atomic="true" className="px-1 pt-2 text-xs text-slate-600">
-            找到 {filtered.length} 场赛事 · {tab === "domestic" ? "全国" : "国际"} · {filters.quick === "finished" ? "已结束" : filters.quick === "all" ? "全部赛期" : "未结束"}
-          </p>
         </section>
 
-        {/* 今日开跑：比赛当天的赛事单独成组 */}
+        {/* 今日开跑：比赛当天的赛事单独成组置顶 */}
         {racingToday.length > 0 && (
-          <section className="mt-4">
-            <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900 lg:text-xl">
-              🏃 今日开跑
-              <span className="rounded-full bg-orange-100 px-2 py-0.5 text-xs font-semibold text-orange-600">{racingToday.length}</span>
+          <section id="racing-today" className="race-month-section">
+            <h2 className="grp">
+              <span className="txt">今日开跑</span>
+              <span className="cnt">{racingToday.length}</span>
+              <span className="rule" />
             </h2>
-            <div className="mt-3 space-y-3">
-              {racingToday.map(r => <RaceCard key={r.id} race={r} now={now} />)}
+            <div className="stack">
+              {racingToday.map(r => <RaceCard key={r.id} race={r} now={now} tab={tab} />)}
             </div>
           </section>
         )}
 
-        <RegistrationList races={openRaces} now={now} />
-
         {/* 月份分组列表 */}
         {months.map(m => (
-          <section key={m} id={`month-${m}`} className="race-month-section mt-8">
-            <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900 lg:text-xl">
-              🗓️ {m.slice(0, 4)}年{Number(m.slice(5))}月
-              <span className="rounded-full bg-orange-100 px-2 py-0.5 text-xs font-semibold text-orange-600">{byMonth.get(m)?.length}</span>
+          <section key={m} id={`month-${m}`} className="race-month-section">
+            <h2 className="grp m">
+              <span className="txt">{m ? `${m.slice(0, 4)}年${Number(m.slice(5))}月` : "赛期待定"}</span>
+              <span className="cnt">{byMonth.get(m)?.length}</span>
+              <span className="rule" />
             </h2>
-            <div className="mt-3 space-y-3">
-              {byMonth.get(m)?.map(r => <RaceCard key={r.id} race={r} now={now} />)}
+            <div className="stack">
+              {byMonth.get(m)?.map(r => <RaceCard key={r.id} race={r} now={now} tab={tab} />)}
             </div>
           </section>
         ))}
 
-        {/* 已结束赛事：沉底弱展示 */}
+        {/* 已完赛赛事：沉底弱展示 */}
         {finished.length > 0 && (
-          <section className="mt-10">
-            <h2 className="flex items-center gap-2 text-lg font-bold text-slate-400 lg:text-xl">
-              🏁 已结束
-              <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-400">{finished.length}</span>
+          <section>
+            <h2 className="grp pale">
+              <span className="txt">已完赛</span>
+              <span className="cnt">{finished.length}</span>
+              <span className="rule" />
             </h2>
-            <div className="mt-3 space-y-2">
-              {finished.map(r => <RaceCard key={r.id} race={r} now={now} />)}
+            <div className="stack tight">
+              {finished.map(r => <RaceCard key={r.id} race={r} now={now} tab={tab} />)}
             </div>
           </section>
         )}
 
         {filtered.length === 0 && (
-          <div className="mt-8 rounded-2xl border border-dashed border-orange-200 bg-white p-12 text-center text-slate-400">
-            <p>🔍 没有符合条件的赛事</p>
-            <p className="mt-2 text-sm">试试搜索城市或国家，或减少筛选条件。</p>
-            <button type="button" onClick={resetFilters} className="mt-4 min-h-11 rounded-xl bg-orange-500 px-5 text-sm font-semibold text-white hover:bg-orange-600">重置筛选</button>
+          <div className="empty">
+            <SearchIcon />
+            <p className="big">0</p>
+            <p className="t">没有符合条件的赛事</p>
+            <p className="s">试试搜索城市或国家，或减少筛选条件。</p>
+            <div className="ft">
+              <button type="button" onClick={resetFilters} className="rst">
+                <RotateCcwIcon />重置筛选
+              </button>
+            </div>
           </div>
         )}
 
-        <footer className="mt-12 border-t border-orange-100 pt-6 text-center">
-          <p className="text-base font-semibold text-orange-500">愿您下一次冲线，都是自己的 Personal Best 🏅</p>
-          <p className="mt-2 text-xs text-slate-400">
-            为爱发电 · 数据每日更新 · 数据以组委会官方公告为准 ·{" "}
-            <a href="https://github.com/shirlytomato/marathon-tracker" target="_blank" rel="noreferrer"
-               className="text-slate-500 underline decoration-dotted hover:text-orange-500">GitHub 开源</a>
+        <footer className="foot">
+          <p className="pb">
+            愿您下一次冲线，都是自己的 <em>Personal Best</em>
+            <MedalIcon />
           </p>
-          {ICP_NUMBER && <p className="mt-1 text-xs text-slate-400">{ICP_NUMBER}</p>}
+          <p className="sub">
+            为爱发电 · 数据每日更新 · 数据以组委会官方公告为准 ·{" "}
+            <a href="https://github.com/shirlytomato/marathon-tracker" target="_blank" rel="noreferrer">GitHub 开源</a>
+          </p>
+          {ICP_NUMBER && <p className="sub">{ICP_NUMBER}</p>}
         </footer>
       </main>
 
       {/* 返回顶部：月份导航跳转后可一键回顶 */}
       {showTop && (
-        <button
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          aria-label="返回顶部"
-          className="fixed bottom-6 right-4 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-orange-500 text-lg text-white shadow-lg transition-colors hover:bg-orange-600 sm:right-6"
-        >
-          ↑
+        <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="返回顶部" className="totop">
+          <ArrowUpIcon />
         </button>
       )}
     </div>

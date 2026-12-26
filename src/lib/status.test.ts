@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { deriveStatus, sortRaces, computeStats, daysLeftUntil, toStoredStatus } from "./status";
+import { deriveStatus, sortRaces, computeStats, daysLeftUntil, toStoredStatus, STATUS_LABEL } from "./status";
 import type { Race } from "@/types/race";
 
 const now = new Date("2026-08-21T08:00:00+08:00");
@@ -117,5 +117,42 @@ describe("computeStats", () => {
     ];
     const s = computeStats(races, now);
     expect(s.open).toBe(1); expect(s.drawing).toBe(1); expect(s.countdown).toBe(1);
+  });
+});
+
+describe("STATUS_LABEL", () => {
+  it("六档展示文案与顺序：待报名 → 报名中 → 抽签中 → 待开跑 → 今日开跑 → 已完赛", () => {
+    expect(STATUS_LABEL).toEqual({
+      pending: "待报名",
+      open: "报名中",
+      drawing: "抽签中",
+      closed: "待开跑",
+      today: "今日开跑",
+      finished: "已完赛",
+    });
+    expect(Object.keys(STATUS_LABEL)).toEqual(["pending", "open", "drawing", "closed", "today", "finished"]);
+  });
+});
+
+describe("赛期只公布到月（契约 v7 raceMonth）", () => {
+  const monthOnly = (raceMonth: string, extra: Partial<Race> = {}): Race =>
+    ({ ...base, raceDate: undefined, raceMonth, ...extra });
+
+  it("比赛月还没过完 -> 不判已完赛", () => {
+    expect(deriveStatus(monthOnly("2026-08"), now)).toBe("pending");
+    expect(deriveStatus(monthOnly("2026-08", { regStart: "2026-06-01", regEnd: "2026-07-01" }), now)).toBe("closed");
+  });
+  it("比赛月整月过完 -> 已完赛", () => {
+    expect(deriveStatus(monthOnly("2026-07"), now)).toBe("finished");
+    expect(deriveStatus(monthOnly("2026-07", { regStatus: "open" }), now)).toBe("finished");
+  });
+  it("只到月不判「今日开跑」：报名窗口开着就照常显示报名中", () => {
+    expect(deriveStatus(monthOnly("2026-08", { regStart: "2026-08-01", regEnd: "2026-08-30", regStatus: "open" }), now)).toBe("open");
+  });
+  it("排序：只到月按当月 1 日，同月内排在确切赛期之前，无赛期沉底", () => {
+    const month = { ...base, id: "m", raceDate: undefined, raceMonth: "2026-12" };
+    const exact = { ...base, id: "d", raceDate: "2026-12-20" };
+    const none = { ...base, id: "n", raceDate: undefined };
+    expect(sortRaces([exact, none, month], now).map(r => r.id)).toEqual(["m", "d", "n"]);
   });
 });

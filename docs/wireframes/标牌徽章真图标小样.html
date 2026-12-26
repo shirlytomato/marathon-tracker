@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>标牌徽章 · 真图标小样</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif; background: #f2f2f2; color: #333; margin: 0; padding: 24px; line-height: 1.55; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .banner { border: 2px dashed #d0442e; background: #fff5f2; color: #b03a25; border-radius: 8px; padding: 14px 18px; font-size: 14px; margin-bottom: 18px; }
+  h1 { font-size: 20px; margin: 0 0 6px; }
+  h2 { font-size: 16px; margin: 34px 0 10px; border-bottom: 2px solid #999; padding-bottom: 6px; }
+  .muted { color: #888; font-size: 12px; }
+  .canvas { background: #fff; border: 2px solid #999; border-radius: 10px; padding: 18px; margin: 12px 0; }
+  .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .between { justify-content: space-between; }
+  .grid-logos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .logo-cell { border: 1.5px solid #ccc; border-radius: 10px; padding: 16px; text-align: center; background: #fff; }
+  .logo-cell img { width: 96px; height: 96px; }
+  .logo-cell .tier-name { font-weight: 700; font-size: 14px; margin-top: 8px; }
+  .logo-cell .tier-note { font-size: 12px; color: #888; margin-top: 2px; }
+  .order-line { text-align: center; font-size: 13px; color: #555; margin-top: 12px; }
+  .order-line b { color: #111; }
+  /* 卡片（同 v15 风格） */
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .card { border: 1.5px solid #888; border-radius: 8px; background: #fff; padding: 12px; font-size: 13px; }
+  .card .badges { display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; align-items: center; }
+  .pill { border: 1px solid #666; border-radius: 99px; padding: 1px 8px; font-size: 11px; background: #eee; }
+  .pill.accent { background: #333; color: #fff; border-color: #333; }
+  .pill.faint { color: #999; border-color: #ccc; background: #f7f7f7; }
+  .pill.tier-a, .pill.tier-b { border-color: #ddd; color: #aaa; background: #fafafa; }
+  .badge-logo { height: 26px; width: 26px; display: inline-block; vertical-align: middle; }
+  .badge-logo.sm { height: 20px; width: 20px; }
+  .name-line { font-weight: 700; font-size: 14px; margin-bottom: 2px; }
+  .loc { font-size: 12px; color: #777; }
+  .date-line { font-size: 12px; color: #111; font-weight: 600; margin-top: 6px; }
+  .demo-tag { font-size: 11px; color: #b03a25; border: 1px dashed #d0442e; border-radius: 4px; padding: 0 6px; }
+  /* 方案B组合徽章 */
+  .combo { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #bbb; border-radius: 99px; padding: 2px 10px 2px 4px; background: #fff; font-size: 12px; color: #333; }
+  .combo img { width: 20px; height: 20px; }
+  .size-row { display: flex; align-items: flex-end; gap: 22px; flex-wrap: wrap; }
+  .size-cell { text-align: center; }
+  .size-cell .lbl { font-size: 11px; color: #999; margin-top: 6px; }
+  .qa li { margin: 8px 0; font-size: 13px; }
+  .qa b { color: #b03a25; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="banner">
+    <strong>这是一张一次性小样，不是最终页面。</strong><br>
+    目的只有一个：把世界田联四档标牌的<b>真实官方标志</b>放到卡片上，看看认不认得出、怎么摆最合适。
+  </div>
+
+  <h1>标牌徽章 · 真图标小样</h1>
+  <p class="muted">2026-12-13 · 图标文件存于 docs/wireframes/badges/</p>
+
+  <h2>① 官方四档标志（原图）</h2>
+  <div class="canvas">
+    <div class="grid-logos">
+      <div class="logo-cell">
+        <img src="badges/platinum.png" alt="世界田联白金标">
+        <div class="tier-name">白金标</div>
+        <div class="tier-note">PLATINUM LABEL · 最高档 · 银灰</div>
+      </div>
+      <div class="logo-cell">
+        <img src="badges/gold.png" alt="世界田联金标">
+        <div class="tier-name">金标</div>
+        <div class="tier-note">GOLD LABEL · 第二档 · 金黄</div>
+      </div>
+      <div class="logo-cell">
+        <img src="badges/elite.png" alt="世界田联精英标">
+        <div class="tier-name">精英标</div>
+        <div class="tier-note">ELITE LABEL · 第三档 · 紫</div>
+      </div>
+      <div class="logo-cell">
+        <img src="badges/label.png" alt="世界田联普通标牌">
+        <div class="tier-name">普通标牌</div>
+        <div class="tier-note">ROAD RACE LABEL · 入门档 · 绿</div>
+      </div>
+    </div>
+    <div class="order-line">级别从高到低：<b>白金标</b>（银灰） → <b>金标</b>（金黄） → <b>精英标</b>（紫） → <b>普通标牌</b>（绿）<span class="muted">　别记反：绿是最低档</span></div>
+  </div>
+
+  <h2>② 卡片实战 · 方案 A：只放官方图标</h2>
+  <div class="canvas">
+    <div class="grid3">
+      <div class="card">
+        <div class="badges"><span class="pill">待开跑</span><img class="badge-logo" src="badges/platinum.png" alt="白金标" title="世界田联白金标"></div>
+        <div class="name-line">厦门马拉松</div>
+        <div class="loc">福建 · 厦门</div>
+        <div class="date-line">比赛 2027-01-10</div>
+      </div>
+      <div class="card">
+        <div class="badges"><span class="pill">待报名</span><img class="badge-logo" src="badges/platinum.png" alt="白金标" title="世界田联白金标"></div>
+        <div class="name-line">扬州鉴真半程马拉松</div>
+        <div class="loc">江苏 · 扬州</div>
+        <div class="date-line">比赛 2027-03-28</div>
+      </div>
+      <div class="card">
+        <div class="badges"><span class="pill accent">报名中</span><img class="badge-logo" src="badges/gold.png" alt="金标" title="世界田联金标"></div>
+        <div class="name-line">无锡马拉松</div>
+        <div class="loc">江苏 · 无锡</div>
+        <div class="date-line">比赛 2027-03-14</div>
+      </div>
+      <div class="card">
+        <div class="badges"><span class="pill">待报名</span><img class="badge-logo" src="badges/elite.png" alt="精英标" title="世界田联精英标"><span class="demo-tag">样式演示</span></div>
+        <div class="name-line">武汉马拉松</div>
+        <div class="loc">湖北 · 武汉</div>
+        <div class="date-line">2026 精英标 · 2027 名单未公布</div>
+      </div>
+      <div class="card">
+        <div class="badges"><span class="pill">待报名</span><img class="badge-logo" src="badges/label.png" alt="普通标牌" title="世界田联普通标牌"><span class="demo-tag">样式演示</span></div>
+        <div class="name-line">西安马拉松</div>
+        <div class="loc">陕西 · 西安</div>
+        <div class="date-line">2026 普通标牌 · 2027 名单未公布</div>
+      </div>
+      <div class="card">
+        <div class="badges"><span class="pill">待报名</span><span class="pill tier-a">A 级</span><span class="demo-tag">样式演示</span></div>
+        <div class="name-line">示例：A 级路跑赛事</div>
+        <div class="loc">国内</div>
+        <div class="date-line">田协 A 类认证 · 无国际标牌</div>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:10px">厦门、扬州、无锡是 2027 第一批真实名单；武汉、西安两档 2027 名单还没公布，只做样式演示——公布前这些卡片显示弱色「A 级」。A 级 / B 级是田协国内认证，没有世界田联官方图标，继续用文字徽章。</p>
+  </div>
+
+  <h2>③ 对照 · 方案 B：图标 + 中文文字</h2>
+  <div class="canvas">
+    <div class="row" style="gap:14px">
+      <span class="combo"><img src="badges/platinum.png" alt="白金标">白金标</span>
+      <span class="combo"><img src="badges/gold.png" alt="金标">金标</span>
+      <span class="combo"><img src="badges/elite.png" alt="精英标">精英标</span>
+      <span class="combo"><img src="badges/label.png" alt="普通标牌">普通标牌</span>
+      <span class="muted">← 图标保留官方颜色，旁边加中文名，看不懂英文也认识</span>
+    </div>
+    <p class="muted" style="margin-top:8px">方案 A 更干净，方案 B 更不用猜。两案都会和状态徽章并排放，占的高度一样。</p>
+  </div>
+
+  <h2>④ 尺寸检验（卡片上实际会用到的大小）</h2>
+  <div class="canvas">
+    <div class="size-row">
+      <div class="size-cell"><img src="badges/platinum.png" style="width:32px;height:32px" alt="白金标 32px"><div class="lbl">32px</div></div>
+      <div class="size-cell"><img src="badges/platinum.png" style="width:26px;height:26px" alt="白金标 26px"><div class="lbl">26px</div></div>
+      <div class="size-cell"><img src="badges/platinum.png" style="width:20px;height:20px" alt="白金标 20px"><div class="lbl">20px</div></div>
+      <div class="size-cell"><img src="badges/platinum.png" style="width:16px;height:16px" alt="白金标 16px"><div class="lbl">16px</div></div>
+      <div style="width:24px"></div>
+      <div class="size-cell"><img src="badges/label.png" style="width:32px;height:32px" alt="普通标牌 32px"><div class="lbl">32px</div></div>
+      <div class="size-cell"><img src="badges/label.png" style="width:26px;height:26px" alt="普通标牌 26px"><div class="lbl">26px</div></div>
+      <div class="size-cell"><img src="badges/label.png" style="width:20px;height:20px" alt="普通标牌 20px"><div class="lbl">20px</div></div>
+      <div class="size-cell"><img src="badges/label.png" style="width:16px;height:16px" alt="普通标牌 16px"><div class="lbl">16px</div></div>
+    </div>
+    <p class="muted" style="margin-top:10px">白色圆形是图标自带的底，放在浅色卡片上会像个「小圆章」。20px 以下文字读不出了，但颜色还能分辨档位——这就是为什么颜色顺序要记牢。</p>
+  </div>
+
+  <h2>⑤ 要知道的几件事</h2>
+  <ul class="qa">
+    <li><b>来源：</b>四张图来自世界田联官方标牌标志（2023 版整套官方画面，取自维基百科引用的官方合图）。官方标志上带年份字样（画面里是 2023），<b>2027 赛季正式上线时要换成当年版</b>；现在还没见到 2027 版，先用这版给你看设计效果。</li>
+    <li><b>用法：</b>官方标牌标志只用于标注「这场赛事今年拿的是哪一档」——各赛事官网也是这么展示的。图标放本地资源，不直接引用外部链接。</li>
+    <li><b>只打核验过的标：</b>2027 目前只公布了白金标 / 金标第一批；精英标、普通标牌赛季中陆续公布，公布前卡片显示「A 级」，不会提前瞎打。</li>
+    <li><b>A 级 / B 级：</b>田协国内认证，没有世界田联图标，继续用文字弱色徽章。</li>
+    <li><b>大满贯：</b>海外「九星大满贯」是另一套体系，不走这套标牌图标，仍用文字徽章（这项没变）。</li>
+  </ul>
+
+  <div class="canvas" style="border-style:dashed;background:#f6f6f6">
+    <span class="muted">小样 v1 · 2026-12-13 · 图标：worldathletics label logos（2023 版）· 待你选：方案 A（只放图标）还是方案 B（图标+中文）</span>
+  </div>
+
+</div>
+</body>
+</html>

@@ -96,3 +96,22 @@ describe("summarizePlan", () => {
     expect(plan.daily + plan.weekly + plan.monthly + plan.never).toBe(races.length);
   });
 });
+
+describe("赛期只公布到月（契约 v7 raceMonth）", () => {
+  const monthOnly = (raceMonth: string, extra: Partial<Race> = {}): Race =>
+    ({ ...base, raceDate: undefined, raceMonth, ...extra });
+
+  it("整月已过完 -> null，不再烧 token", () => {
+    expect(checkInterval(monthOnly("2026-08"), now)).toBeNull();
+  });
+  it("当月只到月 -> 每天查，等官宣具体比赛日", () => {
+    expect(checkInterval(monthOnly("2026-09"), now)).toBe(1);
+  });
+  it("未来月份按「最晚可能赛期」分级：两个月内周检，更远月检", () => {
+    expect(checkInterval(monthOnly("2026-11"), now)).toBe(7);
+    expect(checkInterval(monthOnly("2026-12"), now)).toBe(30);
+  });
+  it("完全没有赛期 -> null（坏数据不重试）", () => {
+    expect(checkInterval({ ...base, raceDate: undefined }, now)).toBeNull();
+  });
+});

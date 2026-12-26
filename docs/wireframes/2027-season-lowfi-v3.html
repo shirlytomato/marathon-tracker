@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 赛季页 · 低保真结构草图 v3</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif; background: #f2f2f2; color: #333; margin: 0; padding: 24px; line-height: 1.5; }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  .banner { border: 2px dashed #d0442e; background: #fff5f2; color: #b03a25; border-radius: 8px; padding: 14px 18px; font-size: 14px; margin-bottom: 18px; }
+  h1 { font-size: 20px; margin: 0 0 6px; }
+  h2 { font-size: 16px; margin: 36px 0 10px; border-bottom: 2px solid #999; padding-bottom: 6px; }
+  .muted { color: #888; font-size: 12px; }
+  .canvas { background: #fff; border: 2px solid #999; border-radius: 10px; padding: 18px; margin: 12px 0 8px; }
+  .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .between { justify-content: space-between; }
+  .chip { display: inline-block; border: 1px solid #999; border-radius: 99px; padding: 2px 12px; font-size: 12px; background: #fff; }
+  .chip.active { background: #333; color: #fff; border-color: #333; }
+  .site-title { font-weight: 700; font-size: 16px; }
+  .strip { margin-top: 10px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .card { border: 1.5px solid #888; border-radius: 8px; background: #fff; padding: 12px; font-size: 13px; }
+  .card .badges { display: flex; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
+  .pill { border: 1px solid #666; border-radius: 99px; padding: 1px 8px; font-size: 11px; background: #eee; }
+  .pill.accent { background: #333; color: #fff; border-color: #333; }
+  .name-line { font-weight: 700; font-size: 14px; margin-bottom: 8px; }
+  .times { border: 1.5px solid #ccc; border-radius: 6px; padding: 6px 10px; }
+  .t-row { display: flex; gap: 10px; font-size: 12px; padding: 2px 0; }
+  .t-label { color: #999; flex: none; width: 34px; }
+  .t-val { flex: 1; }
+  .t-val.accent { color: #b03a25; font-weight: 600; }
+  .t-val.strong { color: #111; font-weight: 700; font-size: 13px; }
+  .card-foot { display: flex; justify-content: flex-end; margin-top: 8px; }
+  .more { font-size: 12px; color: #888; }
+  .group-header { display: flex; justify-content: space-between; align-items: center; border-left: 4px solid #777; padding-left: 10px; margin: 24px 0 10px; font-weight: 600; font-size: 15px; }
+  .collapse { border: 1.5px dashed #999; border-radius: 8px; padding: 10px 14px; background: #f6f6f6; font-size: 13px; display: flex; justify-content: space-between; align-items: center; margin-top: 20px; }
+  .cat-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  .cat-card { border: 2px solid #999; border-radius: 10px; padding: 14px 18px; background: #fff; }
+  .cat-card.active { border-color: #333; background: #333; color: #fff; }
+  .cat-card.active .muted { color: #ccc; }
+  .cat-title { font-weight: 700; font-size: 16px; margin-bottom: 2px; }
+  .details { border-top: 1.5px dashed #999; margin-top: 8px; padding-top: 8px; }
+  .kv { display: flex; gap: 8px; font-size: 12px; margin: 3px 0; }
+  .kv span:first-child { color: #999; flex: none; min-width: 52px; }
+  .entry-btn { display: inline-block; border: 1.5px solid #333; border-radius: 6px; padding: 3px 12px; font-size: 12px; background: #fff; margin-bottom: 6px; }
+  .dot { display: inline-flex; width: 18px; height: 18px; border-radius: 50%; background: #d0442e; color: #fff; font-size: 11px; align-items: center; justify-content: center; margin-right: 4px; flex: none; }
+  .anatomy { display: grid; grid-template-columns: 320px 1fr; gap: 24px; align-items: start; }
+  .legend-item { display: flex; gap: 8px; margin: 8px 0; font-size: 13px; align-items: flex-start; }
+  .mobile-canvas { width: 390px; background: #fff; border: 2px solid #999; border-radius: 14px; padding: 14px; }
+  .m-card { border: 1.5px solid #888; border-radius: 8px; padding: 10px; background: #fff; font-size: 12px; margin-bottom: 10px; }
+  .m-sticky { position: sticky; top: 0; background: #f1f1f1; border-left: 4px solid #777; padding: 6px 10px; font-weight: 600; font-size: 13px; margin: 14px 0 8px; }
+  .qa li { margin: 10px 0; }
+  .qa b { color: #b03a25; }
+  .changed { background: #fff; border: 1.5px solid #999; border-radius: 8px; padding: 12px 18px; font-size: 13px; }
+  .changed li { margin: 6px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="banner">
+    <strong>这是一张一次性布局草图（v3），不是最终长相。</strong><br>
+    按本轮意见重排：按比赛月份排序；国内/海外升为顶部两个分类卡片；报名中/抽签中升为列表上方的状态筛选卡；卡面核心是报名·抽签·比赛三个时间；官网入口折进「详情」。2026 相关内容全部移除。
+  </div>
+
+  <h1>2027 赛季页 · 低保真结构草图 v3</h1>
+
+  <h2>v2 → v3 改了什么</h2>
+  <div class="changed">
+    <ul>
+      <li><b>排序主轴 = 比赛月份</b>：1–12 月分组、月内按比赛日期升序。不按报名日排，也不按级别排。</li>
+      <li><b>顶部两个分类卡片</b>：「国内赛事 / 海外赛事」，点哪个看哪个；标牌（白金/金标/★六星/新晋）只做卡片徽章，不参与分组。</li>
+      <li><b>状态升到列表上方</b>：全部 / 报名中 / 抽签中 / 待官宣 / 已截止，做成一行筛选卡（你原站的做法），不再把"报名中"埋在每张卡的一行小字里当唯一入口。</li>
+      <li><b>卡面 = 三个关键时间</b>：报名时间、抽签时间、比赛时间（加粗）。其余全部收进「详情 ▾」。</li>
+      <li><b>官网入口从卡面移除</b>，折进详情层；2026 收尾条整个删掉。</li>
+    </ul>
+  </div>
+
+  <h2>① 桌面端 · 国内 tab（约 1200px 宽）</h2>
+  <div class="canvas">
+
+    <div class="row between">
+      <span class="site-title">马拉松赛事追踪</span>
+      <span class="muted">2027 赛季 · 数据核验至 2026-12-13</span>
+    </div>
+
+    <!-- 顶部两个分类卡片 -->
+    <div class="cat-cards">
+      <div class="cat-card active">
+        <div class="cat-title">国内赛事</div>
+        <div class="muted">田协 A 类全收 · 江浙沪 B 类 ｜ 7 场</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-title">海外赛事</div>
+        <div class="muted">大满贯 · 白金标 ｜ 14 场</div>
+      </div>
+    </div>
+
+    <!-- 状态筛选行 -->
+    <div class="row strip">
+      <span class="chip active">全部 7</span>
+      <span class="chip">报名中 1</span>
+      <span class="chip">抽签中 0</span>
+      <span class="chip">待官宣 5</span>
+      <span class="chip">已截止 1</span>
+    </div>
+
+    <!-- 1 月 -->
+    <div class="group-header"><span>1 月</span><span class="muted">3 场</span></div>
+    <div class="grid3">
+      <div class="card">
+        <div class="badges"><span class="pill">已截止</span><span class="pill">认证待定</span></div>
+        <div class="name-line">顺德容桂马拉松</div>
+        <div class="times">
+          <div class="t-row"><span class="t-label">报名</span><span class="t-val">2026-09-08 – 09-30 · 已截止</span></div>
+          <div class="t-row"><span class="t-label">抽签</span><span class="t-val muted">待官方公告</span></div>
+          <div class="t-row"><span class="t-label">比赛</span><span class="t-val strong">2027-01-03</span></div>
+        </div>
+        <div class="card-foot"><span class="more">详情 ▾</span></div>
+      </div>
+      <div class="card">
+        <div class="badges"><span class="pill">已截止</span><span class="pill">白金标</span></div>
+        <div class="name-line">厦门马拉松</div>
+        <div class="times">
+          <div class="t-row"><span class="t-label">报名</span><span class="t-val">2026-09-23 – 10-14 · 已截止</span></div>
+          <div class="t-row"><span class="t-label">抽签</span><span class="t-val muted">待核</span></div>
+          <div class="t-row"><span class="t-label">比赛</span><span class="t-val strong">2027-01-10</span></div>
+        </div>
+        <div class="card-foot"><span class="more">详情 ▾</span></div>
+      </div>
+      <div class="card">
+        <div class="badges"><span class="pill">待官宣</span><span class="pill">金标</span></div>
+        <div class="name-line">重庆马拉松</div>
+        <div class="times">
+          <div class="t-row"><span class="t-label">报名</span><span class="t-val muted">待官方公告</span></div>
+          <div class="t-row"><span class="t-label">抽签</span><span class="t-val muted">待官方公告</span></div>
+          <div class="t-row"><span class="t-label">比赛</span><span class="t-val strong">2027-01-10</span></div>
+        </div>
+        <div class="card-foot"><span class="more">详情 ▾</span></div>
+      </div>
+    </div>
+
+    <!-- 2 月 -->
+    <div class="group-header"><span>2 月</span><span class="muted">1 场</span></div>
+    <div class="grid3">
+      <div class="card">
+        <div class="badges"><span class="pill">待官宣</span><span class="pill">白金标</span></div>
+        <div class="name-line">眉山仁寿半程马拉松</div>
+        <div class="times">
+          <div class="t-row"><span class="t-label">报名</span><span class="t-val muted">待官方公告</span></div>
+          <div class="t-row"><span class="t-label">抽签</span><span class="t-val muted">待官方公告</span></div>
+          <div class="t-row"><span class="t-label">比赛</span><span class="t-val strong">2027-02-28</span></div>
+        </div>
+        <div class="card-foot"><span class="more">详情 ▾</span></div>
+      </div>
+    </div>
+
+    <!-- 3 月 -->
+    <div class="group-header"><span>3 月</span><span class="muted">2 场</span></div>
+    <div class="grid3">
+      <div class="card">
+        <div class="badges"><span class="pill accent">报名中</span><span class="pill">金标</span></div>
+        <div class="name-line">无锡马拉松</div>
+        <div class="times">
+          <div class="t-row"><span class="t-label">报名</span><span class="t-val accent">12-08 – 12-31 · 剩 18 天</span></div>
+          <div class="t-row"><span class="t-label">抽签</span><span class="t-val muted">待官方公告</span></div>
+          <div class="t-row"><span class="t-label">比赛</span><span class="t-val strong">2027-03-14</span></div>
+        </div>
+        <div class="card-foot"><span class="more">详情 ▾</span></div>
+      </div>
+      <div class="card">
+        <div class="badges"><span class="pill">待官宣</span><span class="pill">白金标</span></div>
+        <div class="name-line">扬州鉴真半程马拉松</div>
+        <div class="times">
+          <div class="t-row"><span class="t-label">报名</span><span class="t-val muted">待官方公告</span></div>
+          <div class="t-row"><span class="t-label">抽签</span><span class="t-val muted">待官方公告</span></div>
+          <div class="t-row"><span class="t-label">比赛</span><span class="t-val strong">2027-03-28</span></div>
+        </div>
+        <div class="card-foot"><span class="more">详情 ▾</span></div>
+      </div>
+    </div>
+
+    <div class="collapse">
+      <span class="muted">4–11 月：田协 2027 目录发布后补齐（2026 年 A 类 214 场作底表对账）</span>
+    </div>
+
+    <!-- 12 月 -->
+    <div class="group-header"><span>12 月</span><span class="muted">1 场</span></div>
+    <div class="grid3">
+      <div class="card">
+        <div class="badges"><span class="pill">待官宣</span><span class="pill">白金标</span></div>
+        <div class="name-line">上海马拉松</div>
+        <div class="times">
+          <div class="t-row"><span class="t-label">报名</span><span class="t-val muted">待官方公告</span></div>
+          <div class="t-row"><span class="t-label">抽签</span><span class="t-val muted">待官方公告</span></div>
+          <div class="t-row"><span class="t-label">比赛</span><span class="t-val strong">2027-12-05</span></div>
+        </div>
+        <div class="card-foot"><span class="more">详情 ▾</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>② 桌面端 · 海外 tab（结构同构，月份分组同样生效）</h2>
+  <div class="canvas">
+    <div class="cat-cards">
+      <div class="cat-card">
+        <div class="cat-title">国内赛事</div>
+        <div class="muted">田协 A 类全收 · 江浙沪 B 类 ｜ 7 场</div>
+      </div>
+      <div class="cat-card active">
+        <div class="cat-title">海外赛事</div>
+        <div class="muted">大满贯 · 白金标 ｜ 14 场</div>
+      </div>
+    </div>
+
+    <div class="row strip">
+      <span class="chip active">全部 14</span>
+      <span class="chip">报名中 0</span>
+      <span class="chip">抽签中 1</span>
+      <span class="chip">待官宣 7</span>
+      <span class="chip">已截止 6</span>
+    </div>
+
+    <div class="group-header"><span>1 月</span><span class="muted">2 场</span></div>
+    <div class="grid3">
+      <div class="card">
+        <div class="badges"><span class="pill">待官宣</span><span class="pill">白金标</span></div>
+        <div class="name-line">迪拜马拉松</div>
+        <div class="times">
+          <div class="t-row"><span class="t-label">报名</span><span class="t-val muted">待官方公告</span></div>
+          <div class="t-row"><span class="t-label">抽签</span><span class="t-val muted">待官方公告</span></div>
+          <div class="t-row"><span class="t-label">比赛</span><span class="t-val strong">2027-01-17</span></div>
+        </div>
+        <div class="card-foot"><span class="more">详情 ▾</span></div>
+      </div>
+      <div class="card">
+        <div class="badges"><span class="pill">待官宣</span><span class="pill">白金标</span></div>
+        <div class="name-line">大阪女子马拉松</div>
+        <div class="times">
+          <div class="t-row"><span class="t-label">报名</span><span class="t-val muted">待官方公告</span></div>
+          <div class="t-row"><span class="t-label">抽签</span><span class="t-val muted">待官方公告</span></div>
+          <div class="t-row"><span class="t-label">比赛</span><span class="t-val strong">2027-01-31</span></div>
+        </div>
+        <div class="card-foot"><span class="more">详情 ▾</span></div>
+      </div>
+    </div>
+
+    <div class="group-header"><span>3 月</span><span class="muted">3 场</span></div>
+    <div class="grid3">
+      <div class="card">
+        <div class="badges"><span class="pill">已截止</span><span class="pill accent">★ 六星</span></div>
+        <div class="name-line">东京马拉松</div>
+        <div class="times">
+          <div class="t-row"><span class="t-label">报名</span><span class="t-val">2026-08-05 – 09-30 · 已截止</span></div>
+          <div class="t-row"><span class="t-label">抽签</span><span class="t-val muted">以官网为准</span></div>
+          <div class="t-row"><span class="t-label">比赛</span><span class="t-val strong">2027-03-07</span></div>
+        </div>
+        <div class="card-foot"><span class="more">详情 ▾</span></div>
+      </div>
+      <div class="card">
+        <div class="badges"><span class="pill">已截止</span><span class="pill">白金标</span></div>
+        <div class="name-line">名古屋女子马拉松</div>
+        <div class="times">
+          <div class="t-row"><span class="t-label">报名</span><span class="t-val">2026-08-11 – 08-24 · 已截止</span></div>
+          <div class="t-row"><span class="t-label">抽签</span><span class="t-val muted">以官网为准</span></div>
+          <div class="t-row"><span class="t-label">比赛</span><span class="t-val strong">2027-03-14</span></div>
+        </div>
+        <div class="card-foot"><span class="more">详情 ▾</span></div>
+      </div>
+      <div class="card">
+        <div class="badges"><span class="pill">已截止</span><span class="pill">白金标</span></div>
+        <div class="name-line">首尔马拉松</div>
+        <div class="times">
+          <div class="t-row"><span class="t-label">报名</span><span class="t-val">2026-09-01 – 11-30 · 已截止</span></div>
+          <div class="t-row"><span class="t-label">抽签</span><span class="t-val muted">以官网为准</span></div>
+          <div class="t-row"><span class="t-label">比赛</span><span class="t-val strong">2027-03-21</span></div>
+        </div>
+        <div class="card-foot"><span class="more">详情 ▾</span></div>
+      </div>
+    </div>
+
+    <div class="group-header"><span>4 月</span><span class="muted">3 场</span></div>
+    <div class="grid3">
+      <div class="card">
+        <div class="badges"><span class="pill">待官宣</span><span class="pill">白金标</span></div>
+        <div class="name-line">鹿特丹马拉松</div>
+        <div class="times">
+          <div class="t-row"><span class="t-label">报名</span><span class="t-val muted">待官方公告</span></div>
+          <div class="t-row"><span class="t-label">抽签</span><span class="t-val muted">待官方公告</span></div>
+          <div class="t-row"><span class="t-label">比赛</span><span class="t-val strong">2027-04-11</span></div>
+        </div>
+        <div class="card-foot"><span class="more">详情 ▾</span></div>
+      </div>
+      <div class="card">
+        <div class="badges"><span class="pill">以官网为准</span><span class="pill accent">★ 六星</span></div>
+        <div class="name-line">波士顿马拉松</div>
+        <div class="times">
+          <div class="t-row"><span class="t-label">报名</span><span class="t-val muted">以官网为准（BQ 门槛）</span></div>
+          <div class="t-row"><span class="t-label">抽签</span><span class="t-val muted">无抽签</span></div>
+          <div class="t-row"><span class="t-label">比赛</span><span class="t-val strong">2027-04-19</span></div>
+        </div>
+        <div class="card-foot"><span class="more">详情 ▾</span></div>
+      </div>
+      <div class="card">
+        <div class="badges"><span class="pill">已截止</span><span class="pill accent">★ 六星</span></div>
+        <div class="name-line">伦敦马拉松</div>
+        <div class="times">
+          <div class="t-row"><span class="t-label">报名</span><span class="t-val">2026-04-24 – 05-01 · 已截止</span></div>
+          <div class="t-row"><span class="t-label">抽签</span><span class="t-val muted">以官网为准</span></div>
+          <div class="t-row"><span class="t-label">比赛</span><span class="t-val strong">2027-04-24</span></div>
+        </div>
+        <div class="card-foot"><span class="more">详情 ▾</span></div>
+      </div>
+    </div>
+
+    <div class="collapse">
+      <span class="muted">5 月开普敦 · 8 月悉尼 · 9 月柏林 · 10 月芝加哥 · 11 月纽约 —— 同构月份分组（省略展示）</span>
+    </div>
+  </div>
+
+  <h2>③ 卡片解剖（卡面 3 时间 + 详情折叠层）</h2>
+  <div class="anatomy">
+    <div>
+      <div class="card">
+        <div class="badges"><span class="pill accent">报名中</span><span class="pill">金标</span></div>
+        <div class="name-line">无锡马拉松</div>
+        <div class="times">
+          <div class="t-row"><span class="t-label">报名</span><span class="t-val accent">12-08 – 12-31 · 剩 18 天</span></div>
+          <div class="t-row"><span class="t-label">抽签</span><span class="t-val muted">待官方公告</span></div>
+          <div class="t-row"><span class="t-label">比赛</span><span class="t-val strong">2027-03-14</span></div>
+        </div>
+        <div class="card-foot"><span class="more">详情 ▾</span></div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <div class="badges"><span class="pill accent">报名中</span><span class="pill">金标</span></div>
+        <div class="name-line">无锡马拉松</div>
+        <div class="times">
+          <div class="t-row"><span class="t-label">报名</span><span class="t-val accent">12-08 – 12-31 · 剩 18 天</span></div>
+          <div class="t-row"><span class="t-label">抽签</span><span class="t-val muted">待官方公告</span></div>
+          <div class="t-row"><span class="t-label">比赛</span><span class="t-val strong">2027-03-14</span></div>
+        </div>
+        <div class="details">
+          <span class="entry-btn">官网入口 →</span>
+          <div class="kv"><span>城市</span><span>江苏 · 无锡</span></div>
+          <div class="kv"><span>项目</span><span>全马 / 半马 / 欢乐跑</span></div>
+          <div class="kv"><span>规模</span><span>3.3 万人</span></div>
+          <div class="kv"><span>报名费</span><span>待核（字段已有，数据未入库）</span></div>
+          <div class="kv"><span>来源</span><span>官方公告 · 2026-12-01 核验</span></div>
+          <div class="kv"><span>通道</span><span>官网 / 汇跑小程序（人工核验 12-05）</span></div>
+        </div>
+        <div class="card-foot"><span class="more">收起 ▴</span></div>
+      </div>
+      <p class="muted" style="margin-top:8px">上：折叠态；下：展开「详情」后。</p>
+    </div>
+    <div>
+      <div class="legend-item"><span class="dot">1</span><span><b>状态徽章</b>（前端按日期推导）：报名中 / 抽签中 / 待官宣 / 已截止 / 以官网为准。</span></div>
+      <div class="legend-item"><span class="dot">2</span><span><b>标牌徽章</b>：白金标 / 金标 / ★六星 / 新晋 / 认证待定。只做徽章，不参与分组和排序。</span></div>
+      <div class="legend-item"><span class="dot">3</span><span><b>赛事名</b>。</span></div>
+      <div class="legend-item"><span class="dot">4</span><span><b>三个关键时间（卡面核心）</b>：报名时间（进行中高亮 + 剩 N 天）、抽签时间（不抽签就写「无抽签」，没公告就写「待官方公告」，<b>绝不编日期</b>）、比赛时间（加粗，也是排序依据）。</span></div>
+      <div class="legend-item"><span class="dot">5</span><span><b>详情 ▾ 折叠层</b>：官网入口按钮（不再上卡面）、城市、项目、规模、报名费、来源与核验日期、报名通道。</span></div>
+      <div class="legend-item"><span class="dot">6</span><span><b>排序规则</b>：国内/海外两个 tab 各自按比赛月份分组，月内按比赛日期升序；空月份不显示。</span></div>
+    </div>
+  </div>
+
+  <h2>④ 移动端（390px）</h2>
+  <div class="mobile-canvas">
+    <div class="row between"><span class="site-title">马拉松赛事追踪</span><span class="muted">2027</span></div>
+    <div class="cat-cards" style="gap:8px;margin-top:10px">
+      <div class="cat-card active" style="padding:10px 12px"><div class="cat-title" style="font-size:14px">国内赛事</div><div class="muted" style="font-size:11px">7 场</div></div>
+      <div class="cat-card" style="padding:10px 12px"><div class="cat-title" style="font-size:14px">海外赛事</div><div class="muted" style="font-size:11px">14 场</div></div>
+    </div>
+    <div class="row strip" style="gap:6px">
+      <span class="chip active">全部 7</span><span class="chip">报名中 1</span><span class="chip">待官宣 5</span><span class="chip">已截止 1</span>
+    </div>
+
+    <div class="m-sticky">3 月（2 场）</div>
+    <div class="m-card">
+      <div class="badges" style="display:flex;gap:6px;margin-bottom:6px"><span class="pill accent">报名中</span><span class="pill">金标</span></div>
+      <div class="name-line">无锡马拉松</div>
+      <div class="times">
+        <div class="t-row"><span class="t-label">报名</span><span class="t-val accent">12-08 – 12-31 · 剩 18 天</span></div>
+        <div class="t-row"><span class="t-label">抽签</span><span class="t-val muted">待官方公告</span></div>
+        <div class="t-row"><span class="t-label">比赛</span><span class="t-val strong">2027-03-14</span></div>
+      </div>
+      <div class="card-foot"><span class="more">详情 ▾</span></div>
+    </div>
+    <p class="muted">分类卡片两列并排；状态下拉或横滑筛选；月份标题吸顶；卡片与桌面同构。</p>
+  </div>
+
+  <h2>⑤ 待拍板</h2>
+  <ul class="qa">
+    <li><b>Q1</b>：抽签时间目前大多没有数据（<code>lotteryDate</code> 字段有，覆盖很低）。空值显示「待官方公告」可以吗？后续把"抽签时间"加进复查必填项。</li>
+    <li><b>Q2</b>：没有任何已官宣赛事的月份直接隐藏（目前国内 4–11 月基本是空的），还是留一行「暂无已官宣」？</li>
+    <li><b>Q3</b>：标牌只做徽章。要不要再加一个「只看白金/六星」的小筛选，还是彻底不要？</li>
+  </ul>
+
+  <div class="collapse" style="margin-top:8px">
+    <span class="muted">草图 v3 · 2026-12-13 · 样张赛期全部取自库内真实 2027 记录与已官宣清单</span>
+  </div>
+
+</div>
+</body>
+</html>

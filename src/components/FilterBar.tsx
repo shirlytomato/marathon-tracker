@@ -1,72 +1,105 @@
 "use client";
 
 import { useState } from "react";
-import type { Filters } from "@/lib/filters";
+import type { DisplayStatus } from "@/types/race";
+import { STATUS_LABEL } from "@/lib/status";
+import { EVENT_OPTIONS, type Filters } from "@/lib/filters";
+import { levelOptionLabel, levelOptions, type RaceTab } from "@/lib/categories";
+import { RotateCcwIcon, SearchIcon, SlidersHorizontalIcon } from "./icons";
 
-const controlCls = "min-h-11 w-full rounded-xl border border-orange-100 bg-white px-3 text-sm text-slate-700 shadow-sm focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-200";
-const statusLabels: Record<string, string> = { pending: "待开放", open: "报名中", drawing: "抽签中", closed: "已截止", today: "今日开跑", finished: "已结束" };
+const STATUS_ORDER: DisplayStatus[] = ["pending", "open", "drawing", "closed", "today", "finished"];
+const QUICK_LABEL: Record<Filters["quick"], string> = { unfinished: "未结束", finished: "已完赛", all: "全部赛期" };
+// 下拉小标：中文给读屏和扫一眼的人，英文是检录板的版式，不承担信息
+const fields = [
+  { key: "region", label: "地区 / REGION", sr: "赛事地区" },
+  { key: "status", label: "状态 / STATUS", sr: "报名状态" },
+  { key: "event", label: "项目 / EVENT", sr: "参赛项目" },
+  { key: "level", label: "级别 / LABEL", sr: "赛事级别" },
+  { key: "month", label: "月份 / MONTH", sr: "比赛月份" },
+] as const;
+type FieldKey = (typeof fields)[number]["key"];
 
-export default function FilterBar({ filters, regions, events, months, onChange, onReset }: {
-  filters: Filters; regions: string[]; events: string[]; months: string[];
+export default function FilterBar({ filters, regions, months, tab, total, onChange, onReset }: {
+  filters: Filters; regions: string[]; months: string[]; tab: RaceTab; total: number;
   onChange: (patch: Partial<Filters>) => void; onReset: () => void;
 }) {
   const [expanded, setExpanded] = useState(false);
   const statusValue = filters.quick === "finished" ? "finished" : filters.status;
+  const levelOpts = levelOptions(tab);
+  const levelValue = levelOpts.some(level => level.key === filters.level) ? filters.level : "";
+  const eventLabel = EVENT_OPTIONS.find(option => option.key === filters.event)?.label ?? filters.event;
+  const pickedLevel = levelOpts.find(level => level.key === filters.level);
+  const levelLabel = pickedLevel ? levelOptionLabel(pickedLevel) : filters.level;
+  const values: Record<(typeof fields)[number]["key"], string> = {
+    region: filters.region, status: statusValue, event: filters.event, level: levelValue, month: filters.month,
+  };
   const chips: { name: string; value: string; clear: Partial<Filters> }[] = [
     { name: "地区", value: filters.region, clear: { region: "" } },
-    { name: "状态", value: statusLabels[statusValue] || (filters.quick === "all" ? "全部赛期" : ""), clear: { status: "", quick: "unfinished" as const } },
-    { name: "项目", value: filters.event, clear: { event: "" } },
+    { name: "状态", value: STATUS_LABEL[statusValue as DisplayStatus] || (filters.quick === "all" ? "全部赛期" : ""), clear: { status: "", quick: "unfinished" as const } },
+    { name: "项目", value: eventLabel, clear: { event: "" } },
+    { name: "级别", value: levelLabel, clear: { level: "" } },
     { name: "月份", value: filters.month, clear: { month: "" } },
     { name: "关键词", value: filters.keyword, clear: { keyword: "" } },
   ].filter(chip => chip.value);
   const pickStatus = (value: string) => onChange(value === "finished"
     ? { status: "finished", quick: "finished" } : { status: value, quick: "unfinished" });
+  const selectOptions: Record<FieldKey, { value: string; label: string }[]> = {
+    region: [{ value: "", label: "全部地区" }, ...[...new Set([...regions, filters.region].filter(Boolean))].map(region => ({ value: region, label: region }))],
+    status: [{ value: "", label: "全部状态" }, ...STATUS_ORDER.map(status => ({ value: status, label: STATUS_LABEL[status] }))],
+    event: [{ value: "", label: "全部项目" }, ...EVENT_OPTIONS.map(option => ({ value: option.key, label: option.label }))],
+    level: [{ value: "", label: "全部级别" }, ...levelOpts.map(level => ({ value: level.key, label: `${levelOptionLabel(level)}${level.hint ? `（${level.hint}）` : ""}` }))],
+    month: [{ value: "", label: "全部月份" }, ...[...new Set([...months, filters.month].filter(Boolean))].sort().map(month => ({ value: month, label: `${month.slice(0, 4)}年${Number(month.slice(5))}月` }))],
+  };
+  const pick: Record<FieldKey, (value: string) => void> = {
+    region: value => onChange({ region: value }),
+    status: pickStatus,
+    event: value => onChange({ event: value }),
+    level: value => onChange({ level: value }),
+    month: value => onChange({ month: value }),
+  };
 
   return (
-    <div className="rounded-2xl border border-orange-100 bg-white/90 p-3 shadow-sm sm:p-4">
-      <div className="flex items-center gap-2">
-        <label className="min-w-0 flex-1"><span className="sr-only">搜索赛事、城市或国家</span>
-          <input type="search" placeholder="搜索赛事、城市、国家…" value={filters.keyword}
-            onChange={e => onChange({ keyword: e.target.value })} className={`${controlCls} bg-orange-50/40`} />
-        </label>
-        <button type="button" aria-expanded={expanded} aria-controls="race-filter-options"
-          onClick={() => setExpanded(value => !value)} className="min-h-11 shrink-0 rounded-xl px-2 text-sm font-semibold text-orange-700 sm:hidden">
-          {expanded ? "收起筛选" : `筛选${chips.length ? ` (${chips.length})` : ""}`}
-        </button>
-        {!!chips.length && <button type="button" onClick={onReset} className="min-h-11 shrink-0 rounded-xl px-2 text-sm font-semibold text-orange-700 hover:bg-orange-50">重置筛选</button>}
+    <div className={`flt${expanded ? " open" : ""}`}>
+      <div className="hd">
+        <span className="k">CHECK-IN · 筛选检录</span>
+        <span className="tab">{tab === "domestic" ? "国内赛事" : "海外赛事"}</span>
+        <span className="res" role="status" aria-live="polite" aria-atomic="true">
+          <b>{total}</b>场符合 · {QUICK_LABEL[filters.quick]}
+        </span>
       </div>
-      <div id="race-filter-options" className={`mt-3 grid-cols-2 gap-2 sm:grid sm:grid-cols-4 ${expanded ? "grid" : "hidden"}`}>
-        <label className="min-w-0"><span className="sr-only">赛事地区</span>
-          <select className={controlCls} value={filters.region} onChange={e => onChange({ region: e.target.value })}>
-            <option value="">全部地区</option>
-            {[...new Set([...regions, filters.region].filter(Boolean))].map(region => <option key={region} value={region}>{region}</option>)}
-          </select>
-        </label>
-        <label className="min-w-0"><span className="sr-only">报名状态</span>
-          <select className={controlCls} value={statusValue} onChange={e => pickStatus(e.target.value)}>
-            <option value="">全部状态</option>
-            {Object.entries(statusLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-          </select>
-        </label>
-        <label className="min-w-0"><span className="sr-only">参赛项目</span>
-          <select className={controlCls} value={filters.event} onChange={e => onChange({ event: e.target.value })}>
-            <option value="">全部项目</option>
-            {[...new Set([...events, filters.event].filter(Boolean))].map(event => <option key={event} value={event}>{event}</option>)}
-          </select>
-        </label>
-        <label className="min-w-0"><span className="sr-only">比赛月份</span>
-          <select className={controlCls} value={filters.month} onChange={e => onChange({ month: e.target.value })}>
-            <option value="">全部月份</option>
-            {[...new Set([...months, filters.month].filter(Boolean))].sort().map(month => <option key={month} value={month}>{month.slice(0, 4)}年{Number(month.slice(5))}月</option>)}
-          </select>
-        </label>
+      <div className="bd" id="race-filter-options">
+        <div className="row1">
+          <label className="search"><span className="sr-only">搜索赛事、城市或国家</span>
+            <SearchIcon />
+            <input type="search" aria-label="搜索赛事、城市或国家" placeholder="搜索赛事、城市、国家…"
+              value={filters.keyword} onChange={e => onChange({ keyword: e.target.value })} />
+          </label>
+          <button type="button" className="fbtn" aria-expanded={expanded} aria-controls="race-filter-options"
+            onClick={() => setExpanded(value => !value)}>
+            <SlidersHorizontalIcon />
+            {expanded ? "收起" : "筛选"}<span className="ct">{chips.length}</span>
+          </button>
+        </div>
+        <div className="fgrid">
+          {fields.map(field => (
+            <label key={field.key} className={`fld${values[field.key] ? " on" : ""}`}>
+              <span>{field.label}</span>
+              <select aria-label={field.sr} value={values[field.key]} onChange={e => pick[field.key](e.target.value)}>
+                {selectOptions[field.key].map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
+              </select>
+            </label>
+          ))}
+        </div>
+        {!!chips.length && <div aria-label="已选筛选条件" className="ftags">
+          <span className="lb">已选条件 · {chips.length}</span>
+          {chips.map(chip => <button key={chip.name} type="button" aria-label={`移除${chip.name}筛选`} onClick={() => onChange(chip.clear)} className="tag2">
+            <i>{chip.name}</i><span className="vv">{chip.value}</span><s aria-hidden="true">×</s>
+          </button>)}
+          <button type="button" onClick={onReset} className="rst">
+            <RotateCcwIcon />重置筛选
+          </button>
+        </div>}
       </div>
-      {!!chips.length && <div aria-label="已选筛选条件" className="mt-2 flex flex-wrap gap-1">
-        {chips.map(chip => <button key={chip.name} type="button" aria-label={`移除${chip.name}筛选`} onClick={() => onChange(chip.clear)}
-          className="min-h-11 max-w-full break-words rounded-xl bg-orange-50 px-3 text-left text-xs text-orange-800">
-          {chip.name}：{chip.value} <span aria-hidden="true">×</span>
-        </button>)}
-      </div>}
     </div>
   );
 }

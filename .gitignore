@@ -50,3 +50,5 @@ next-env.d.ts
 /digest-*.txt
 # 编辑器/Agent 会话的本地临时产物（草稿副本、canvas 报告），与项目内容无关
 /.qoder/
+# 报名费/规模线索采集的候选项（人工勾 accept 前只是待核线索，不入库；输入清单 data/fee-scale-input.json 入库）
+/data/fee-scale-candidates.json

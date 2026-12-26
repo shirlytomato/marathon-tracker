@@ -9,9 +9,10 @@ import { recordRun, type UpdateHealth } from "../src/lib/freshness";
 import { isDue, summarizePlan } from "../src/lib/schedule";
 import { qwenSearch, logUsage } from "./lib/qwen";
 import { siteReachable } from "./lib/site-reach";
-import { collectSourceHints } from "../src/lib/evidence";
-import { proposeDate, proposalId, type DateProposal } from "./lib/date-review";
+import { collectSourceHints, isCalendarDate } from "../src/lib/evidence";
+import { proposeDate, proposalId, currentPeriod, type DateProposal } from "./lib/date-review";
 import { dateConflict, validYear } from "./lib/validation";
+import { raceMonthKey, raceYear } from "../src/lib/race-date";
 
 const DRY = process.argv.includes("--dry-run");
 // --limit=N：只查前 N 场，用于花小钱验证链路与测 token 单价（生产不传此参数）
@@ -19,7 +20,7 @@ const LIMIT = Number(process.argv.find(a => a.startsWith("--limit="))?.slice(8) 
 const now = new Date();
 
 const PROMPT = (r: Race) =>
-  `请联网搜索"${r.name}"（${r.country}${r.province ?? ""}${r.city ?? ""}）${r.raceDate.slice(0, 4)} 年这一届的最新报名信息。` +
+  `请联网搜索"${r.name}"（${r.country}${r.province ?? ""}${r.city ?? ""}）${raceYear(r) ? `${raceYear(r)} 年` : ""}这一届的最新报名信息。` +
   // 不能把库内 raceDate 当事实喂给模型：实测会被锚定，模型明知有冲突也会顺着错值答，
   // 导致既有错误永远改不动（温州马拉松库内 12-06，实为官方公布的 11-22）
   `请独立核实该届比赛的确切日期，不要沿用任何既有记录；若与你查到的官方公告不一致，以官方公告为准。` +
@@ -54,25 +55,30 @@ async function main() {
   for (const r of targets) {
     try {
       const parsed = JSON.parse(await qwenSearch(PROMPT(r)));
-      const oldDate = r.raceDate;
+      const oldDate = currentPeriod(r);
       const note = typeof parsed.note === "string" ? parsed.note : "";
       const sources = collectSourceHints(r.sources, parsed.sourceUrls, now.toISOString());
       if (sources.length) r.sources = sources;
       const proposal = proposeDate(r, parsed.raceDate, parsed.sourceUrls, note, now.toISOString(), rejectedIds);
       if (proposal && !pending.some(item => item.id === proposal.id)) pending.push(proposal);
-      const datePending = typeof parsed.raceDate === "string" && !!parsed.raceDate && parsed.raceDate !== oldDate;
-      if (datePending) console.log(rejectedIds.has(proposalId(r.id, oldDate, String(parsed.raceDate)))
-        ? `  ⚠ 赛期候选已人工定案，不再入队：${r.name} ${oldDate} → ${parsed.raceDate}`
-        : `  ⚠ 赛期候选待复核：${r.name} ${oldDate} → ${parsed.raceDate}（未应用）`);
-      let discarded = datePending; // 本场是否丢弃过 AI 的日期字段
+      const aiDate = typeof parsed.raceDate === "string" ? parsed.raceDate : "";
+      const dateDiffers = !!aiDate && aiDate !== oldDate;
+      // 「和库里不一样」不等于「改期」：库里只到月时，AI 把 2027-03 落成 2027-03-14 是细化，
+      // 只有跨到别的月份才算改期。两者同等对待的话，名录那 245 场在人工审批前会一直丢弃
+      // 报名字段（regStart/regEnd/lotteryDate 全都进不来），表就永远填不满。
+      const moved = dateDiffers && (isCalendarDate(r.raceDate) || raceMonthKey(r) !== aiDate.slice(0, 7));
+      if (dateDiffers) console.log(rejectedIds.has(proposalId(r.id, oldDate, aiDate))
+        ? `  ⚠ 赛期候选已人工定案，不再入队：${r.name} ${oldDate || "无赛期"} → ${aiDate}`
+        : `  ⚠ 赛期候选待复核：${r.name} ${oldDate || "无赛期"} → ${aiDate}（${moved ? "改期" : "同月细化"}，赛期未应用）`);
+      let discarded = moved; // 本场是否丢弃过 AI 的日期字段
       // 改期待复核时不接收基于新赛期的报名日期/状态；其余仍逐字段校验：
       // 实测 2026-10-06 AI 把泰宁半程马拉松的报名截止填成比赛日，一条口误就让整批
       // 332 场卡在售前检测外、当天完全停更（门禁该挡的是脏数据入库，不是拖垮全量）。
       for (const k of ["regStart", "regEnd", "lotteryDate"] as const) {
-        if (datePending) break;
+        if (moved) break;
         const v = parsed[k];
         // AI 返回空字符串：保留原值，不用空值覆盖已有数据
-        if (typeof v !== "string" || !v || !validYear(v, r.raceDate)) continue;
+        if (typeof v !== "string" || !v || !validYear(v, r)) continue;
         const before = r[k];
         (r as unknown as Record<string, unknown>)[k] = v;
         const bad = dateConflict(r);

@@ -13,6 +13,7 @@ import type { Race, DisplayStatus } from "../src/types/race";
 import { deriveStatus, daysLeftUntil } from "../src/lib/status";
 import { checkInterval } from "../src/lib/schedule";
 import { isHttpUrl, siteAsSource } from "../src/lib/evidence";
+import { raceDateLabel } from "../src/lib/race-date";
 
 const DRY_RUN = process.argv.includes("--dry-run");
 function argOf(flag: string): string | undefined {
@@ -141,7 +142,7 @@ function row(r: Race, reason?: string): string {
     <div style="font-weight:600;color:#111">${r.name}</div>
     <div style="font-size:12px;color:#888;margin-top:2px">${r.country}${r.province ? " · " + r.province : ""}${r.city ? " · " + r.city : ""} ｜ ${r.events.join(" / ")}</div>
   </td>
-  <td style="padding:10px 8px;border-bottom:1px solid #eee;color:#444;white-space:nowrap">${r.raceDate}</td>
+  <td style="padding:10px 8px;border-bottom:1px solid #eee;color:#444;white-space:nowrap">${raceDateLabel(r)}</td>
   <td style="padding:10px 8px;border-bottom:1px solid #eee;color:#444;font-size:13px">${statusCell(r, reason)}</td>
   <td style="padding:10px 8px;border-bottom:1px solid #eee;font-size:12px">${sourceCell(r)}</td>
 </tr>`;

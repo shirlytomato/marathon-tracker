@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新貌 · 号码布基调首屏质感样张</title>
+<style>
+/* ============================================================
+   pbrun.run 2027 视觉革新 · 方向「号码布」质感样张
+   单文件，不依赖外部资源；字体用本机已装的 DIN Condensed / DIN Alternate
+   （/System/Library/Fonts/Supplemental 实测存在），中文走 PingFang。
+   这是"定调用的一张图"，不是最终实现，也不是布局线框。
+   ============================================================ */
+:root{
+  --paper:#F1F2F4;        /* 页面底：沥青灰白，不是米白 */
+  --paper2:#E7E9EC;       /* 面板底 */
+  --bib:#FFFFFF;          /* 号码布本体 */
+  --ink:#0E1116;          /* 布面主墨 */
+  --ink2:#3B424C;
+  --mut:#79818C;
+  --mut2:#A7AEB7;
+  --line:#D2D7DD;
+  --red:#E4002B;          /* 号码红 —— 唯一强调色 */
+  --red-dk:#A80020;
+  --blue:#1E4FD1;         /* 报名中 */
+  --amber:#C97A00;        /* 抽签中 */
+  --slate:#6E7885;        /* 待报名 / 已截止 */
+  --f-bib:"DIN Condensed","DIN Alternate","Oswald","Arial Narrow",sans-serif;
+  --f-num:"DIN Alternate","Helvetica Neue",sans-serif;
+  --f-cjk:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --f-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#DFE3E8;color:var(--ink);font-family:var(--f-cjk);-webkit-font-smoothing:antialiased}
+.sheet{max-width:1400px;margin:0 auto;padding:30px 20px 72px}
+h1,h2,h3,p,dl,dd,dt{margin:0}
+.mono{font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.16em;font-size:10.5px}
+
+/* ---- 小样自身的标题与说明 ---- */
+.doc-h{font-size:23px;font-weight:800;letter-spacing:-.02em}
+.doc-sub{font-size:13px;color:#5A6470;line-height:1.85;margin-top:5px}
+.doc-sub b{color:var(--ink)}
+.blk{margin-top:20px}
+.blk-t{font-size:14px;font-weight:800;letter-spacing:.01em;margin-bottom:9px;display:flex;align-items:center;gap:9px}
+.blk-t .num{font-family:var(--f-num);font-weight:700;background:var(--ink);color:#fff;border-radius:4px;padding:1px 7px;font-size:12px;letter-spacing:.06em}
+.blk-t .hint{font-weight:500;font-size:12px;color:var(--mut)}
+.frame{background:var(--paper);border:1px solid #C8CED6;border-radius:18px;padding:22px 22px 26px;
+  background-image:
+    repeating-linear-gradient(90deg,rgba(14,17,22,.028) 0 1px,transparent 1px 96px),
+    radial-gradient(120% 80% at 50% -10%,rgba(228,0,43,.05),transparent 60%);}
+
+/* ============ 1. 设计 token 条 ============ */
+.tokens{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:start}
+.sw{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.sw div{border-radius:8px;padding:9px 9px 8px;color:#fff;min-height:64px;display:flex;flex-direction:column;justify-content:space-between}
+.sw b{font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.sw span{font-family:var(--f-mono);font-size:10px;opacity:.82;letter-spacing:.04em;text-transform:none}
+.sw .lil{color:var(--ink)}
+.type-spec{background:var(--bib);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.type-spec .row{display:flex;align-items:baseline;gap:14px;padding:7px 0;border-bottom:1px dashed #E6E9ED}
+.type-spec .row:last-child{border-bottom:0}
+.type-spec .k{font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;color:var(--mut2);text-transform:uppercase;width:104px;flex:none}
+.type-spec .big{font-family:var(--f-bib);font-size:44px;line-height:.9;letter-spacing:-.01em}
+.type-spec .v{font-size:13px;color:var(--ink2);font-weight:600}
+.type-spec .v i{font-style:normal;color:var(--mut);font-weight:400}
+
+/* ============ 2. 号码布通用件 ============ */
+.bib{position:relative;background:var(--bib);border:2px solid var(--ink);border-radius:9px;
+  box-shadow:0 2px 0 rgba(14,17,22,.10),0 14px 28px -18px rgba(14,17,22,.5)}
+.bib .pin{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--paper);
+  box-shadow:inset 0 0 0 1.5px rgba(14,17,22,.22);top:46px}
+.bib .pin.l{left:9px}.bib .pin.r{right:9px}
+.bib .pin.b{top:auto;bottom:9px}
+.band{display:flex;align-items:center;gap:10px;padding:7px 16px;color:#fff;
+  border-bottom:2px dashed rgba(255,255,255,.55);border-radius:6px 6px 0 0}
+.band .st{font-family:var(--f-cjk);font-size:12px;font-weight:800;letter-spacing:.06em}
+.band .no{font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;opacity:.9}
+.band .rt{margin-left:auto;font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;opacity:.92}
+.band.red{background:var(--red)}.band.blue{background:var(--blue)}
+.band.amber{background:var(--amber)}.band.slate{background:var(--slate)}
+
+/* ============ 3. 头图（一张大号码布） ============ */
+.hero{padding:0;overflow:hidden}
+.hero .top{display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;padding:9px 20px}
+.hero .top .brand{font-family:var(--f-bib);font-size:20px;letter-spacing:.02em}
+.hero .top .sep{width:1px;height:13px;background:rgba(255,255,255,.28)}
+.hero .top .tag{font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;color:#B9C0C9}
+.hero .top .live{margin-left:auto;font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;color:#fff;
+  background:var(--red);border-radius:3px;padding:3px 8px}
+.hero .body{display:grid;grid-template-columns:1fr 268px;gap:26px;padding:26px 24px 24px;align-items:end}
+.hero .eyebrow{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.2em;color:var(--red)}
+.hero .title{font-size:46px;font-weight:800;letter-spacing:-.035em;line-height:1.06;margin-top:9px}
+.hero .title em{font-style:normal;font-family:var(--f-bib);font-weight:700;letter-spacing:-.005em;
+  font-size:56px;display:inline-block;transform:translateY(-1px)}
+.hero .title .hl{color:var(--red)}
+.hero .legend{margin-top:13px;font-size:12px;color:var(--mut);line-height:1.75;max-width:520px}
+.hero .legend b{color:var(--ink2);font-weight:600}
+.plate{border:2px solid var(--ink);border-radius:8px;background:#fff;overflow:hidden;text-align:center}
+.plate .ph{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.18em;padding:8px 0 7px;color:var(--ink2);
+  border-bottom:2px dashed var(--line)}
+.plate .pv{font-family:var(--f-bib);font-size:86px;line-height:.86;letter-spacing:-.015em;padding:6px 0 2px}
+.plate .pl{font-size:11.5px;color:var(--mut);padding-bottom:11px}
+.plate .pl b{color:var(--red);font-weight:700}
+.hero .perf{position:absolute;top:0;left:50%;transform:translateX(-50%);width:64%;height:7px;
+  background:radial-gradient(circle at 6px 0,var(--paper) 4px,transparent 4.5px);background-size:14px 7px}
+
+/* ============ 4. 一级切换（起点道次板） ============ */
+.lanes{display:flex;gap:10px;margin-top:18px;align-items:stretch}
+.lane{display:flex;align-items:center;gap:11px;border:2px solid var(--line);background:#fff;
+  border-radius:8px;padding:9px 15px;cursor:default}
+.lane .idx{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.14em;color:var(--mut2)}
+.lane .lb{font-size:15px;font-weight:800;letter-spacing:-.01em;color:var(--mut)}
+.lane .ct{font-family:var(--f-bib);font-size:26px;line-height:1;color:var(--mut2)}
+.lane.on{border-color:var(--ink);background:var(--ink)}
+.lane.on .lb{color:#fff}.lane.on .ct{color:var(--red)}
+.lane.on .idx{color:#8B95A1}
+.lanes .note{margin-left:auto;align-self:stretch;font-size:11.5px;color:var(--mut);max-width:340px;line-height:1.65;
+  border:1px dashed #C3CAD3;background:none;border-radius:9px;padding:9px 12px}
+.lanes .note::before{content:"样张注记 · ";font-family:var(--f-mono);font-size:9px;letter-spacing:.14em;color:var(--mut2)}
+
+/* ============ 5. 状态卡（三张小号码布） ============ */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.stat{position:relative;background:#fff;border:2px solid var(--ink);border-radius:8px;padding:12px 14px 13px;
+  display:flex;align-items:center;gap:14px;box-shadow:0 2px 0 rgba(14,17,22,.08)}
+.stat .bar{width:5px;height:34px;flex:none;border-radius:3px;background:var(--slate)}
+.stat.today{border-color:var(--red);box-shadow:0 2px 0 rgba(228,0,43,.18)}
+.stat.today .bar{background:var(--red)}
+.stat.open .bar{background:var(--blue)}
+.stat.draw .bar{background:var(--amber)}
+.stat .n{font-family:var(--f-bib);font-size:42px;line-height:.9;letter-spacing:-.01em;color:var(--slate)}
+.stat.today .n{color:var(--red)}.stat.open .n{color:var(--blue)}.stat.draw .n{color:var(--amber)}
+.stat .tx b{display:block;font-size:13px;font-weight:700;letter-spacing:-.01em}
+.stat .tx span{display:block;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.13em;color:var(--mut2);margin-top:3px}
+.stat.zero{opacity:.45}
+.stat.dis{border-style:dashed;background:#FAFBFC}
+.stat.dis .cursor{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-family:var(--f-mono);
+  font-size:9px;letter-spacing:.1em;color:var(--mut2);border:1px solid var(--line);border-radius:4px;padding:2px 6px}
+.stat.sel{box-shadow:0 0 0 3px rgba(30,79,209,.16),0 2px 0 rgba(14,17,22,.08);border-color:var(--blue)}
+.stat.sel .tx b::after{content:" ✓ 筛选中";font-family:var(--f-mono);font-size:9px;letter-spacing:.1em;
+  color:var(--blue);margin-left:6px}
+.stat.ghost{border-style:dashed;opacity:.6}
+
+/* ============ 5.5 筛选板（检录板） ============ */
+.flt{background:#fff;border:2px solid var(--ink);border-radius:9px;margin-top:14px;
+  box-shadow:0 2px 0 rgba(14,17,22,.08)}
+.flt .hd{display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;padding:7px 14px}
+.flt .hd .k{font-family:var(--f-mono);font-size:10px;letter-spacing:.18em}
+.flt .hd .tab{font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;color:#8B95A1}
+.flt .hd .res{margin-left:auto;font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;color:#B9C0C9}
+.flt .hd .res b{color:#fff;font-family:var(--f-bib);font-size:16px;letter-spacing:.02em;margin-right:3px}
+.flt .bd{padding:13px 14px 14px}
+.flt .row1{display:flex;gap:9px;align-items:stretch}
+.flt .search{display:flex;align-items:center;gap:9px;flex:1;min-width:0;border:2px solid var(--line);
+  border-radius:7px;padding:0 12px;height:42px;background:#FAFBFC}
+.flt .search:focus-within{border-color:var(--ink);background:#fff}
+.flt .search svg{width:15px;height:15px;flex:none;color:var(--mut2)}
+.flt .search input{border:0;outline:0;background:none;flex:1;min-width:0;font:inherit;font-size:14px;color:var(--ink)}
+.flt .search input::placeholder{color:var(--mut2)}
+.flt .search .kbd{font-family:var(--f-mono);font-size:9px;letter-spacing:.1em;color:var(--mut2);
+  border:1px solid var(--line);border-radius:3px;padding:2px 5px;flex:none}
+.fbtn{display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 13px;flex:none;cursor:default;
+  border:2px solid var(--ink);border-radius:7px;background:#fff;font:inherit;font-size:13px;font-weight:700;color:var(--ink)}
+.fbtn .ct{font-family:var(--f-bib);font-size:17px;line-height:1;color:var(--red)}
+.fbtn .cx{font-family:var(--f-mono);font-size:9px;letter-spacing:.12em;color:var(--mut2);font-weight:400}
+.fbtn.ghost{border-color:var(--line);color:var(--mut)}
+.fgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:11px}
+.fld{display:block;min-width:0}
+.fld>span{display:block;font-family:var(--f-mono);font-size:9px;letter-spacing:.15em;color:var(--mut);margin-bottom:5px}
+.fld .sel{display:flex;align-items:center;justify-content:space-between;gap:6px;height:38px;border:2px solid var(--line);
+  border-radius:6px;padding:0 9px;font-size:13px;font-weight:600;color:var(--ink2);background:#fff}
+.fld .sel .cv{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fld .sel .ar{flex:none;color:var(--mut2);font-size:8px;letter-spacing:0}
+.fld.on .sel{border-color:var(--red);color:var(--red);background:#FFF7F8}
+.fld.on>span{color:var(--red)}
+.fld.on .sel .ar{color:var(--red)}
+.ftags{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:12px;padding-top:11px;border-top:1px dashed var(--line)}
+.ftags .lb{font-family:var(--f-mono);font-size:9px;letter-spacing:.15em;color:var(--mut2)}
+.tag2{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;
+  padding:4px 8px 4px 10px;font-size:12px;font-weight:600;color:var(--ink);cursor:default}
+.tag2 i{font-style:normal;font-family:var(--f-mono);font-size:8.5px;letter-spacing:.12em;color:var(--mut2)}
+.tag2 .dv{color:#C6CCD4;font-weight:400}
+.tag2 s{text-decoration:none;color:var(--mut);font-size:13px;line-height:1;margin-left:1px;
+  padding-left:5px;border-left:1px solid var(--line)}
+.tag2.hi{border-color:var(--red);background:var(--red);color:#fff}
+.tag2.hi i{color:rgba(255,255,255,.7)}
+.tag2.hi s{color:rgba(255,255,255,.85);border-left-color:rgba(255,255,255,.42)}
+.rst{margin-left:auto;font:inherit;font-size:12px;font-weight:700;color:var(--mut);border:0;background:none;
+  cursor:default;display:inline-flex;align-items:center;gap:5px}
+.rst svg{width:13px;height:13px}
+.rst b{color:var(--red)}
+.empty{border:2px dashed #C3CAD3;border-radius:9px;background:#fff;padding:26px 20px;text-align:center}
+.empty .big{font-family:var(--f-bib);font-size:52px;line-height:.9;color:var(--mut2);letter-spacing:-.01em}
+.empty .t{font-size:15px;font-weight:800;margin-top:11px;letter-spacing:-.01em}
+.empty .s{font-size:12.5px;color:var(--mut);margin-top:7px;line-height:1.8}
+.empty .s b{color:var(--red);font-weight:700}
+.empty .ft{display:flex;gap:7px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+
+/* ============ 6. 分组标题（起点线） ============ */
+.grp{display:flex;align-items:center;gap:12px;margin:24px 0 12px}
+.grp .txt{font-size:16px;font-weight:800;letter-spacing:-.01em}
+.grp .cnt{font-family:var(--f-bib);font-size:20px;line-height:1;color:#fff;background:var(--red);
+  border-radius:4px;padding:4px 9px 3px}
+.grp.m .cnt{background:var(--ink)}
+.grp .rule{flex:1;height:9px;background:
+  repeating-linear-gradient(90deg,var(--line) 0 5px,transparent 5px 11px);
+  border-radius:2px}
+
+/* ============ 7. 赛事卡 ============ */
+.stack{display:grid;gap:14px}
+.card{display:grid;grid-template-columns:158px 1fr;align-items:stretch}
+.card .num{flex:none;width:158px;padding:18px 8px 18px 22px;display:flex;flex-direction:column;justify-content:center;
+  border-right:2px dashed var(--line)}
+.card .num .cd{font-family:var(--f-bib);font-size:74px;line-height:.82;letter-spacing:-.02em;color:var(--ink)}
+.card.tdy .num .cd{color:var(--red)}
+.card .num .cl{font-family:var(--f-mono);font-size:10px;letter-spacing:.15em;color:var(--mut2);margin-top:8px}
+.card .num .dt{font-size:12px;color:var(--mut);margin-top:11px;padding-top:10px;border-top:1px solid #EEF0F3}
+.card .num .dt b{font-family:var(--f-num);font-weight:700;color:var(--ink2);font-size:13px;letter-spacing:.02em}
+.card .info{padding:18px 22px 18px 20px;min-width:0}
+.card .nm{font-size:22px;font-weight:800;letter-spacing:-.025em}
+.card .mt{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:7px;font-size:12.5px;color:var(--mut)}
+.card .mt .lv{font-weight:700}
+.card .mt .lv .org{font-family:var(--f-mono);font-size:10px;font-weight:400;letter-spacing:.1em;color:var(--mut2);margin-right:5px}
+.lv.platinum{color:var(--ink)}.lv.gold{color:#A8730C}.lv.major{color:var(--blue)}.lv.a{color:var(--slate)}.lv.b{color:var(--mut2)}
+.card .mt .dv{color:#DDE1E6}
+/* 级别徽章：贴在赛事名右侧，带认证图标 */
+.card .nm{display:flex;flex-wrap:wrap;align-items:center;gap:11px}
+.card .nm .lv{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;
+  padding:3px 10px 3px 7px;border:1px solid currentColor;border-radius:999px;background:#fff;white-space:nowrap;letter-spacing:-.01em}
+.card .nm .lv .ic{width:14px;height:14px;flex:none}
+.card .nm .lv .org{font-family:var(--f-mono);font-size:9.5px;font-weight:400;letter-spacing:.08em;color:var(--mut2)}
+.card.fin .nm .lv{background:#FCFCFD}
+/* 规模 / 报名费：按项目逐行，要成表就画真线；缺项显 —，不编数 */
+.ev{margin-top:13px;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:#fff}
+.ev .r{display:grid;grid-template-columns:.86fr 1fr 1fr;border-bottom:1px solid #E7EAEE}
+.ev .r:last-child{border-bottom:0}
+.ev .r>span{padding:7px 12px;border-left:1px solid #E7EAEE;font-size:12.5px;
+  display:flex;align-items:center;justify-content:center;text-align:center}
+.ev .r>span:first-child{border-left:0;justify-content:flex-start;text-align:left}
+.ev .e{font-weight:700;color:var(--ink2);background:#F7F8FA;letter-spacing:-.01em}
+.ev .v{font-family:var(--f-num);font-weight:700;color:var(--ink2);letter-spacing:.01em}
+.ev .v.na{color:#C4CBD3;font-weight:400;font-size:13px}
+.ev .v i{font-family:var(--f-mono);font-style:normal;font-size:9px;letter-spacing:.1em;color:var(--mut2);
+  font-weight:400;margin-left:4px}
+.ev .hd>span{padding:5px 12px;font-family:var(--f-mono);font-size:9.5px;font-weight:400;
+  letter-spacing:.13em;color:var(--mut2);background:#FAFBFC}
+.ev .r.sum .e{font-weight:400;color:var(--mut)}
+.card .facts{margin-top:13px;display:grid;gap:5px;font-size:13.5px;color:var(--ink2)}
+.card .facts .r{display:flex;gap:11px;align-items:baseline}
+.card .facts .k{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.14em;color:var(--mut2);width:38px;flex:none;padding-top:1px}
+.card .facts .past{color:var(--mut)}
+.card .facts .on{color:var(--blue);font-weight:700}
+.card .facts .mo{font-family:var(--f-num);font-weight:700;letter-spacing:.02em}
+.card .facts .race{font-family:var(--f-num);font-weight:700;color:var(--ink);letter-spacing:.01em}
+.card .facts .race .pb{font-family:var(--f-mono);font-size:9px;letter-spacing:.12em;color:#8A6D3B;
+  border:1px solid #EFD9B4;background:#FFFAF1;border-radius:3px;padding:1px 5px;margin-left:7px;font-weight:400}
+.card .facts .miss{color:var(--mut2)}
+.card .facts .miss em{font-style:normal;font-family:var(--f-mono);font-size:9px;letter-spacing:.1em;
+  color:#C4CBD3;margin-left:7px}
+.card .facts .on b{font-weight:700}
+.card .chip{position:static;display:inline-flex;align-self:flex-start;margin-top:10px;font-size:11px;
+  color:#8A6D3B;border:1px dashed #E3CFA8;background:#FFFBF3;border-radius:4px;padding:3px 8px}
+.card .chip::before{content:"⚑ ";color:#C9971E}
+.card.fin{border-style:dashed;border-color:#B9C0C8;box-shadow:none;background:#FCFCFD}
+.card.fin .num .cd{color:var(--mut2)}
+.card.wait{border-color:var(--line);box-shadow:0 2px 0 rgba(14,17,22,.05)}
+
+/* ============ 8. 窄屏 ============ */
+.narrow{max-width:390px;margin:0 auto}
+.narrow .hero .body{grid-template-columns:1fr;gap:16px;padding:20px 16px}
+.narrow .hero .title{font-size:29px}.narrow .hero .title em{font-size:34px}
+.narrow .plate{display:grid;grid-template-columns:auto 1fr;align-items:center;text-align:left;gap:14px;padding-right:16px}
+.narrow .plate .pv{font-size:56px;padding:0 14px}
+.narrow .plate .ph{padding:0;text-align:left;grid-column:1/-1;order:-1}
+.narrow .ev{margin-top:11px}
+.narrow .ev .r>span{padding:6px 7px;font-size:11.5px}
+.narrow .ev .r{grid-template-columns:.78fr 1fr 1fr}
+.narrow .ev .hd>span{padding:4px 7px;font-size:9px;letter-spacing:.08em}
+.narrow .ev .v i{display:block;margin:2px 0 0;font-size:8.5px}
+.narrow .stats{grid-template-columns:repeat(3,1fr);gap:8px}
+.narrow .stat{flex-direction:column;align-items:flex-start;gap:6px;padding:10px 10px 11px}
+.narrow .stat .bar{width:100%;height:5px;align-self:auto}
+.narrow .stat .n{font-size:32px}
+.narrow .lanes{gap:8px}
+.narrow .lane{flex:1;padding:8px 10px;gap:8px}
+.narrow .lane .lb{font-size:13px}.narrow .lane .ct{font-size:20px}
+.narrow .card{grid-template-columns:1fr}
+.narrow .card .num{width:auto;flex-direction:row;align-items:flex-end;gap:14px;padding:14px 16px 12px;
+  border-right:0;border-bottom:2px dashed var(--line)}
+.narrow .card .num .cd{font-size:52px}
+.narrow .card .num .cl{margin-top:0;padding-bottom:6px}
+.narrow .card .num .dt{margin-top:0;margin-left:auto;border-top:0;padding-top:0;text-align:right}
+.narrow .card .info{padding:14px 16px 16px}
+.narrow .card .nm{font-size:19px}
+.narrow .flt .bd{padding:11px 12px 12px}
+.narrow .flt .search{height:40px}
+.narrow .fbtn{height:40px;padding:0 11px;font-size:12.5px}
+.narrow .fgrid{grid-template-columns:1fr 1fr;gap:9px}
+.narrow .fld .sel{height:36px;font-size:12.5px}
+.narrow .tag2{font-size:11.5px;padding:3px 7px 3px 9px}
+.narrow .card .facts{font-size:12.5px;gap:4px}
+.narrow .card .facts .k{width:32px;font-size:9px;letter-spacing:.1em}
+
+/* ============ 9. 现状对比 ============ */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.cmp .lab{font-family:var(--f-mono);font-size:10px;letter-spacing:.15em;color:var(--mut);margin-bottom:8px}
+.old-wrap{background:#FFF7ED;border:1px solid #FED7AA;border-radius:14px;padding:16px}
+.old{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:18px 20px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.old .bd{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.old .sb{border-radius:6px;border:1px solid;padding:2px 8px;font-size:12px;font-weight:600}
+.old .sb.t{background:#F97316;color:#fff;border-color:#F97316}
+.old .lv{font-size:12px;font-weight:700;color:#B45309}
+.old .lv .org{font-size:11px;font-weight:400;color:#94A3B8;margin-right:4px}
+.old .nm{font-size:20px;font-weight:700;letter-spacing:-.02em;margin-top:8px}
+.old .lc{font-size:14px;color:#64748B;margin-top:4px}
+.old .rws{margin-top:12px;border:1px solid #F1F5F9;background:rgba(248,250,252,.6);border-radius:8px;padding:8px 12px;display:grid;gap:4px;font-size:14px}
+.old .rw{display:flex;gap:12px}.old .rw .k{width:32px;font-size:12px;color:#94A3B8}
+.old .rw .v{color:#64748B}.old .rw .v.t{color:#EA580C;font-weight:700}
+.old .ft{margin-top:12px;display:flex;gap:20px;font-size:14px;color:#334155}
+.old .ft i{font-style:normal;font-size:12px;color:#94A3B8;margin-right:6px}
+
+/* ---- 注记 ---- */
+.note{font-size:12.5px;color:#4B5560;background:#fff;border:1px solid var(--line);border-left:3px solid var(--red);
+  border-radius:0 9px 9px 0;padding:11px 14px;line-height:1.8;margin-top:12px}
+.note b{color:var(--ink)}
+.note .mono{color:var(--mut)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.foot{font-size:11.5px;color:#8A929B;padding-top:16px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <p class="doc-h">新貌 · 「号码布」基调 —— 整页首屏质感样张（定调用，不是最终实现）</p>
+  <p class="doc-sub">
+    和前面四张拍板小样不是一回事：那四张是<b>结构与数据口径</b>的确认，这张是<b>换脸</b>。头图、色板、字体、字阶、状态卡、赛事卡全部重画，橙 50 底 + 橙 500 强调色整套弃用。<br>
+    数字、日期、级别、规模、费用一律取本机 <code>races.json</code> 今日真值（国内 346 场 / 海外 18 场，今日开跑 9 场）。唯一处非真值：卡面右下角的 <code>No. 编号</code> 是按组内顺序生成的展位号，正式实现里我会用 <code>raceDate + 排序位</code> 派生，不做假数据。
+  </p>
+
+  <!-- ============ ① token ============ -->
+  <div class="blk">
+    <div class="blk-t"><span class="num">01</span>设计 token<span class="hint">先定这一层，后面所有组件都从这里取值</span></div>
+    <div class="tokens">
+      <div>
+        <div class="sw">
+          <div style="background:var(--red)"><b>号码红</b><span>E4002B<br>唯一强调色</span></div>
+          <div style="background:var(--ink)"><b>布面墨</b><span>0E1116<br>描边/正文</span></div>
+          <div style="background:var(--blue)"><b>报名蓝</b><span>1E4FD1<br>open</span></div>
+          <div style="background:var(--amber)"><b>抽签橙</b><span>C97A00<br>drawing</span></div>
+          <div style="background:var(--slate)"><b>待报灰</b><span>6E7885<br>pending</span></div>
+          <div class="lil" style="background:var(--paper)"><b>沥青底</b><span>F1F2F4<br>页面底</span></div>
+          <div class="lil" style="background:#fff;border:1px solid var(--line)"><b>布白</b><span>FFFFFF<br>卡面</span></div>
+        </div>
+        <div class="note"><b>配色逻辑：</b>号码布只有三种东西——<b>白布、黑墨、一个强调色</b>。所以全站只留号码红做"今天/紧迫"，其余状态靠<b>顶部色带</b>区分（报名蓝／抽签橙／待报灰），正文一律墨色，杜绝现在"橙底＋绿字＋琥珀字＋紫标"四色打架。状态色<b>只出现在色带和数字上</b>，不铺面，346 张卡刷屏也不脏。</div>
+      </div>
+      <div class="type-spec">
+        <div class="row"><span class="k">巨号 / 数字</span><span class="big">0 &nbsp;21 &nbsp;364</span></div>
+        <div class="row"><span class="k">标题</span><span class="v" style="font-size:22px;font-weight:800;letter-spacing:-.03em">每一次奔跑</span><i>46/56px · -0.035em</i></div>
+        <div class="row"><span class="k">标签 / 码点</span><span class="mono" style="color:var(--mut)">TODAY · NO.07 · REG</span><i>10px · +0.15em</i></div>
+        <div class="row"><span class="k">正文</span><span class="v" style="font-weight:400">规模 2.6 万人 · 报名费待官方公布</span><i>13.5px</i></div>
+        <div class="note" style="margin:12px 0 0"><b>字体风险，得先说：</b>样张里的大号数字用的是本机 <code>DIN Condensed Bold</code>（马拉松号码布的标准字形，你 Mac 里已装）。但 DIN 是<b>授权字体，不能直接嵌进网页</b>。上线方案我用开源可商用的 <code>Saira Condensed</code> / <code>Archivo Narrow</code> 自托管，字形接近、观感差 5% 以内，本地装了 DIN 的人会优先看到 DIN。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ② 桌面首屏 ============ -->
+  <div class="blk">
+    <div class="blk-t"><span class="num">02</span>桌面首屏 1280<span class="hint">头图 → 一级切换 → 状态 → <b>筛选板</b> → 今日开跑 → 下一组</span></div>
+    <div class="frame">
+
+      <!-- 头图：一张摊开的大号码布 -->
+      <article class="bib hero">
+        <span class="perf"></span>
+        <div class="top">
+          <span class="brand">PBRUN.RUN</span>
+          <span class="sep"></span>
+          <span class="tag">号码布 No.2027 赛季</span>
+          <span class="live">今日开跑 9 场</span>
+        </div>
+        <div class="body">
+          <div>
+            <p class="eyebrow">国内外马拉松赛事追踪</p>
+            <h2 class="title">每一次奔跑，<br>都是 <span class="hl"><em>Personal Best</em></span></h2>
+            <p class="legend">先世界田联标牌，没标牌才看田协 <b>A 类 / B 类</b>，一场只按最高头衔显示一档。<br>
+              <b>国内</b> = 田协 A 类全收 + 江浙沪 B 类；<b>海外</b> = 世界马拉松大满贯 + 白金标。</p>
+          </div>
+          <div class="plate">
+            <p class="ph">已收录赛事</p>
+            <p class="pv">364</p>
+            <p class="pl">国内 <b>346</b> · 海外 <b>18</b><br>更新至 2026-12-20</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 一级切换 -->
+      <div class="lanes">
+        <div class="lane on"><span class="idx">LANE 1</span><span class="lb">国内赛事</span><span class="ct">346</span></div>
+        <div class="lane"><span class="idx">LANE 2</span><span class="lb">海外赛事</span><span class="ct">18</span></div>
+        <p class="note" style="margin:0;flex:1;border-left-color:var(--slate)">这块是<b>图 1 的 Q1</b>：我不再用"大字 + 下划线"，改成两块道次板，选中态整块填墨——和下面的状态卡（白布 + 色带）在形制上拉开两级。收录口径按 12-20 的推荐<b>提进了头图布面里</b>（图 1 的 A 短板就在这里被治掉），不再单独占一行小字。</p>
+      </div>
+
+      <!-- 状态卡 -->
+      <div class="stats">
+        <div class="stat today"><span class="bar"></span><span class="n">9</span><span class="tx"><b>场今日开跑</b><span>12 月 20 日 · 周日</span></span></div>
+        <div class="stat open dis"><span class="bar"></span><span class="n">0</span><span class="tx"><b>场报名中</b><span>REGISTRATION OPEN</span></span><span class="cursor">不可点</span></div>
+        <div class="stat draw dis"><span class="bar"></span><span class="n">0</span><span class="tx"><b>场抽签中</b><span>LOTTERY</span></span><span class="cursor">不可点</span></div>
+      </div>
+
+      <!-- 筛选板：检录板 -->
+      <div class="flt">
+        <div class="hd">
+          <span class="k">CHECK-IN · 筛选检录</span>
+          <span class="tab">国内赛事</span>
+          <span class="res"><b>346</b>场符合</span>
+        </div>
+        <div class="bd">
+          <div class="row1">
+            <label class="search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.6"/><path d="m16 16 4.4 4.4"/></svg>
+              <input placeholder="搜索赛事、城市、国家…">
+              <span class="kbd">SLASH</span>
+            </label>
+          </div>
+          <div class="fgrid">
+            <label class="fld"><span>地区 / REGION</span><div class="sel"><span class="cv">全部地区</span><span class="ar">▼</span></div></label>
+            <label class="fld"><span>状态 / STATUS</span><div class="sel"><span class="cv">全部状态</span><span class="ar">▼</span></div></label>
+            <label class="fld"><span>项目 / EVENT</span><div class="sel"><span class="cv">全部项目</span><span class="ar">▼</span></div></label>
+            <label class="fld"><span>级别 / LABEL</span><div class="sel"><span class="cv">全部级别</span><span class="ar">▼</span></div></label>
+            <label class="fld"><span>赛期 / MONTH</span><div class="sel"><span class="cv">全部月份</span><span class="ar">▼</span></div></label>
+          </div>
+          <div class="ftags">
+            <span class="lb">已选条件 · 0</span>
+            <span class="tag2" style="border-style:dashed;color:var(--mut);font-weight:500">未设筛选，当前显示国内全部 346 场</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 今日开跑 -->
+      <div class="grp"><span class="txt">今日开跑</span><span class="cnt">9</span><span class="rule"></span><span class="mono" style="color:var(--mut2)">全部置顶</span></div>
+      <div class="stack">
+
+        <!-- 广州 -->
+        <article class="bib card tdy">
+          <div class="band red" style="grid-column:1/-1"><span class="no">NO. 01</span><span class="st">今日开跑</span><span class="rt">12·20 SUN</span></div>
+          <span class="pin l"></span><span class="pin r"></span>
+          <div class="num">
+            <span class="cd">0</span>
+            <span class="cl">今天开跑</span>
+          </div>
+          <div class="info">
+            <h3 class="nm">广州马拉松<span class="lv gold"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8.4 3 5.7 8.5"/><path d="M15.6 3 18.3 8.5"/><path d="M7.4 8.5h9.2"/><circle cx="12" cy="16" r="5.1"/><path d="m12 13.5.95 1.92 2.1.3-1.53 1.5.36 2.1L12 18.32l-1.88.99.36-2.1-1.53-1.5 2.1-.3z" stroke-width="1.05"/></svg><span class="org">世界田联 ·</span>金标</span></h3>
+            <p class="mt"><span>广东 · 广州</span><span class="dv">/</span><span>设全马 · 半马</span><span class="dv">/</span><span>需抽签</span></p>
+            <div class="facts">
+              <div class="r"><span class="k">报名</span><span class="past">2026-09-02 → 09-11（已截止）</span></div>
+              <div class="r"><span class="k">抽签</span><span class="past">2026-09-22</span></div>
+              <div class="r"><span class="k">比赛</span><span class="race">2026-12-20</span></div>
+            </div>
+            <div class="ev">
+  <div class="r hd"><span>项目</span><span>规模</span><span>报名费</span></div>
+  <div class="r"><span class="e">全马</span><span class="v na">—<i>未单列</i></span><span class="v na">未公布</span></div>
+  <div class="r"><span class="e">半马</span><span class="v na">—<i>未单列</i></span><span class="v na">未公布</span></div>
+  <div class="r sum"><span class="e">全半合计</span><span class="v">2.6 万人</span><span class="v na">—</span></div>
+</div>
+            <span class="chip">编辑注：官网链接待下轮 HTTP 实测</span>
+          </div>
+        </article>
+
+        <!-- 儋州 -->
+        <article class="bib card tdy">
+          <div class="band red" style="grid-column:1/-1"><span class="no">NO. 02</span><span class="st">今日开跑 · 报名中</span><span class="rt">12·20 SUN</span></div>
+          <span class="pin l"></span><span class="pin r"></span>
+          <div class="num">
+            <span class="cd">0</span>
+            <span class="cl">今天开跑</span>
+          </div>
+          <div class="info">
+            <h3 class="nm">儋州马拉松<span class="lv a"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 5.9v5.3c0 4.2 2.9 7.8 7 9.1 4.1-1.3 7-4.9 7-9.1V5.9z"/><path d="m9.2 12.1 2 2 3.6-3.9"/></svg><span class="org">中国田协 ·</span>A 类</span></h3>
+            <p class="mt"><span>海南 · 儋州</span><span class="dv">/</span><span>设全马 · 半马</span></p>
+            <div class="facts">
+              <div class="r"><span class="k">报名</span><span class="past">2026-09-16 → 11-12（已截止）</span></div>
+              <div class="r"><span class="k">抽签</span><span class="miss">未记录<em>字段缺失</em></span></div>
+              <div class="r"><span class="k">比赛</span><span class="race">2026-12-20</span></div>
+            </div>
+            <div class="ev">
+  <div class="r hd"><span>项目</span><span>规模</span><span>报名费</span></div>
+  <div class="r"><span class="e">全马</span><span class="v na">—</span><span class="v">180 元</span></div>
+  <div class="r"><span class="e">半马</span><span class="v na">—</span><span class="v">160 元</span></div>
+  <div class="r sum"><span class="e">全半合计</span><span class="v">1.1 万人</span><span class="v na">—</span></div>
+</div>
+            <span class="chip">编辑注：今日开跑但仍标 open，需人工核</span>
+          </div>
+        </article>
+
+        <!-- 汕头 -->
+        <article class="bib card tdy">
+          <div class="band red" style="grid-column:1/-1"><span class="no">NO. 03</span><span class="st">今日开跑</span><span class="rt">12·20 SUN</span></div>
+          <span class="pin l"></span><span class="pin r"></span>
+          <div class="num">
+            <span class="cd">0</span>
+            <span class="cl">今天开跑</span>
+          </div>
+          <div class="info">
+            <h3 class="nm">2026 汕头马拉松<span class="lv b"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 5.9v5.3c0 4.2 2.9 7.8 7 9.1 4.1-1.3 7-4.9 7-9.1V5.9z"/><path d="m9.2 12.1 2 2 3.6-3.9"/></svg><span class="org">中国田协 ·</span>B 类</span></h3>
+            <p class="mt"><span>广东 · 汕头</span><span class="dv">/</span><span>设全马 · 半马</span></p>
+            <div class="facts">
+              <div class="r"><span class="k">报名</span><span class="past">2026-09-10 → 09-28（已截止）</span></div>
+              <div class="r"><span class="k">抽签</span><span class="past">2026-10-15</span></div>
+              <div class="r"><span class="k">比赛</span><span class="race">2026-12-20</span></div>
+            </div>
+            <div class="ev">
+  <div class="r hd"><span>项目</span><span>规模</span><span>报名费</span></div>
+  <div class="r"><span class="e">全马</span><span class="v na">—<i>未单列</i></span><span class="v na">未公布</span></div>
+  <div class="r"><span class="e">半马</span><span class="v na">—<i>未单列</i></span><span class="v na">未公布</span></div>
+  <div class="r sum"><span class="e">全半合计</span><span class="v">2.0 万人</span><span class="v na">—</span></div>
+</div>
+            <span class="chip">编辑注：有抽签日但 needLottery 字段缺失，需回补</span>
+          </div>
+        </article>
+        <div class="note" style="margin:14px 0 0"><b>先说清一件事：形制能拆，数据大多没得拆。</b>我把本机 races.json 的 364 场全跑了一遍统计——<b>同时给出全马与半马人数的：0 场</b>；<b>同时给出全马与半马报名费的：6 场</b>（儋州、台州、池州、璧山、忠县、宁德）；只有 <code>scaleFull</code> 一项的是 2 场（塞维利亚、迪拜级别）。<br>
+所以卡面按五条规则走：<b>①只要库里 events 同时有全程与半程，就一律拆成「全马」行 +「半马」行</b>——上一版那种"塌成一行写全马 + 半马"已经作废，广州、上海、汕头现在都是两行；<b>②官方没单列的格子画成「—」并在旁边标"未单列"</b>，这两行连着看就是缺口的形状，不是我没查；<b>③只给了全半合计 → 拆完在表末补一行淡灰「全半合计」</b>，合计值绝不冒充任何一项；<b>④只办一项 → 只有那一行</b>（厦门只办全马、深圳南山只办半程）；<b>⑤两项都没公布 → 每行填「待公布」灰字，不留空表</b>（天津）。缺的格子一律画成 —，不按往年经验补数。<br>
+<b>报名 / 抽签 / 比赛这三个日期，每张卡都在，一行不删。</b>比赛日从号码旁边挪进了这三行（原来同一天在一张卡上出现三次）。抽签行的三种状态要分清：<b>有日期</b>就写日期；<b>库里 needLottery=true 但抽签日为空</b>写「未记录」；<b>整个字段缺失</b>也写「未记录」——全库 364 场只有 50 场带 needLottery，64 场未结束里 57 场是这个字段缺失，所以<b>绝不能写成"不需抽签"</b>，那是把数据缺口伪装成事实。<br>
+要真把 4 项（全马人数/半马人数/全马费/半马费）填满，得逐场去官方规程里抠——这就是「2027 费用规模待补」P0 清单要干的活，我可以在编码周并行跑一批，跑出来的才进表。</div>
+<p class="mono" style="color:var(--mut2)">其余 6 场：阳江海陵岛（A 类·报名中）· 南宁（A 类）· 深圳南山半程（A 类）· 厦门环东半程（A 类）· 江门（A 类·需抽签）· 莆田（A 类·待报名）</p>
+
+        <!-- 下一组 -->
+        <div class="grp m"><span class="txt">2027 年 1 月</span><span class="cnt">12</span><span class="rule"></span></div>
+        <article class="bib card">
+          <div class="band blue" style="grid-column:1/-1"><span class="no">NO. 04</span><span class="st">报名中</span><span class="rt">2027·01·10 SUN</span></div>
+          <span class="pin l"></span><span class="pin r"></span>
+          <div class="num">
+            <span class="cd">21</span>
+            <span class="cl">天后开跑</span>
+          </div>
+          <div class="info">
+            <h3 class="nm">第 25 届厦门马拉松赛<span class="lv platinum"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8.4 3 5.7 8.5"/><path d="M15.6 3 18.3 8.5"/><path d="M7.4 8.5h9.2"/><circle cx="12" cy="16" r="5.1"/><path d="m12 13.5.95 1.92 2.1.3-1.53 1.5.36 2.1L12 18.32l-1.88.99.36-2.1-1.53-1.5 2.1-.3z" stroke-width="1.05"/></svg><span class="org">世界田联 ·</span>白金标</span></h3>
+            <p class="mt"><span>福建 · 厦门</span><span class="dv">/</span><span>只办全马</span></p>
+            <div class="facts">
+              <div class="r"><span class="k">报名</span><span class="on">2026-09-23 → 10-14 · <b>招满即止</b></span></div>
+              <div class="r"><span class="k">抽签</span><span class="miss">未记录<em>字段缺失</em></span></div>
+              <div class="r"><span class="k">比赛</span><span class="race">2027-01-10</span></div>
+            </div>
+            <div class="ev">
+  <div class="r hd"><span>项目</span><span>规模</span><span>报名费</span></div>
+  <div class="r"><span class="e">全马</span><span class="v">3.5 万人</span><span class="v na">未公布</span></div>
+</div>
+            <span class="chip">编辑注：报名截止日 10-14 已过，库内仍标「报名中」，待人工核</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ③ 窄屏 ============ -->
+  <div class="blk">
+    <div class="blk-t"><span class="num">03</span>窄屏 390<span class="hint">号码布在手机上必须是"竖着的一张布"，不能把桌面硬压扁</span></div>
+    <div class="frame">
+      <div class="narrow">
+        <article class="bib hero">
+          <div class="top"><span class="brand">PBRUN.RUN</span><span class="sep"></span><span class="tag">NO.2027</span><span class="live">今日 9</span></div>
+          <div class="body">
+            <div>
+              <p class="eyebrow">国内外马拉松赛事追踪</p>
+              <h2 class="title">每一次奔跑，<br>都是 <span class="hl"><em>Personal Best</em></span></h2>
+            </div>
+            <div class="plate">
+              <p class="ph">已收录赛事</p>
+              <p class="pv">364</p>
+              <p class="pl">国内 <b>346</b> · 海外 <b>18</b></p>
+            </div>
+          </div>
+        </article>
+        <div class="lanes">
+          <div class="lane on"><span class="idx">L1</span><span class="lb">国内</span><span class="ct">346</span></div>
+          <div class="lane"><span class="idx">L2</span><span class="lb">海外</span><span class="ct">18</span></div>
+        </div>
+        <div class="stats">
+          <div class="stat today"><span class="bar"></span><span class="n">9</span><span class="tx"><b>今日开跑</b><span>12·20</span></span></div>
+          <div class="stat open dis"><span class="bar"></span><span class="n">0</span><span class="tx"><b>报名中</b><span>OPEN</span></span></div>
+          <div class="stat draw dis"><span class="bar"></span><span class="n">0</span><span class="tx"><b>抽签中</b><span>DRAW</span></span></div>
+        </div>
+        <div class="flt">
+          <div class="hd"><span class="k">CHECK-IN</span><span class="res"><b>346</b>场</span></div>
+          <div class="bd">
+            <div class="row1">
+              <label class="search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.6"/><path d="m16 16 4.4 4.4"/></svg>
+                <input placeholder="搜索赛事、城市…">
+              </label>
+              <span class="fbtn">筛选<span class="ct">0</span></span>
+            </div>
+          </div>
+        </div>
+        <p class="mono" style="font-size:10.5px;color:var(--mut2);margin:7px 2px 0">窄屏把 5 个下拉收进「筛选」按钮，按钮上的红字就是已选条数——线上 <code>FilterBar.tsx</code> 已经是这个做法，新貌只换皮不改行为。</p>
+        <div class="grp" style="margin:18px 0 10px"><span class="txt">今日开跑</span><span class="cnt">9</span><span class="rule"></span></div>
+        <div class="stack">
+          <article class="bib card tdy">
+            <div class="band red" style="grid-column:1/-1"><span class="no">NO. 01</span><span class="st">今日开跑</span><span class="rt">SUN</span></div>
+            <div class="num"><span class="cd">0</span><span class="cl">今天开跑</span></div>
+            <div class="info">
+              <h3 class="nm">广州马拉松<span class="lv gold"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8.4 3 5.7 8.5"/><path d="M15.6 3 18.3 8.5"/><path d="M7.4 8.5h9.2"/><circle cx="12" cy="16" r="5.1"/><path d="m12 13.5.95 1.92 2.1.3-1.53 1.5.36 2.1L12 18.32l-1.88.99.36-2.1-1.53-1.5 2.1-.3z" stroke-width="1.05"/></svg><span class="org">世界田联 ·</span>金标</span></h3>
+              <p class="mt"><span>广东 · 广州</span></p>
+              <div class="facts">
+                <div class="r"><span class="k">报名</span><span class="past">09-02 → 09-11（已截止）</span></div>
+                <div class="r"><span class="k">抽签</span><span class="past">09-22</span></div>
+                <div class="r"><span class="k">比赛</span><span class="race">12-20</span></div>
+              </div>
+              <div class="ev">
+  <div class="r hd"><span>项目</span><span>规模</span><span>报名费</span></div>
+  <div class="r"><span class="e">全马</span><span class="v na">—<i>未单列</i></span><span class="v na">未公布</span></div>
+  <div class="r"><span class="e">半马</span><span class="v na">—<i>未单列</i></span><span class="v na">未公布</span></div>
+  <div class="r sum"><span class="e">全半合计</span><span class="v">2.6 万人</span><span class="v na">—</span></div>
+</div>
+            </div>
+          </article>
+          <article class="bib card wait">
+            <div class="band slate" style="grid-column:1/-1"><span class="no">NO. 05</span><span class="st">待报名</span><span class="rt">2027·10</span></div>
+            <div class="num"><span class="cd">10</span><span class="cl">月 · 待公布</span></div>
+            <div class="info">
+              <h3 class="nm">天津马拉松<span class="lv a"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 5.9v5.3c0 4.2 2.9 7.8 7 9.1 4.1-1.3 7-4.9 7-9.1V5.9z"/><path d="m9.2 12.1 2 2 3.6-3.9"/></svg><span class="org">中国田协 ·</span>A 类</span></h3>
+              <p class="mt"><span>天津</span><span class="dv">/</span><span>设全马 · 半马</span></p>
+              <div class="facts">
+                <div class="r"><span class="k">报名</span><span class="miss">未记录</span></div>
+                <div class="r"><span class="k">抽签</span><span class="miss">未记录</span></div>
+                <div class="r"><span class="k">比赛</span><span class="race">2027-10<span class="pb">待公布</span></span></div>
+              </div>
+              <div class="ev">
+  <div class="r hd"><span>项目</span><span>规模</span><span>报名费</span></div>
+  <div class="r"><span class="e">全马</span><span class="v na">待公布</span><span class="v na">待公布</span></div>
+  <div class="r"><span class="e">半马</span><span class="v na">待公布</span><span class="v na">待公布</span></div>
+</div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="note"><b>窄屏三条硬规则：</b>① 巨号横到比赛日同一行，加了项目表后窄屏单卡约 320px，今日 9 场往下滑能看到 2 张多一点；② 状态卡压成"色条在上、数字在下"，三张并排不挤；③ 只到月的赛期（田协名录 245 场）巨号位显示<b>月份 + 待公布</b>，绝不编造比赛日——这是 12-19 已拍板、也符合 AGENTS.md 契约 v7 的口径。</div>
+    </div>
+  </div>
+
+  <!-- ============ ④ 筛选板 ============ -->
+  <div class="blk">
+    <div class="blk-t"><span class="num">04</span>筛选板（检录板）<span class="hint">五个条件一个都不能少：地区 / 状态 / 项目 / 级别 / 赛期</span></div>
+    <div class="frame">
+      <p class="mono" style="font-size:11px;color:var(--mut);margin:0 0 12px">线上 <code>FilterBar.tsx</code> 已经有这五个下拉 + 搜索 + 已选标签 + 重置，<b>新貌是把这块做成一张"检录板"</b>：黑底板头写清当前口径与命中场数，五个字段各带一行 mono 小标，选中态整格描红。下面三格依次是<b>已筛选 / 窄屏收起 / 空结果</b>。</p>
+      <div style="display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:start">
+        <div>
+          <p class="mono" style="font-size:10px;letter-spacing:.14em;color:var(--mut);margin:0 0 7px">A · 已筛选：状态=报名中 + 级别=白金标</p>
+          <div class="flt" style="margin-top:0">
+            <div class="hd">
+              <span class="k">CHECK-IN · 筛选检录</span>
+              <span class="tab">海外赛事</span>
+              <span class="res"><b>2</b>场符合</span>
+            </div>
+            <div class="bd">
+              <div class="row1">
+                <label class="search">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.6"/><path d="m16 16 4.4 4.4"/></svg>
+                  <input placeholder="搜索赛事、城市、国家…">
+                  <span class="kbd">SLASH</span>
+                </label>
+              </div>
+              <div class="fgrid">
+                <label class="fld"><span>地区 / REGION</span><div class="sel"><span class="cv">欧洲 +1</span><span class="ar">▼</span></div></label>
+                <label class="fld on"><span>状态 / STATUS</span><div class="sel"><span class="cv">报名中</span><span class="ar">▼</span></div></label>
+                <label class="fld"><span>项目 / EVENT</span><div class="sel"><span class="cv">全部项目</span><span class="ar">▼</span></div></label>
+                <label class="fld on"><span>级别 / LABEL</span><div class="sel"><span class="cv">白金标</span><span class="ar">▼</span></div></label>
+                <label class="fld"><span>赛期 / MONTH</span><div class="sel"><span class="cv">全部月份</span><span class="ar">▼</span></div></label>
+              </div>
+              <div class="ftags">
+                <span class="lb">已选条件 · 4</span>
+                <span class="tag2"><i>地区</i>欧洲 1<span class="dv">/</span>北美 1<s>×</s></span>
+                <span class="tag2 hi"><i>状态</i>报名中<s>×</s></span>
+                <span class="tag2 hi"><i>级别</i>白金标<s>×</s></span>
+                <span class="tag2"><i>赛期</i>2027年1月<s>×</s></span>
+                <button class="rst">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                  重置筛选
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="grp m" style="margin:16px 0 10px"><span class="txt">2027 年 1 月</span><span class="cnt">2</span><span class="rule"></span></div>
+          <div class="note" style="margin:0"><b>标签行和下拉是同一个条件的两处入口</b>（线上就是这样，12-19 已拍板保留）。差别只做在颜色上：下拉选中描红、对应标签也填红，眼睛能把两处连起来；地区因为是多选，标签里带<b>斜杠计数</b>而不是把五个国家全列出来。</div>
+        </div>
+        <div>
+          <p class="mono" style="font-size:10px;letter-spacing:.14em;color:var(--mut);margin:0 0 7px">B · 空结果：组合筛没了</p>
+          <div class="empty">
+            <p class="big">0</p>
+            <p class="t">这个组合下没有赛事</p>
+            <p class="s">海外 · 报名中 · 白金标 · <b>2027 年 3 月</b><br>
+            这一条月份筛选把结果筛空了——<br>去掉「赛期」还剩 <b>2</b> 场。</p>
+            <div class="ft">
+              <span class="tag2 hi"><i>赛期</i>2027年3月<s>×</s></span>
+              <button class="rst">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                清除全部
+              </button>
+            </div>
+          </div>
+          <div class="note" style="margin:12px 0 0;border-left-color:var(--red)"><b>空态必须点名是哪一条筛选造成的。</b>这是站内唯一会出现「暂无」的地方，一句光秃秃的"暂无赛事"会被读成"数据没更新"——而我们的数据是靠本机每 3 天更新的那条链路，被误读一次就要花一轮解释。所以空态里那个红色标签就是<b>可点的那一刀</b>，点它直接退回 2 场。</div>
+          <div class="note" style="margin:10px 0 0"><b>筛选不需要新代码：</b><code>src/lib/filters.ts</code> 里五个维度的谓词都在，<code>Tracker.tsx</code> 也已经把它们串起来了。这一节换的只是 <code>FilterBar.tsx</code> 的皮，约 120 行样式，逻辑零改动。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ⑤ 状态变体 ============ -->
+  <div class="blk">
+    <div class="blk-t"><span class="num">05</span>五种状态的布面长相<span class="hint">色带 + 巨号语义 + 描边三处同时变化，闭着眼也能分</span></div>
+    <div class="frame">
+      <div class="two">
+        <div>
+          <article class="bib card">
+            <div class="band blue" style="grid-column:1/-1"><span class="no">NO. 12</span><span class="st">报名中</span><span class="rt">2027·01·17 SUN</span></div>
+            <div class="num"><span class="cd">28</span><span class="cl">天后开跑</span></div>
+            <div class="info">
+              <h3 class="nm">迪拜马拉松<span class="lv platinum"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8.4 3 5.7 8.5"/><path d="M15.6 3 18.3 8.5"/><path d="M7.4 8.5h9.2"/><circle cx="12" cy="16" r="5.1"/><path d="m12 13.5.95 1.92 2.1.3-1.53 1.5.36 2.1L12 18.32l-1.88.99.36-2.1-1.53-1.5 2.1-.3z" stroke-width="1.05"/></svg><span class="org">世界田联 ·</span>白金标</span></h3>
+              <p class="mt"><span>阿联酋 · 迪拜</span><span class="dv">/</span><span>设全马 · 10K · 4K</span></p>
+              <div class="facts">
+                <div class="r"><span class="k">报名</span><span class="on">至 2027-01-16 · 招满即止<span class="pb">开始日未公布</span></span></div>
+                <div class="r"><span class="k">抽签</span><span class="miss">未记录<em>字段缺失</em></span></div>
+                <div class="r"><span class="k">比赛</span><span class="race">2027-01-17</span></div>
+              </div>
+              <div class="ev">
+  <div class="r hd"><span>项目</span><span>规模</span><span>报名费</span></div>
+  <div class="r"><span class="e">全马</span><span class="v na">—</span><span class="v">150 USD</span></div>
+  <div class="r"><span class="e">半马</span><span class="v na">—</span><span class="v na">未单列</span></div>
+  <div class="r"><span class="e">10K · 4K</span><span class="v na">—</span><span class="v">85 · 50 USD</span></div>
+</div>
+            </div>
+          </article>
+        </div>
+        <div>
+          <article class="bib card fin">
+            <div class="band slate" style="grid-column:1/-1;background:#B9C0C8"><span class="no">NO. 88</span><span class="st">已完赛</span><span class="rt">2026·12·06 SUN</span></div>
+            <div class="num"><span class="cd">14</span><span class="cl">天前完赛</span></div>
+            <div class="info">
+              <h3 class="nm" style="color:var(--ink2)">上海马拉松<span class="lv platinum"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8.4 3 5.7 8.5"/><path d="M15.6 3 18.3 8.5"/><path d="M7.4 8.5h9.2"/><circle cx="12" cy="16" r="5.1"/><path d="m12 13.5.95 1.92 2.1.3-1.53 1.5.36 2.1L12 18.32l-1.88.99.36-2.1-1.53-1.5 2.1-.3z" stroke-width="1.05"/></svg><span class="org">世界田联 ·</span>白金标</span></h3>
+              <p class="mt"><span>上海</span><span class="dv">/</span><span>设全马 · 半马</span><span class="dv">/</span><span>需抽签</span></p>
+              <div class="facts">
+                <div class="r"><span class="k">报名</span><span class="past">04-29 → 05-29（已截止）</span></div>
+                <div class="r"><span class="k">抽签</span><span class="past">06-30</span></div>
+                <div class="r"><span class="k">比赛</span><span class="race">2026-12-06</span></div>
+              </div>
+              <div class="ev">
+  <div class="r hd"><span>项目</span><span>规模</span><span>报名费</span></div>
+  <div class="r"><span class="e">全马</span><span class="v na">—<i>未单列</i></span><span class="v na">未公布</span></div>
+  <div class="r"><span class="e">半马</span><span class="v na">—<i>未单列</i></span><span class="v na">未公布</span></div>
+  <div class="r sum"><span class="e">全半合计</span><span class="v">3.0 万人</span><span class="v na">—</span></div>
+</div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="note"><b>已完赛用虚线描边 + 去阴影</b>——号码布跑完是要被收走的，这个"收走"的动作正好把历史态和活跃态分开，不用再靠灰字降透明度（现在线上就是只降透明度，扫一眼分不清死活）。抽签中同蓝布逻辑换橙带，这里不重复画。</div>
+    </div>
+  </div>
+
+  <!-- ============ ⑥ 现状 vs 新貌 ============ -->
+  <div class="blk">
+    <div class="blk-t"><span class="num">06</span>同一场广州马拉松，左边是现在线上，右边是新貌<span class="hint">信息量不减，层级重排</span></div>
+    <div class="cmp">
+      <div>
+        <p class="lab">现状 · bg-orange-50 + 白卡 + inline 灰标签</p>
+        <div class="old-wrap">
+          <div class="old">
+            <div class="bd"><span class="sb t">今日开跑</span><span class="lv"><span class="org">世界田联 ·</span>金标</span></div>
+            <p class="nm">广州马拉松</p>
+            <p class="lc">◉ 广东 · 广州</p>
+            <div class="rws">
+              <div class="rw"><span class="k">报名</span><span class="v">2026-09-02 → 2026-09-11（已截止）</span></div>
+              <div class="rw"><span class="k">抽签</span><span class="v">2026-09-22</span></div>
+              <div class="rw"><span class="k">比赛</span><span class="v t">2026-12-20</span></div>
+            </div>
+            <div class="ft"><span><i>规模</i>26000人</span><span><i>报名费</i>待官方公布</span></div>
+          </div>
+        </div>
+        <div class="note" style="margin-top:10px"><b>现在的毛病：</b>第一眼落点是赛事名，"什么时候"被挤到第三行；规模/费用是灰标签 + 值并排，像表格又没有表格线（你说的那个毛病）；橙底、橙边、橙字、绿标混在一屏，卡片和卡片分不出轻重。</div>
+      </div>
+      <div>
+        <p class="lab">新貌 · 号码布</p>
+        <div style="background:var(--paper);border:1px solid #C8CED6;border-radius:14px;padding:16px">
+          <article class="bib card tdy">
+            <div class="band red" style="grid-column:1/-1"><span class="no">NO. 01</span><span class="st">今日开跑</span><span class="rt">12·20 SUN</span></div>
+            <span class="pin l"></span><span class="pin r"></span>
+            <div class="num"><span class="cd">0</span><span class="cl">今天开跑</span></div>
+            <div class="info">
+              <h3 class="nm">广州马拉松<span class="lv gold"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8.4 3 5.7 8.5"/><path d="M15.6 3 18.3 8.5"/><path d="M7.4 8.5h9.2"/><circle cx="12" cy="16" r="5.1"/><path d="m12 13.5.95 1.92 2.1.3-1.53 1.5.36 2.1L12 18.32l-1.88.99.36-2.1-1.53-1.5 2.1-.3z" stroke-width="1.05"/></svg><span class="org">世界田联 ·</span>金标</span></h3>
+              <p class="mt"><span>广东 · 广州</span><span class="dv">/</span><span>设全马 · 半马</span><span class="dv">/</span><span>需抽签</span></p>
+              <div class="facts">
+                <div class="r"><span class="k">报名</span><span class="past">2026-09-02 → 09-11（已截止）</span></div>
+                <div class="r"><span class="k">抽签</span><span class="past">2026-09-22</span></div>
+                <div class="r"><span class="k">比赛</span><span class="race">2026-12-20</span></div>
+              </div>
+              <div class="ev">
+  <div class="r hd"><span>项目</span><span>规模</span><span>报名费</span></div>
+  <div class="r"><span class="e">全马</span><span class="v na">—<i>未单列</i></span><span class="v na">未公布</span></div>
+  <div class="r"><span class="e">半马</span><span class="v na">—<i>未单列</i></span><span class="v na">未公布</span></div>
+  <div class="r sum"><span class="e">全半合计</span><span class="v">2.6 万人</span><span class="v na">—</span></div>
+</div>
+            </div>
+          </article>
+        </div>
+        <div class="note" style="margin-top:10px"><b>新貌换了四件事：</b>① 第一视觉落点变成"距今几天"这个数字（站点真正的答案），比赛日紧跟其后；② 状态用色带 + 编号 + 齿孔撕线，是一张<b>布</b>而不是一块 UI；③ 级别徽章<b>贴在赛事名右侧</b>并带认证图标（世界田联用奖牌、中国田协用盾形），窄屏随标题自然换行；④ 规模/报名费<b>按项目成行、画真线</b>——上一版"像表格又没有表格线"的毛病按你说的两种修法：要么彻底不成表，要么就把线画出来，这版选后者；⑤ 强调色只剩号码红，绿/紫/琥珀全部退场。<b>卡片比现状高约 90–120px</b>（巨号 + 项目表两项叠加），这是代价，见下方数字。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ⑦ 落地代价 ============ -->
+  <div class="blk">
+    <div class="blk-t"><span class="num">07</span>要落这个面貌，得动的地方<span class="hint">照实说，不含糊</span></div>
+    <div class="two">
+      <div class="note" style="margin:0"><b>改动清单（纯换皮，不动数据结构与契约）：</b><br>
+        ① 页面底色与 <code>globals.css</code> 色板 → 全套 token 替换（1 天）<br>
+        ② <code>public/hero.jpg</code> 整张弃用，改成<b>真 DOM 号码布头图</b>——顺带解决你 12-16 说的"字体粘住"（文字烙死在图里才没法调）（0.5 天）<br>
+        ③ <code>RaceCard.tsx</code> 重画 + <code>presentation.ts</code> 加"距今 N 天"派生（1 天）<br>
+        ④ <code>StatsBar.tsx</code> 重画 + 0 场不可点（0.5 天）<br>
+        ⑤ <code>FilterBar.tsx</code> / 分组标题 / 页脚 / 空态 跟着换皮（1 天）<br>
+        ⑥ 自托管压缩字体子集 + 首屏防闪烁（0.5 天）
+      </div>
+      <div class="note" style="margin:0;border-left-color:var(--slate)"><b>排期风险（12-30 发版）：</b>换皮 ≈ 4.5 天，逻辑周本来就要 5 天，两者并行会撞在同几个文件上。<br>
+        我建议<b>砍或延后这两项</b>：<br>
+        ① <b>动效全部推到 1 月小版本</b>（滚动进组、数字滚动、卡片 hover）——换皮首版只保留静态面貌；<br>
+        ② <b>详情页改版推到 1 月</b>，12-30 只发列表页 + 头图 + 筛选的新貌，详情页沿用现有结构（新色板会先套上，不做号码布化）。<br>
+        这两刀砍掉后，12-21 起 9 天（含 12-30）能同时做完逻辑 + 换皮，且 12-29 留一整天做真机回归。<b>不砍的话我只能二选一：要么 12-30 只发逻辑不发新脸，要么推迟到 1 月中。</b></div>
+    </div>
+  </div>
+
+  <p class="foot">质感样张 · 2026-12-20 · 方向「号码布」· 数字全部来自本机 races.json（346 / 18 / 今日 9 场；广州 26000 人、儋州 180/160 元、厦门 35000 人、迪拜 150 USD、上海 30000 人、天津两项皆空）。<br>
+  这一版按你两条新指令改过：<b>①只要设全马/半马就拆成两行</b>（不再有"全马 + 半马"合并行，广州、上海、汕头都拆了，合计单挂一行）；<b>②报名 / 抽签 / 比赛三个日期每张卡都保留</b>（比赛日从号码旁边挪进这三行，不再重复出现三次）；<b>③筛选板补上了</b>——见 04 节，地区/状态/项目/级别/赛期五个维度一个不少。<br>
+  未定项仍在等你回：图 1 的 Q1（本样张按"口径提进头图"处理，若你要留 A 我也照改）、抽签行「未记录」这个措辞要不要换、今日开跑那 9 张卡的项目表是否默认折叠。</p>
+</div>
+</body>
+</html>
