@@ -14,7 +14,7 @@ export function locationLine(race: Race): string {
 
 const shortDate = (date: string) => date.slice(5);
 
-function rangeText(start?: string, end?: string): string | null {
+export function rangeText(start?: string, end?: string): string | null {
   if (start && end) return start.slice(0, 4) === end.slice(0, 4) ? `${shortDate(start)} – ${shortDate(end)}` : `${start} – ${end}`;
   if (start) return `开报 ${shortDate(start)}`;
   if (end) return `截止 ${shortDate(end)}`;
@@ -108,7 +108,7 @@ const CURRENCY: { re: RegExp; unit: string }[] = [
   { re: /(£|gbp|英镑)/i, unit: "英镑" },
   { re: /(\$|usd|dollar|美金|美元)/i, unit: "美元" },
   { re: /(¥|￥|cny|rmb|人民币)/i, unit: "元" },
-  { re: /日元|jpy/i, unit: "日元" },
+  { re: /日元|jpy|円/i, unit: "日元" },
 ];
 const NUM_NOISE = /[/／]人|每人|规模|总|约|共|合计|人/g;
 
@@ -143,7 +143,7 @@ function moneyChunk(raw: string, fallback: string): FactChunk | null {
   const lead = cleaned.slice(0, m.index);
   const tail = cleaned.slice(m.index + m[0].length);
   const unit = moneyUnit(cleaned, fallback);
-  const text = (lead + tail).replace(NUM_NOISE, "").replace(/[€$£¥￥]|usd|eur|gbp|cny|rmb|jpy|美元|欧元|英镑|日元|美金|元|块/gi, "").trim();
+  const text = (lead + tail).replace(NUM_NOISE, "").replace(/[€$£¥￥]|usd|eur|gbp|cny|rmb|jpy|美元|欧元|英镑|日元|美金|円|元|块/gi, "").trim();
   return { text: text || undefined, num: m[0].replace(/,/g, ""), unit };
 }
 
@@ -171,7 +171,9 @@ export function factBits(race: Race, kind: "scale" | "fee"): FactBits {
 
   const trimmed = note?.trim();
   if (!trimmed) return { chunks: [], combined: false };
+  // 先抹掉千分位逗号，免得「40,000」被下面的逗号分段切开
   const bits = trimmed
+    .replace(/(\d),(?=\d{3})/g, "$1")
     .split(/[，,、；;／|·]+/)
     .map((seg): FactChunk | null => one(seg.trim()))
     .filter((bit): bit is FactChunk => !!bit && (!!bit.num || !!bit.text));

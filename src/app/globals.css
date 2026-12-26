@@ -859,169 +859,198 @@ body {
   color: var(--mut);
 }
 .mt .dv { color: #dde1e6; }
-.mt b {
-  font-family: var(--f-num);
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--ink2);
-  letter-spacing: 0.01em;
-}
-.mt em {
-  font-style: normal;
-  font-size: 10px;
-  color: #b4bcc6;
-  margin-left: 1px;
-}
-.np {
-  font-style: normal;
-  font-size: 10px;
-  color: #b4bcc6;
-  margin-left: 4px;
+/* 信息区中段：上横排时间线，下无格线矩阵，左缘对齐 */
+.ib {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 12px;
+  margin-top: 12px;
 }
 
-/* 三行日期链：报名 / 抽签 / 比赛 同族同字号，层级只靠颜色 */
-.chain {
-  font-size: 13px;
-  color: var(--ink2);
-  margin-top: 11px;
+/* 横排时间线：报名 → 抽签 → 比赛，一条横轨三个节点
+   状态只靠节点和线颜色：已完成 灰实点灰线 / 当前 红点红晕（报名中=红点蓝字）
+   / 未来 空心浅线 / 无节点 虚线淡点 */
+.tl {
+  --gap: 22px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--gap);
 }
-.chain .r {
+.tp {
   position: relative;
-  padding: 5px 0 5px 20px;
-  display: flex;
-  align-items: baseline;
-  gap: 9px;
+  min-width: 0;
+  padding: 31px 14px 0 0;
+  --seg: #e4e8ec;
+  --vc: var(--ink);
 }
-.chain .r::before {
+.tp::before {
   content: "";
   position: absolute;
-  left: 5px;
-  top: 0;
-  height: 100%;
-  width: 1.5px;
+  left: 0;
+  right: calc(var(--gap) * -1);
+  top: 21.25px;
+  height: 1.5px;
   background: var(--seg);
 }
-.chain .r:first-child::before { top: 12px; height: calc(100% - 12px); }
-.chain .r:last-child::before { top: 0; height: 12px; }
-.chain .r::after {
+.tp:last-child::before { display: none; }
+.tp::after {
   content: "";
   position: absolute;
-  left: 1.75px;
-  top: 9px;
+  left: 0;
+  top: 18px;
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: #fff;
   border: 1.5px solid var(--seg);
+  z-index: 1;
 }
-.chain .r.done { --seg: #cdd3da; }
-.chain .r.done::after { background: #9aa3ae; border-color: #9aa3ae; }
-.chain .r.now { --seg: var(--red); }
-.chain .r.now::after {
+.tp .tk {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 15px;
+  color: var(--mut);
+  letter-spacing: 0.02em;
+}
+.tp .tv {
+  display: block;
+  font-family: var(--f-num);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: var(--vc);
+}
+.tp .tv .sub {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--f-cjk);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  color: var(--vc);
+}
+.tp.done { --seg: #cdd3da; --vc: #8b95a1; }
+.tp.done::after { background: #9aa3ae; border-color: #9aa3ae; }
+.tp.done .tv .sub { color: #9aa3ae; }
+.tp.now { --seg: var(--red); --vc: var(--red); }
+.tp.now::after {
   background: var(--red);
   border-color: var(--red);
   box-shadow: 0 0 0 3.5px rgba(228, 0, 43, 0.12);
 }
-.chain .r.next { --seg: #e4e8ec; }
-.chain .r.na { --seg: #ebeef1; }
-.chain .r.na::after { border-style: dashed; border-color: #c9cfd6; }
-.chain .k {
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--mut);
-  letter-spacing: 0.02em;
-  flex: none;
-}
-.chain .past,
-.chain .live,
-.chain .race,
-.chain .miss {
-  font-size: 13.5px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-}
-.chain .past,
-.chain .live,
-.chain .race {
-  font-family: var(--f-num);
-}
-.chain .miss {
+.tp.now.live { --vc: var(--blue); }
+.tp.now.live .tv .sub { color: #4066d6; }
+.tp.na { --seg: #ebeef1; --vc: #b6bec8; }
+.tp.na::after { border-style: dashed; border-color: #c9cfd6; }
+.tp.na .tk { color: var(--mut2); }
+.tp.na .tv {
   font-family: var(--f-cjk);
-  color: #b6bec8;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.45;
 }
-.chain .past { color: var(--mut); }
-.chain .live { color: var(--blue); }
-.chain .race { color: var(--ink); }
-.chain .r.done .race { color: #8b95a1; }
-.chain .r.now .race { color: var(--red); }
-.chain .pb {
+.tl .urgent {
+  display: inline-block;
   font-family: var(--f-mono);
   font-size: 9px;
-  letter-spacing: 0.12em;
-  color: #8a6d3b;
-  border: 1px solid #efd9b4;
-  background: #fffaf1;
-  border-radius: 3px;
-  padding: 1px 5px;
-  margin-left: 6px;
-  vertical-align: 1px;
-}
-/* 报名即将截止：只有 7 天内才出现的红色实心牌 */
-.chain .urgent {
-  font-family: var(--f-mono);
-  font-size: 9px;
+  font-weight: 400;
   letter-spacing: 0.1em;
   color: #fff;
   background: var(--red);
   border-radius: 3px;
   padding: 1.5px 5px;
-  margin-left: 7px;
-  vertical-align: 1px;
-}
-
-/* 规模与报名费：脚注级，正文 11.5px，数字 12.5px；绝不做成大号数字 */
-.fn {
-  border-top: 1px solid #eff2f5;
-  margin-top: 2px;
-  padding-top: 9px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px;
-  font-size: 11.5px;
-  color: var(--mut);
   line-height: 1.5;
 }
-.fn b {
-  font-family: var(--f-num);
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--ink2);
-}
-.fn em {
-  font-style: normal;
+/* 只公布到月的赛期后跟的小签 */
+.pub {
+  display: inline-block;
+  margin-left: 7px;
+  font-family: var(--f-cjk);
   font-size: 10px;
-  color: #b4bcc6;
-  margin-left: 1px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #8a929c;
+  background: #eef0f3;
+  border-radius: 3px;
+  padding: 1px 5px;
+  position: relative;
+  top: -1px;
 }
-.fn u {
-  text-decoration: none;
-  color: #cbd1d9;
-  margin: 0 1px;
+
+/* 无格线矩阵：报名费 × 赛事规模，放在时间线下面
+   无边框、无底色、无格线、无表头行；靠固定列宽（行签 38 / 报名费 122 / 规模列）与留白成阵 */
+.mx {
+  display: grid;
+  grid-template-columns: 38px 122px minmax(0, 1fr);
+  row-gap: 5px;
+  align-items: baseline;
+  min-width: 0;
 }
-.fn .lb {
+.mx .mh {
+  height: 26px;
   font-family: var(--f-mono);
   font-size: 9px;
+  font-weight: 400;
   letter-spacing: 0.13em;
   color: var(--mut2);
-  margin-right: 7px;
+  line-height: 15px;
 }
-.fn .np {
-  margin-left: 6px;
+/* 首列表头是空格子：不给它基线，baseline 对齐会把它当底线，把另两个表头往下推 16px */
+.mx .mh:first-child::before { content: "\00a0"; }
+.mx .mr {
+  font-family: var(--f-cjk);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--mut);
+  line-height: 18px;
 }
-.fn.pale {
+.mx .mv {
+  font-family: var(--f-num);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ink2);
+  line-height: 18px;
+  white-space: nowrap;
+}
+.mx .mv em {
+  font-style: normal;
+  font-family: var(--f-cjk);
+  font-size: 10px;
+  font-weight: 500;
   color: #b4bcc6;
-  border-top-color: #f4f6f9;
+  margin-left: 2px;
+  letter-spacing: 0.02em;
+}
+.mx .mv .tbd {
+  font-family: var(--f-cjk);
+  font-size: 11px;
+  font-weight: 500;
+  color: #b4bcc6;
+  letter-spacing: 0.04em;
+}
+.mx .mv .np {
+  font-family: var(--f-cjk);
+  font-size: 10px;
+  font-weight: 400;
+  color: #b4bcc6;
+  margin-left: 6px;
+  letter-spacing: 0.02em;
+}
+/* 两列全缺：不摆空行，整块退成一行淡灰字 */
+.mx.none {
+  display: block;
+  font-size: 11.5px;
+  color: #b4bcc6;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
 }
 
 /* 已完赛：整张降淡，虚线边 */
@@ -1293,6 +1322,10 @@ body {
   .fgrid {
     grid-template-columns: repeat(3, 1fr);
   }
+  .ib {
+    grid-template-columns: 1fr;
+    row-gap: 13px;
+  }
   .hero .body {
     grid-template-columns: 1fr 224px;
     gap: 20px;
@@ -1405,6 +1438,29 @@ body {
   }
   .info .nm {
     font-size: 18px;
+  }
+  .ib {
+    grid-template-columns: 1fr;
+    row-gap: 14px;
+  }
+  .tl {
+    --gap: 12px;
+  }
+  .tp {
+    padding-right: 8px;
+  }
+  .tp .tv {
+    font-size: 12.5px;
+  }
+  .tl .urgent {
+    font-size: 8.5px;
+    letter-spacing: 0.08em;
+  }
+  .mx {
+    grid-template-columns: 38px 112px minmax(0, 1fr);
+  }
+  .mx.none {
+    align-self: start;
   }
   .fgrid {
     grid-template-columns: 1fr 1fr;

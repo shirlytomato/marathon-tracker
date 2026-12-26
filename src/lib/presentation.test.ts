@@ -257,4 +257,14 @@ describe("factBits 脚注的数值与单位", () => {
     expect(factBits(base, "scale")).toEqual({ chunks: [], combined: false });
     expect(factBits(base, "fee")).toEqual({ chunks: [], combined: false });
   });
+
+  it("备注里的千分位逗号不拆段（悉尼 40,000+）", () => {
+    const race = { ...base, events: ["全程马拉松"], scaleNote: "40,000+（2027 名额）" };
+    expect(factBits(race, "scale")).toEqual({ chunks: [{ name: "全马", num: "4 万", unit: "人" }], combined: false });
+  });
+
+  it("日元「円」归一到数字在前、单位日元", () => {
+    const race = { ...base, events: ["全程马拉松"], feeFull: "19,800 円" };
+    expect(factBits(race, "fee")).toEqual({ chunks: [{ name: "全马", num: "19800", unit: "日元" }], combined: false });
+  });
 });

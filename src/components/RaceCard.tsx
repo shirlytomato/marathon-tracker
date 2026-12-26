@@ -1,7 +1,8 @@
+import { Fragment, type ReactNode } from "react";
 import type { Race } from "@/types/race";
-import { dayGap, deriveStatus, daysLeftUntil, STATUS_LABEL, withGeneralRegistration } from "@/lib/status";
-import { factBits, locationLine, lotteryRow, registrationRow, type FactChunk } from "@/lib/presentation";
-import { raceDateLabel, raceYear } from "@/lib/race-date";
+import { dayGap, daysLeftUntil, deriveStatus, STATUS_LABEL, withGeneralRegistration } from "@/lib/status";
+import { factBits, locationLine, lotteryRow, rangeText, type FactChunk } from "@/lib/presentation";
+import { DATE_RE, MONTH_RE, raceDateLabel, raceYear } from "@/lib/race-date";
 import { bandDate, bandTone, bibCount } from "@/lib/bib";
 import type { RaceTab } from "@/lib/categories";
 import { LevelMark } from "./Badge";
@@ -10,33 +11,40 @@ import RaceDetails from "./RaceDetails";
 const FULL = "全程马拉松";
 const HALF = "半程马拉松";
 
-/** 项目行：只办一项说「只办」，两项并列写「设」，还有别的就缀个「等」 */
 function eventsLabel(race: Race): string {
   const set = new Set(race.events.map(e => e.trim()).filter(Boolean));
   const others = [...set].filter(e => e !== FULL && e !== HALF);
-  const base = set.has(FULL) && set.has(HALF) ? "设全马 · 半马" : set.has(FULL) ? "只办全马" : set.has(HALF) ? "只办半马" : null;
+  const base = set.has(FULL) && set.has(HALF)
+    ? "设全马 · 半马"
+    : set.has(FULL)
+      ? "只办全马"
+      : set.has(HALF)
+        ? "只办半马"
+        : null;
   if (!base) return [...set].join(" · ") || "项目待公布";
   return others.length ? `${base} 等` : base;
 }
 
-/** 数值脚注：项目名/文字前缀 + 数字 + 小字单位，段与段之间只用一个点，不列格子 */
-function Chunks({ chunks }: { chunks: FactChunk[] }) {
+function MatrixCell({ chunks, combined }: { chunks: FactChunk[]; combined: boolean }) {
+  if (!chunks.length) {
+    return (
+      <span className="mv">
+        <span className="tbd">待补</span>
+      </span>
+    );
+  }
   return (
-    <>
+    <span className="mv">
       {chunks.map((chunk, i) => (
-        <span key={i}>
-          {i > 0 && <u>·</u>}
-          {chunk.name && `${chunk.name} `}
-          {chunk.text && `${chunk.text} `}
-          {chunk.num && (
-            <>
-              <b>{chunk.num}</b>
-              {chunk.unit && <em>{chunk.unit}</em>}
-            </>
-          )}
-        </span>
+        <Fragment key={i}>
+          {i > 0 && <span className="np">·</span>}
+          {chunk.text && <span>{chunk.text}</span>}
+          {chunk.num && <b>{chunk.num}</b>}
+          {chunk.unit && <em>{chunk.unit}</em>}
+        </Fragment>
       ))}
-    </>
+      {combined && <span className="np">未分项</span>}
+    </span>
   );
 }
 
@@ -50,25 +58,58 @@ export default function RaceCard({ race: input, now, tab, no }: { race: Race; no
 
   const scale = factBits(race, "scale");
   const fee = factBits(race, "fee");
-  const hasScale = scale.chunks.length > 0;
-  const hasFee = fee.chunks.length > 0;
-  const bothMissing = !hasScale && !hasFee;
-  /** 全马半马都办了、分项费用只填了一档：缺的那档明写待补，免得被当成两档同价 */
-  const feeGap = (() => {
-    const events = new Set(race.events.map(e => e.trim()));
-    if (!events.has(FULL) || !events.has(HALF)) return null;
-    const named = fee.chunks.map(c => c.name);
-    if (named.includes("全马") && !named.includes("半马")) return "半马 待补";
-    if (named.includes("半马") && !named.includes("全马")) return "全马 待补";
-    return null;
-  })();
+  const bothMissing = scale.chunks.length === 0 && fee.chunks.length === 0;
 
-  const regCls = !race.regStart && !race.regEnd && status === "pending" ? "na" : status === "open" ? "now" : status === "pending" ? (race.regStart ? "next" : "na") : "done";
+  // 报名节点：报名中（红点蓝字）/ 待到点（有空心未来点）/ 无窗口（虚线无节点）/ 已截止（灰实点）
+  const regRange = rangeText(race.regStart, race.regEnd);
+  const regCls = status === "open" ? "tp now live" : status === "pending" ? (regRange ? "tp next" : "tp na") : "tp done";
+  const regText = status === "open" ? (regRange ?? "报名中") : status === "pending" ? (regRange ?? "待官方公告") : (regRange ?? "已截止");
+  let regSub: ReactNode = null;
+  if (status === "open") {
+    if (daysLeft !== null) {
+      regSub = urgent ? (
+        <span className="sub">
+          <i className="urgent">{daysLeft === 0 ? "今天截止" : `${daysLeft} 天后截止`}</i>
+        </span>
+      ) : (
+        <span className="sub">剩 {daysLeft} 天</span>
+      );
+    }
+  } else if (status !== "pending" && regRange) {
+    regSub = <span className="sub">已截止</span>;
+  }
+
   const lotteryCls =
-    race.needLottery === false ? "na"
-      : status === "drawing" ? "now"
-      : race.lotteryDate ? (dayGap(race.lotteryDate, now) <= 0 ? "done" : "next")
-      : "na";
+    race.needLottery === false
+      ? "tp na"
+      : status === "drawing"
+        ? "tp now"
+        : race.lotteryDate
+          ? dayGap(race.lotteryDate, now) <= 0
+            ? "tp done"
+            : "tp next"
+          : "tp na";
+
+  const exactDate = !!race.raceDate && DATE_RE.test(race.raceDate);
+  const monthOnly = !exactDate && !!race.raceMonth && MONTH_RE.test(race.raceMonth);
+  const hasDate = exactDate || monthOnly;
+  const raceCls = status === "finished" ? "tp done" : status === "today" ? "tp now" : hasDate ? "tp next" : "tp na";
+
+  const eventSet = new Set(race.events.map(e => e.trim()));
+  const eventRows = [eventSet.has(FULL) && "全马", eventSet.has(HALF) && "半马"].filter((label): label is string => !!label);
+  const allNamed = (chunks: FactChunk[]) => chunks.every(c => c.name);
+  const canSplit = eventRows.length > 0 && !fee.combined && !scale.combined && allNamed(fee.chunks) && allNamed(scale.chunks);
+  const matrixRows = canSplit
+    ? eventRows.map(label => ({
+        label,
+        feeChunks: fee.chunks.filter(c => c.name === label),
+        feeCombined: false,
+        scaleChunks: scale.chunks.filter(c => c.name === label),
+        scaleCombined: false,
+      }))
+    : eventRows.length === 1
+      ? [{ label: eventRows[0], feeChunks: fee.chunks, feeCombined: false, scaleChunks: scale.chunks, scaleCombined: false }]
+      : [{ label: "合计", feeChunks: fee.chunks, feeCombined: fee.combined, scaleChunks: scale.chunks, scaleCombined: scale.combined }];
 
   return (
     <article className={`bib band-${bandTone(status)}${status === "finished" ? " fin" : ""}`}>
@@ -93,49 +134,44 @@ export default function RaceCard({ race: input, now, tab, no }: { race: Race; no
           <p className="mt">
             <span>{locationLine(race)}</span>
             <span className="dv">/</span>
-            {hasScale ? (
-              <>
-                <span>
-                  {scale.combined && "全马 · 半马 合计 "}
-                  <Chunks chunks={scale.chunks} />
-                </span>
-                {scale.combined && <span className="np">未分项</span>}
-              </>
-            ) : (
-              <span>{eventsLabel(race)}</span>
-            )}
+            <span>{eventsLabel(race)}</span>
           </p>
-          <div className="chain">
-            <div className={`r ${regCls}`}>
-              <span className="k">报名</span>
-              <span className={status === "open" ? "live" : "past"}>{registrationRow(race, now)}</span>
-              {urgent && <span className="urgent">{daysLeft === 0 ? "今天截止" : `${daysLeft} 天后截止`}</span>}
+          <div className="ib">
+            <div className="tl">
+              <div className={regCls}>
+                <span className="tk">报名</span>
+                <span className="tv">
+                  {regText}
+                  {regSub}
+                </span>
+              </div>
+              <div className={lotteryCls}>
+                <span className="tk">抽签</span>
+                <span className="tv">{lotteryRow(race)}</span>
+              </div>
+              <div className={raceCls}>
+                <span className="tk">比赛</span>
+                <span className="tv">
+                  {raceDateLabel(race)}
+                  {monthOnly && <span className="pub">待公布</span>}
+                </span>
+              </div>
             </div>
-            <div className={`r ${lotteryCls}`}>
-              <span className="k">抽签</span>
-              <span className={race.needLottery === false || !race.lotteryDate ? "miss" : "past"}>{lotteryRow(race)}</span>
-            </div>
-            <div className={`r ${status === "finished" ? "done" : status === "today" ? "now" : "next"}`}>
-              <span className="k">比赛</span>
-              <span className="race">{raceDateLabel(race)}</span>
-            </div>
+            {bothMissing ? (
+              <div className="mx none">规模与报名费均未公布</div>
+            ) : (
+              <div className="mx">
+                <span className="mh"></span><span className="mh">报名费</span><span className="mh">赛事规模</span>
+                {matrixRows.map(row => (
+                  <Fragment key={row.label}>
+                    <span className="mr">{row.label}</span>
+                    <MatrixCell chunks={row.feeChunks} combined={row.feeCombined} />
+                    <MatrixCell chunks={row.scaleChunks} combined={row.scaleCombined} />
+                  </Fragment>
+                ))}
+              </div>
+            )}
           </div>
-          {bothMissing ? (
-            <div className="fn pale">
-              <span>规模与报名费均未公布</span>
-            </div>
-          ) : hasFee ? (
-            <div className="fn">
-              <span className="lb">报名费</span>
-              <Chunks chunks={fee.chunks} />
-              {feeGap && <span className="np">{feeGap}</span>}
-            </div>
-          ) : (
-            <div className="fn pale">
-              <span className="lb">报名费</span>
-              <span>待公布</span>
-            </div>
-          )}
           <RaceDetails race={race} now={now} />
         </div>
       </div>

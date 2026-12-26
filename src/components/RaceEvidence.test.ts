@@ -150,14 +150,14 @@ describe("卡片事实行与报名窗口的 v18 口径", () => {
     const html = renderToStaticMarkup(createElement(RaceCard, { race: { ...race, scaleNote: "12000人", feeFull: "168元", feeHalf: "139元", location: "福建省宁德市" }, now }));
     expect(html).toContain("<b>1.2 万</b><em>人</em>");
     expect(html).toContain("<b>168</b><em>元</em>");
-    expect(html).toContain('class="live"');
+    expect(html).toContain('class="tp now live"');
     expect(html).toContain("报名费");
     expect(html).toContain("全程马拉松");
     expect(html).toContain("记录更新");
   });
   it("报名中但没截止日期 -> 开报日期加报名中", () => {
     const html = renderToStaticMarkup(createElement(RaceCard, { race: { ...race, regStart: "2026-10-01" }, now }));
-    expect(html).toContain("开报 10-01 · 报名中");
+    expect(html).toContain('<div class="tp now live"><span class="tk">报名</span><span class="tv">开报 10-01</span></div>');
     expect(html).not.toContain("待确认");
   });
   it("还没开放且整段窗口都没 -> 待官方公告", () => {
