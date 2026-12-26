@@ -5,9 +5,9 @@ import FilterBar from "./FilterBar";
 import { DEFAULT_FILTERS, type Filters } from "@/lib/filters";
 import type { RaceTab } from "@/lib/categories";
 
-function render(overrides: Partial<{ filters: Filters; regions: string[]; months: string[]; tab: RaceTab }> = {}) {
+function render(overrides: Partial<{ filters: Filters; regions: string[]; months: string[]; tab: RaceTab; total: number }> = {}) {
   return renderToStaticMarkup(createElement(FilterBar, {
-    filters: DEFAULT_FILTERS, regions: ["浙江", "江苏"], months: ["2027-03", "2027-01"], tab: "domestic",
+    filters: DEFAULT_FILTERS, regions: ["浙江", "江苏"], months: ["2027-03", "2027-01"], tab: "domestic", total: 0,
     onChange: () => {}, onReset: () => {}, ...overrides,
   }));
 }
@@ -68,28 +68,48 @@ describe("FilterBar 筛选项", () => {
 });
 
 describe("FilterBar 已选条件与移动端折叠", () => {
+  // 检录板的 chip 把字段名和值拆成两段（名走 mono 小标，值走粗体），中间不再有冒号
+  const chip = (name: string, value: string) => `<i>${name}</i><span class="vv">${value}</span>`;
+
   it("已选条件渲染成可移除 chips，含项目与级别的中文名", () => {
     const filters: Filters = { region: "浙江", status: "open", event: "full", level: "A", keyword: "苏州", month: "2027-03", quick: "unfinished" };
     const html = render({ filters });
-    expect(html).toContain("地区：浙江");
-    expect(html).toContain("状态：报名中");
-    expect(html).toContain("项目：全程马拉松");
-    expect(html).toContain("级别：中国田协 · A 类");
-    expect(html).toContain("月份：2027-03");
-    expect(html).toContain("关键词：苏州");
-    expect(html).toContain("筛选 (6)");
+    expect(html).toContain(chip("地区", "浙江"));
+    expect(html).toContain(chip("状态", "报名中"));
+    expect(html).toContain(chip("项目", "全程马拉松"));
+    expect(html).toContain(chip("级别", "中国田协 · A 类"));
+    expect(html).toContain(chip("月份", "2027-03"));
+    expect(html).toContain(chip("关键词", "苏州"));
+    expect(html).toContain('筛选<span class="ct">6</span>');
     expect(html).toContain("重置筛选");
   });
 
-  it("未选条件时移动端按钮显示 筛选 (0)，不渲染重置", () => {
+  it("未选条件时移动端按钮显示 0 条，不渲染重置", () => {
     const html = render();
-    expect(html).toContain("筛选 (0)");
+    expect(html).toContain('筛选<span class="ct">0</span>');
     expect(html).not.toContain("重置筛选");
+  });
+
+  it("收起态把五个下拉藏进按钮，搜索框不受影响", () => {
+    const html = render();
+    expect(html).toContain('aria-expanded="false"');
+    expect(html).toContain('aria-controls="race-filter-options"');
+    expect(html).toContain('id="race-filter-options"');
+    expect(html).toContain('placeholder="搜索赛事、城市、国家…"');
+  });
+
+  it("命中场数是唯一的实时播报区，读数跟 total 走", () => {
+    const html = render({ total: 4 });
+    expect(html).toContain('<span class="res" role="status" aria-live="polite" aria-atomic="true">');
+    expect(html.split('role="status"').length - 1).toBe(1);
+    expect(html).toContain("<b>4</b>场符合 · 未结束");
+    expect(html).not.toContain("找到");
   });
 
   it("已完赛筛选在状态下拉里回显已完赛", () => {
     const html = render({ filters: { ...DEFAULT_FILTERS, status: "finished", quick: "finished" } });
     expect(html).toContain(`value="finished" selected=""`);
-    expect(html).toContain("状态：已完赛");
+    expect(html).toContain(chip("状态", "已完赛"));
+    expect(html).toContain("场符合 · 已完赛");
   });
 });

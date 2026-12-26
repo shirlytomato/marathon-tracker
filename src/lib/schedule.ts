@@ -1,4 +1,5 @@
 import { withGeneralRegistration } from "./status";
+import { raceIsPast, raceLatestTime } from "./race-date";
 import type { Race } from "@/types/race";
 
 const DAY = 86400000;
@@ -29,9 +30,10 @@ export function checkInterval(race: Race, now: Date): number | null {
   // 专治这种情况的自愈分支（else if (r.regStatus === "finished")）永远跑不到。
   // 实测 2026-10-17：6 场赛期在未来的赛事 regStatus 停在 finished、updatedAt 冻结在 2026-08-21，
   // 其中郑州马拉松次日开跑，页面却长期显示「待开放」。真完赛的赛事赛期必然已过，由下一行挡住。
-  const raceT = cst(race.raceDate);
-  if (Number.isNaN(raceT) || raceT < now.getTime()) return null; // 坏日期不重试，避免天天白烧
-  const daysToRace = (raceT - now.getTime()) / DAY;
+  if (raceIsPast(race, now)) return null;                        // 只到月的要整月过完才停查
+  const latest = raceLatestTime(race);
+  if (Number.isNaN(latest)) return null;                        // 无赛期/坏日期：没有可比的时间，别天天白烧
+  const daysToRace = (latest - now.getTime()) / DAY;
   const regEndT = race.regEnd ? cst(race.regEnd, true) : null;
   if (regEndT !== null && regEndT < now.getTime())
     return daysToRace > CLOSED_GRACE_DAYS ? 30 : null;

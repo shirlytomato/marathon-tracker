@@ -122,3 +122,12 @@ describe("级别筛选", () => {
     expect(parseRaceView("?tab=international&level=platinum").filters.level).toBe("platinum");
   });
 });
+
+describe("月份筛选兼容只公布到月的场次", () => {
+  const monthOnly: Race = { ...domestic, id: "only-month", raceDate: undefined, raceMonth: "2026-11" };
+  const byMonth = (month: string) => filterRaces([monthOnly], { ...view, filters: { ...DEFAULT_FILTERS, month } }, now);
+  it("按 raceMonth 命中，其他月份不命中", () => {
+    expect(byMonth("2026-11")).toEqual([monthOnly]);
+    expect(byMonth("2026-10")).toEqual([]);
+  });
+});

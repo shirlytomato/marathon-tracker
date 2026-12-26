@@ -133,3 +133,26 @@ describe("STATUS_LABEL", () => {
     expect(Object.keys(STATUS_LABEL)).toEqual(["pending", "open", "drawing", "closed", "today", "finished"]);
   });
 });
+
+describe("赛期只公布到月（契约 v7 raceMonth）", () => {
+  const monthOnly = (raceMonth: string, extra: Partial<Race> = {}): Race =>
+    ({ ...base, raceDate: undefined, raceMonth, ...extra });
+
+  it("比赛月还没过完 -> 不判已完赛", () => {
+    expect(deriveStatus(monthOnly("2026-08"), now)).toBe("pending");
+    expect(deriveStatus(monthOnly("2026-08", { regStart: "2026-06-01", regEnd: "2026-07-01" }), now)).toBe("closed");
+  });
+  it("比赛月整月过完 -> 已完赛", () => {
+    expect(deriveStatus(monthOnly("2026-07"), now)).toBe("finished");
+    expect(deriveStatus(monthOnly("2026-07", { regStatus: "open" }), now)).toBe("finished");
+  });
+  it("只到月不判「今日开跑」：报名窗口开着就照常显示报名中", () => {
+    expect(deriveStatus(monthOnly("2026-08", { regStart: "2026-08-01", regEnd: "2026-08-30", regStatus: "open" }), now)).toBe("open");
+  });
+  it("排序：只到月按当月 1 日，同月内排在确切赛期之前，无赛期沉底", () => {
+    const month = { ...base, id: "m", raceDate: undefined, raceMonth: "2026-12" };
+    const exact = { ...base, id: "d", raceDate: "2026-12-20" };
+    const none = { ...base, id: "n", raceDate: undefined };
+    expect(sortRaces([exact, none, month], now).map(r => r.id)).toEqual(["m", "d", "n"]);
+  });
+});

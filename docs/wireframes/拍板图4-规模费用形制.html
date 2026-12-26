@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>图4 · 全马/半马的规模与费用怎么排</title>
+<link rel="stylesheet" href="拍板小样-base.css">
+</head>
+<body>
+<div class="sheet">
+  <p class="top-title">图 4 · 规模与报名费在卡面上怎么排（改稿，先定这一处）</p>
+  <p class="top-sub">我上一版把这两项画成了"灰标签 + 值"横着排两格——读起来像一张表格，可又没有表格线，正是你说的那个毛病。<br>
+  下面三版用<b>同一个真实赛事</b>（儋州马拉松，今天开跑：全马 180 元／半马 160 元，规模只公布全半合计 11,000 人）排三种形制。数据全部来自本机 races.json，没有编数。</p>
+
+  <div class="two">
+    <!-- A -->
+    <div class="side">
+      <div class="side-title">A · 真画成小表（带线）<span class="tag tag-alt">v20 草图那种</span></div>
+      <div class="screen">
+        <div class="card">
+          <div class="badges"><span class="sb sb-today">今日开跑</span><span class="lv lv-a"><span class="org">中国田协 ·</span>A 类</span></div>
+          <p class="name">儋州马拉松</p>
+          <p class="loc">◉ 海南 · 儋州</p>
+          <div class="rows">
+            <div class="row"><span class="k">报名</span><span class="v-mut">2026-09-16 → 2026-11-12（已截止）</span></div>
+            <div class="row"><span class="k">比赛</span><span class="v-today">2026-12-20</span></div>
+          </div>
+          <div class="fbox">
+            <div class="fr fh"><span></span><span>赛事规模</span><span>报名费</span></div>
+            <div class="fr"><span class="rn">全马</span><span class="ms">未单列</span><span><b>180 元</b></span></div>
+            <div class="fr"><span class="rn">半马</span><span class="ms">未单列</span><span><b>160 元</b></span></div>
+          </div>
+          <p class="cap" style="padding:6px 0 0">框外补一句：规模只公布全半合计 <b>1.1 万人</b>。</p>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <div class="badges"><span class="sb sb-open">报名中</span><span class="lv lv-platinum"><span class="org">世界田联 ·</span>白金标</span></div>
+          <p class="name">塞维利亚马拉松</p>
+          <p class="loc">◉ 西班牙 · 塞维利亚</p>
+          <div class="fbox">
+            <div class="fr fh"><span></span><span>赛事规模</span><span>报名费</span></div>
+            <div class="fr"><span class="rn">全马</span><span><b>20,000 人</b></span><span><b>82.10 €</b></span></div>
+          </div>
+          <p class="cap" style="padding:6px 0 0">只办一项就只有一行，表头不空转。</p>
+        </div>
+      </div>
+      <div class="note"><b>代价：</b>库里 300 场里大部分规模只给总人数（存 <code>scaleNote</code>），这种"有行没格"的情况最多，框里就会出现「未单列」，一行三字看着比数字还抢。</div>
+    </div>
+
+    <!-- B -->
+    <div class="side">
+      <div class="side-title">B · 一句话，彻底不成表<span class="tag tag-rec">我的推荐</span></div>
+      <div class="screen">
+        <div class="card">
+          <div class="badges"><span class="sb sb-today">今日开跑</span><span class="lv lv-a"><span class="org">中国田协 ·</span>A 类</span></div>
+          <p class="name">儋州马拉松</p>
+          <p class="loc">◉ 海南 · 儋州</p>
+          <div class="rows">
+            <div class="row"><span class="k">报名</span><span class="v-mut">2026-09-16 → 2026-11-12（已截止）</span></div>
+            <div class="row"><span class="k">比赛</span><span class="v-today">2026-12-20</span></div>
+          </div>
+          <p class="fsent"><em>报名费</em><b>全马 180 元</b><span class="sep">·</span><b>半马 160 元</b><span class="sep">·</span><em>规模</em><b>1.1 万人</b><span class="ms">（全半合计）</span></p>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <div class="badges"><span class="sb sb-open">报名中</span><span class="lv lv-platinum"><span class="org">世界田联 ·</span>白金标</span></div>
+          <p class="name">塞维利亚马拉松</p>
+          <p class="loc">◉ 西班牙 · 塞维利亚</p>
+          <p class="fsent"><em>全马</em><b>20,000 人</b><span class="sep">·</span><b>82.10 €</b></p>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <div class="badges"><span class="sb sb-pending">待报名</span><span class="lv lv-a"><span class="org">中国田协 ·</span>A 类</span></div>
+          <p class="name">天津马拉松</p>
+          <p class="loc">◉ 天津 · 天津</p>
+          <div class="rows">
+            <div class="row"><span class="k">比赛</span><span class="v-race">2027-10</span><span class="tbd">待公布</span></div>
+          </div>
+          <p class="fsent"><span class="ms">规模与报名费待官方规程公布</span></p>
+        </div>
+      </div>
+      <div class="note"><b>为什么推它：</b>数字前面就是项目名，读的时候不需要横向找列；窄屏自动折行也不乱；两项都缺时还是那一行淡灰（12-19 已拍板的合并口径）。改动只在 <code>RaceCard.tsx</code> 事实行那一段。</div>
+    </div>
+  </div>
+
+  <!-- C -->
+  <div class="side" style="margin-top:18px">
+    <div class="side-title">C · 按项目一行，规模和费用挂在项目上<span class="tag tag-alt">中间态</span></div>
+    <div class="screen">
+      <div class="two" style="gap:14px">
+        <div class="card">
+          <p class="name">儋州马拉松</p>
+          <div class="fplist">
+            <div class="fpli"><span class="ev">全马</span><span class="val">180 元</span><span class="dot">·</span><span class="ms">规模未单列</span></div>
+            <div class="fpli"><span class="ev">半马</span><span class="val">160 元</span><span class="dot">·</span><span class="ms">规模未单列</span></div>
+            <div class="fpli"><span class="ev">合计</span><span class="val">1.1 万人</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <p class="name">塞维利亚马拉松</p>
+          <div class="fplist">
+            <div class="fpli"><span class="ev">全马</span><span class="val">20,000 人</span><span class="dot">·</span><span class="val">82.10 €</span></div>
+          </div>
+          <p class="cap" style="padding:6px 0 0">只办一项时塌成一行，最干净。</p>
+        </div>
+      </div>
+    </div>
+    <div class="note"><b>C 的问题：</b>项目行比 B 多占 20–40px 高度，而且"合计"和"全马/半马"不在同一层（合计是规模口径、全半是费用口径），并列摆着容易被读成三个项目。<b>首屏高度是我们已经很紧张的东西</b>（今天光今日开跑就有 9 张卡）。</div>
+  </div>
+
+  <div class="note" style="margin:18px 0 0"><b>请你就一句话回我：A、B、C 选哪个。</b>选定后我把图 1（tab）、图 2（今日开跑）、图 3（筛选态）里的卡面全部按这个口径重排（这三张里凡是画成"灰标签 + 值"并排的，都按 B 换过了），并把上一版写错的广州规模改成库里的真值 <b>2.6 万人（全半合计，官方未拆项）</b>。这四张图我已经用无头 Chrome 直接渲染成 PNG 发到对话里了，不用你开浏览器面板。</div>
+  <p class="cap" style="padding:12px 0 0">小样 · 2026-12-20 · 图 4（改稿）· 三版共用同一批真值：儋州 180/160 元、合计 11,000 人／塞维利亚 20,000 人、82.10 €／天津两项皆空</p>
+</div>
+</body>
+</html>

@@ -11,7 +11,7 @@ DarkWake，Wi-Fi/DNS 还没挂上就睡回去，连挂 4 天；新方案改成�
 ## 数据流（改任何一环前先读这段）
 
 ```
-data/races.json（唯一事实源，331 场）
+data/races.json（唯一事实源，364 场）
   ├─ 自动触发（LaunchAgent run.pbrun.update-3day）：每天 10:00 + 每次登录补跑
   │    cd ~/pbrun/marathon-tracker && bash scripts/daily-update-mac.sh --scheduled
   │    （在运行副本里跑；脚本第一步自己 git pull，副本代码隔久了会在下一次触发时自动跟上）
@@ -51,6 +51,8 @@ npx tsx scripts/verify-data.ts               # 发布前检测（字段契约+�
 npx tsx scripts/email-digest.ts --dry-run    # 简报预览写入 digest-preview.html，不发送
 bash scripts/draft-digest-mac.sh             # 本机推送：当日简报→Mail 草稿→系统通知（零密钥，发送由人按）
 npx tsx scripts/dedupe-races.ts              # 存量清洗+重复合并（默认预览，加 --apply 才写回）
+npx tsx scripts/seed-2027-catalog.ts         # 田协《2027 名录》按收录口径补录（默认预览，加 --apply 才写回；
+                                             # 名单是脚本里抄好的 38 行常量，赛期精度照名录、报名信息一律留空）
 npm run dev                                   # 本地预览前端
 ```
 
@@ -81,6 +83,11 @@ launchctl bootout gui/$(id -u)/run.pbrun.update-3day         # 停用
   PR 合入由 `.github/workflows/ci.yml` 跑上述四项（typecheck 先生成 Next.js 路由类型）。
 - 数据字段契约在 `data/schema.json`：**给 Race 增删字段必须同步改 schema.json 并 bump schemaVersion**，
   否则 verify-data.ts 会拦截发布（脏字段/缺必填/类型不符均硬错误）。
+- **契约 v7：赛期可以只到月**。`raceDate`(YYYY-MM-DD) 与 `raceMonth`(YYYY-MM) 至少有一个、同时存在必须同月，
+  为的是收田协《2027 年全国马拉松赛事名录》里 245 场只公布到月的赛事而不编造比赛日。
+  **所有按赛期推导的地方一律走 `src/lib/race-date.ts`**（展示、排序、筛选、调度、去重、门禁、人工复核、简报），
+  不要再写 `r.raceDate.slice(...)` 或假设 `raceDate` 存在——缺 raceDate 的记录会直接抛错，把整轮更新带走。
+  只到月时：可按月排序/筛选/到点复查，不可显示具体比赛日、不可判「今日开跑」，赛期要整月过完才算已过去。
 - 共享实现收敛在 `scripts/lib/`：`site-reach.ts`（官网可达判定，三脚本共用，勿再各写一份）、
   `validation.ts`（screenRace/validYear/norm）、`schema.ts`（契约校验）、`qwen.ts`（千问客户端）。
 

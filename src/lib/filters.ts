@@ -1,6 +1,7 @@
 import type { Race } from "@/types/race";
 import { levelOptions, matchLevel } from "./categories";
 import { deriveStatus, sortRaces } from "./status";
+import { raceMonthKey } from "./race-date";
 
 export interface Filters {
   region: string;
@@ -83,7 +84,7 @@ export function filterRaces(races: Race[], view: RaceView, now: Date): Race[] {
     if (filters.quick === "finished" && status !== "finished") return false;
     if (filters.status && filters.status !== status) return false;
     if (filters.region && filters.region !== (tab === "domestic" ? race.province : race.country)) return false;
-    if (filters.month && race.raceDate.slice(0, 7) !== filters.month) return false;
+    if (filters.month && raceMonthKey(race) !== filters.month) return false;
     if (filters.event && (selectedEvent ? !race.events.some(event => classifyEvent(event) === selectedEvent) : !race.events.includes(filters.event))) return false;
     if (!matchLevel(race.category, tab, filters.level)) return false;
     const text = normalize([race.name, race.shortName, race.province, race.city, race.country, race.id].filter(Boolean).join(" "));

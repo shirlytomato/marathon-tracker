@@ -39,7 +39,8 @@ describe("StatsBar 状态卡", () => {
     expect(html).toContain("场报名中");
     expect(html).toContain(">3</span>");
     expect(html).toContain("场抽签中");
-    expect(html).toContain("opacity-50");
+    expect(html).toContain('class="stat open zero"');
+    expect(html).toContain('class="stats two"');
     expect(html).not.toContain("今日开跑");
     expect(html.split("<button").length - 1).toBe(2);
   });
@@ -49,8 +50,8 @@ describe("StatsBar 状态卡", () => {
     expect(html).toContain("场今日开跑");
     expect(html).toContain(">2</span>");
     expect(html.indexOf("场今日开跑")).toBeLessThan(html.indexOf("场报名中"));
-    expect(html).toContain("border-red-300");
-    expect(html).toContain("text-red-600");
+    expect(html).toContain('class="stats"');
+    expect(html).toContain('class="stat today"');
     expect(html.split("<button").length - 1).toBe(3);
   });
 
@@ -59,7 +60,7 @@ describe("StatsBar 状态卡", () => {
     expect(open).toContain(`aria-pressed="true"`);
     expect(open.split(`aria-pressed="true"`).length - 1).toBe(1);
     expect(open.split(`aria-pressed="false"`).length - 1).toBe(1);
-    expect(open).toContain("border-emerald-400");
+    expect(open).toContain('class="stat open sel"');
 
     const none = render({ activeStatus: "" });
     expect(none).not.toContain(`aria-pressed="true"`);
@@ -86,7 +87,7 @@ describe("StatsBar 数据新鲜度", () => {
     const stale: Race = { ...race, updatedAt: "2026-12-10T08:00:00+08:00" };
     const html = render({ races: [stale] });
     expect(html).toContain("1 场需每日检查的赛事已超过 36 小时未更新或更新时间异常");
-    expect(html).toContain("border-amber-200");
+    expect(html).toContain('<p role="note" class="alert">');
     expect(html).toContain("<svg");
   });
 
@@ -99,7 +100,7 @@ describe("StatsBar 数据新鲜度", () => {
     try {
       const html = render();
       expect(html).toContain("最近发布批次有 2 场复查未成功，仍显示上次数据：甲马拉松、乙马拉松");
-      expect(html).toContain("border-amber-200");
+      expect(html).toContain('<p class="alert">');
     } finally {
       health.lastRun = original;
     }

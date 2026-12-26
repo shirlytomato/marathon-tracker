@@ -30,9 +30,14 @@ describe("levelOptions", () => {
     expect(levelOptionLabel(levelOf("major", "international")!)).toBe("世界马拉松 · 大满贯");
   });
 
-  it("2027 官方徽章未到位时全部用中性占位（icon 留空）", () => {
-    const all = [...levelOptions("domestic"), ...levelOptions("international")];
-    expect(all.every(l => l.icon === undefined)).toBe(true);
+  it("世界田联标牌（国内四档 + 海外白金标）挂官方织标图，田协 A/B 类与大满贯没有可用图标就留空", () => {
+    for (const key of ["platinum", "gold", "elite", "label"] as const) {
+      expect(levelOf(key, "domestic")?.icon).toBe(`/badges/${key}.png`);
+    }
+    expect(levelOf("A", "domestic")?.icon).toBeUndefined();
+    expect(levelOf("B", "domestic")?.icon).toBeUndefined();
+    expect(levelOf("major", "international")?.icon).toBeUndefined();
+    expect(levelOf("platinum", "international")?.icon).toBe("/badges/platinum.png");
   });
 
   it("级别下拉提示文案随 tab 区分", () => {

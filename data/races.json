@@ -3298,7 +3298,7 @@
     ],
     "category": "platinum",
     "officialSite": "https://dubaimarathon.org/",
-    "updatedAt": "2026-12-13T13:21:44.266Z",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
     "sources": [
       {
         "url": "https://dubaimarathon.ae/",
@@ -3329,9 +3329,17 @@
         "url": "https://www.dubaimarathon.ae/",
         "observedAt": "2026-12-03T02:10:29.872Z",
         "scope": "general"
+      },
+      {
+        "url": "https://www.dubaimarathon.org/race-info/entry-fees/",
+        "scope": "registration",
+        "verifiedAt": "2026-12-19T00:00:00.000Z",
+        "observedAt": "2026-12-19T00:00:00.000Z"
       }
     ],
-    "regEnd": "2027-01-16"
+    "regEnd": "2027-01-16",
+    "feeFull": "150 USD",
+    "feeNote": "10 公里 85 USD ／ 4 公里 50 USD（2027 届官网费率页，2026-12-19 人工核验）"
   },
   {
     "id": "rotterdam-marathon",
@@ -3339,14 +3347,33 @@
     "country": "荷兰",
     "city": "鹿特丹",
     "raceDate": "2027-04-11",
-    "regStatus": "pending",
+    "regStatus": "closed",
     "events": [
       "全程马拉松",
       "半程马拉松"
     ],
     "category": "platinum",
     "officialSite": "https://www.nnmarathonrotterdam.nl",
-    "updatedAt": "2026-11-22T02:03:24.791Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "regStart": "2026-11-04",
+    "scaleFull": "18,000 人",
+    "scaleNote": "2026-11-04 开放当天售罄（此前 70,000 人预登记），官网仅开放候补名单；12 月组委会或与市政府确认是否追加名额",
+    "feeFull": "€155",
+    "feeNote": "含号码布、亚瑟士价值 €30 短袖、奖牌与计时；3 月 1 日前报名可在号码布印姓名；KWF 慈善名额同样已无免费名额",
+    "sources": [
+      {
+        "url": "https://nnmarathonrotterdam.nl/en/register/nn-marathon-rotterdam-2/",
+        "scope": "registration",
+        "verifiedAt": "2026-12-19T00:00:00.000Z",
+        "observedAt": "2026-12-19T00:00:00.000Z"
+      },
+      {
+        "url": "https://nnmarathonrotterdam.nl/en/46th-edition-of-the-nn-marathon-rotterdam-sold-out/",
+        "scope": "registration",
+        "verifiedAt": "2026-12-19T00:00:00.000Z",
+        "observedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
   },
   {
     "id": "sevilla-marathon",
@@ -3354,21 +3381,33 @@
     "country": "西班牙",
     "city": "塞维利亚",
     "raceDate": "2027-02-21",
-    "regStatus": "pending",
+    "regStatus": "open",
     "events": [
       "全程马拉松"
     ],
     "category": "platinum",
     "officialSite": "https://www.zurichmaratonsevilla.es",
-    "updatedAt": "2026-12-13T13:41:31.156Z",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
     "sources": [
       {
         "url": "https://www.zurichmaratonsevilla.es/",
         "scope": "raceDate",
         "observedAt": "2026-12-13T13:41:31.156Z",
         "verifiedAt": "2026-12-13T13:41:31.156Z"
+      },
+      {
+        "url": "https://www.zurichmaratonsevilla.es/zms-inscripciones",
+        "scope": "registration",
+        "verifiedAt": "2026-12-19T00:00:00.000Z",
+        "observedAt": "2026-12-19T00:00:00.000Z"
       }
-    ]
+    ],
+    "regStart": "2026-04-09",
+    "regEnd": "2027-02-15",
+    "scaleFull": "20,000 人",
+    "scaleNote": "官网写明 20,000 个号码布，额满即止（实际截止可早于 2027-02-15）",
+    "feeFull": "82.10 €",
+    "feeNote": "非塞维利亚省居民一般价（含管理费）；本省居民分档 20.85 €（至 2026-12-05）／41.74 €（至 2027-01-31）／62.61 €；候补名单 97.10 €；另加 5 € RFEA 单日执照（持安达卢西亚或全国联邦证、corredor Plus 免除）"
   },
   {
     "id": "osaka-womens-marathon",
@@ -3376,13 +3415,25 @@
     "country": "日本",
     "city": "大阪",
     "raceDate": "2027-01-31",
-    "regStatus": "pending",
+    "regStatus": "closed",
     "events": [
       "全程马拉松"
     ],
     "category": "platinum",
     "officialSite": "https://www.osaka-marathon.jp",
-    "updatedAt": "2026-10-08T23:37:44.041Z"
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "regStart": "2026-10-13",
+    "regEnd": "2026-12-08",
+    "feeFull": "15,000 円",
+    "feeNote": "另收 615 円/人入金手续费；全马 2:45 以内成绩者免除报名费；要项未写定员（2026-12-19 人工核验）",
+    "sources": [
+      {
+        "url": "https://www.osaka-marathon.jp/rules_regulation/",
+        "scope": "registration",
+        "verifiedAt": "2026-12-19T00:00:00.000Z",
+        "observedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
   },
   {
     "id": "乌鲁木齐马拉松",
@@ -5472,10 +5523,19 @@
     "regEnd": "2026-09-30",
     "regStatus": "closed",
     "events": [
-      "全程马拉松"
+      "全程马拉松",
+      "半程马拉松"
     ],
-    "category": "unknown",
-    "updatedAt": "2026-12-13T14:14:06.138Z"
+    "category": "A",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
   },
   {
     "id": "第25届厦门马拉松赛-2027",
@@ -5532,6 +5592,853 @@
         "scope": "registration",
         "observedAt": "2026-11-07T01:43:52.858+08:00",
         "verifiedAt": "2026-11-07T01:43:52.858+08:00"
+      }
+    ]
+  },
+  {
+    "id": "天津马拉松-2027",
+    "name": "天津马拉松",
+    "country": "中国",
+    "province": "天津",
+    "city": "天津",
+    "raceMonth": "2027-10",
+    "regStatus": "pending",
+    "events": [
+      "全程马拉松",
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "上海长滩半程马拉松-2027",
+    "name": "上海长滩半程马拉松",
+    "country": "中国",
+    "province": "上海",
+    "city": "上海",
+    "raceMonth": "2027-11",
+    "regStatus": "pending",
+    "events": [
+      "半程马拉松"
+    ],
+    "category": "B",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "南京北岸马拉松-2027",
+    "name": "南京北岸马拉松",
+    "country": "中国",
+    "province": "江苏",
+    "city": "南京",
+    "raceDate": "2027-03-21",
+    "raceMonth": "2027-03",
+    "regStatus": "pending",
+    "events": [
+      "全程马拉松",
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "高淳半程马拉松-2027",
+    "name": "高淳半程马拉松",
+    "country": "中国",
+    "province": "江苏",
+    "city": "南京市高淳区",
+    "raceDate": "2027-10-31",
+    "raceMonth": "2027-10",
+    "regStatus": "pending",
+    "events": [
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "湖州半程马拉松-2027",
+    "name": "湖州半程马拉松",
+    "country": "中国",
+    "province": "浙江",
+    "city": "湖州",
+    "raceMonth": "2027-03",
+    "regStatus": "pending",
+    "events": [
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "嘉兴马拉松-2027",
+    "name": "嘉兴马拉松",
+    "country": "中国",
+    "province": "浙江",
+    "city": "嘉兴",
+    "raceMonth": "2027-11",
+    "regStatus": "pending",
+    "events": [
+      "全程马拉松",
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "台州马拉松-2027",
+    "name": "台州马拉松",
+    "country": "中国",
+    "province": "浙江",
+    "city": "台州",
+    "raceMonth": "2027-11",
+    "regStatus": "pending",
+    "events": [
+      "全程马拉松",
+      "半程马拉松"
+    ],
+    "category": "B",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "平湖金山半程马拉松-2027",
+    "name": "平湖金山半程马拉松",
+    "country": "中国",
+    "province": "浙江",
+    "city": "平湖",
+    "raceDate": "2027-11-14",
+    "raceMonth": "2027-11",
+    "regStatus": "pending",
+    "events": [
+      "半程马拉松"
+    ],
+    "category": "B",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "舟山群岛马拉松-2027",
+    "name": "舟山群岛马拉松",
+    "country": "中国",
+    "province": "浙江",
+    "city": "舟山",
+    "raceDate": "2027-11-21",
+    "raceMonth": "2027-11",
+    "regStatus": "pending",
+    "events": [
+      "全程马拉松",
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "淮南半程马拉松-2027",
+    "name": "淮南半程马拉松",
+    "country": "中国",
+    "province": "安徽",
+    "city": "淮南",
+    "raceDate": "2027-11-07",
+    "raceMonth": "2027-11",
+    "regStatus": "pending",
+    "events": [
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "福建永定土楼半程马拉松-2027",
+    "name": "福建永定土楼半程马拉松",
+    "country": "中国",
+    "province": "福建",
+    "city": "龙岩",
+    "raceDate": "2027-11-21",
+    "raceMonth": "2027-11",
+    "regStatus": "pending",
+    "events": [
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "宁德马拉松-2027",
+    "name": "宁德马拉松",
+    "country": "中国",
+    "province": "福建",
+    "city": "宁德",
+    "raceDate": "2027-12-12",
+    "raceMonth": "2027-12",
+    "regStatus": "pending",
+    "events": [
+      "全程马拉松",
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "井冈山半程马拉松-2027",
+    "name": "井冈山半程马拉松",
+    "country": "中国",
+    "province": "江西",
+    "city": "吉安",
+    "raceMonth": "2027-10",
+    "regStatus": "pending",
+    "events": [
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "岳阳马拉松-2027",
+    "name": "岳阳马拉松",
+    "country": "中国",
+    "province": "湖南",
+    "city": "岳阳",
+    "raceMonth": "2027-03",
+    "regStatus": "pending",
+    "events": [
+      "全程马拉松",
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "肇庆马拉松-2027",
+    "name": "肇庆马拉松",
+    "country": "中国",
+    "province": "广东",
+    "city": "肇庆",
+    "raceDate": "2027-11-28",
+    "raceMonth": "2027-11",
+    "regStatus": "pending",
+    "events": [
+      "全程马拉松",
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "虎门半程马拉松-2027",
+    "name": "虎门半程马拉松",
+    "country": "中国",
+    "province": "广东",
+    "city": "东莞",
+    "raceMonth": "2027-12",
+    "regStatus": "pending",
+    "events": [
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "梅州马拉松-2027",
+    "name": "梅州马拉松",
+    "country": "中国",
+    "province": "广东",
+    "city": "梅州",
+    "raceMonth": "2027-12",
+    "regStatus": "pending",
+    "events": [
+      "全程马拉松",
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "汕头马拉松-2027",
+    "name": "汕头马拉松",
+    "country": "中国",
+    "province": "广东",
+    "city": "汕头",
+    "raceMonth": "2027-12",
+    "regStatus": "pending",
+    "events": [
+      "全程马拉松",
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "黄埔马拉松-2027",
+    "name": "黄埔马拉松",
+    "country": "中国",
+    "province": "广东",
+    "city": "广州",
+    "raceDate": "2027-12-26",
+    "raceMonth": "2027-12",
+    "regStatus": "pending",
+    "events": [
+      "全程马拉松",
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "玉林马拉松-2027",
+    "name": "玉林马拉松",
+    "country": "中国",
+    "province": "广西",
+    "city": "玉林",
+    "raceMonth": "2027-12",
+    "regStatus": "pending",
+    "events": [
+      "全程马拉松",
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "海南东方半程马拉松-2027",
+    "name": "海南东方半程马拉松",
+    "country": "中国",
+    "province": "海南",
+    "city": "东方",
+    "raceMonth": "2027-11",
+    "regStatus": "pending",
+    "events": [
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "璧山马拉松-2027",
+    "name": "璧山马拉松",
+    "country": "中国",
+    "province": "重庆",
+    "city": "重庆",
+    "raceDate": "2027-11-21",
+    "raceMonth": "2027-11",
+    "regStatus": "pending",
+    "events": [
+      "全程马拉松",
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "重庆忠县马拉松-2027",
+    "name": "重庆忠县马拉松",
+    "country": "中国",
+    "province": "重庆",
+    "city": "重庆",
+    "raceDate": "2027-12-05",
+    "raceMonth": "2027-12",
+    "regStatus": "pending",
+    "events": [
+      "全程马拉松",
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "宜宾马拉松-2027",
+    "name": "宜宾马拉松",
+    "country": "中国",
+    "province": "四川",
+    "city": "宜宾",
+    "raceDate": "2027-03-07",
+    "raceMonth": "2027-03",
+    "regStatus": "pending",
+    "events": [
+      "全程马拉松",
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "遂宁观音湖马拉松-2027",
+    "name": "遂宁观音湖马拉松",
+    "country": "中国",
+    "province": "四川",
+    "city": "遂宁",
+    "raceMonth": "2027-04",
+    "regStatus": "pending",
+    "events": [
+      "全程马拉松",
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "西昌邛海湿地马拉松-2027",
+    "name": "西昌邛海湿地马拉松",
+    "country": "中国",
+    "province": "四川",
+    "city": "凉山",
+    "raceMonth": "2027-11",
+    "regStatus": "pending",
+    "events": [
+      "全程马拉松",
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "广安马拉松-2027",
+    "name": "广安马拉松",
+    "country": "中国",
+    "province": "四川",
+    "city": "广安",
+    "raceMonth": "2027-11",
+    "regStatus": "pending",
+    "events": [
+      "全程马拉松",
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "南充嘉陵江半程马拉松-2027",
+    "name": "南充嘉陵江半程马拉松",
+    "country": "中国",
+    "province": "四川",
+    "city": "南充",
+    "raceMonth": "2027-11",
+    "regStatus": "pending",
+    "events": [
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "贵州铜仁·梵净山马拉松-2027",
+    "name": "贵州铜仁·梵净山马拉松",
+    "country": "中国",
+    "province": "贵州",
+    "city": "铜仁",
+    "raceDate": "2027-11-28",
+    "raceMonth": "2027-11",
+    "regStatus": "pending",
+    "events": [
+      "全程马拉松",
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "玉溪抚仙湖半程马拉松-2027",
+    "name": "玉溪抚仙湖半程马拉松",
+    "country": "中国",
+    "province": "云南",
+    "city": "玉溪",
+    "raceDate": "2027-11-21",
+    "raceMonth": "2027-11",
+    "regStatus": "pending",
+    "events": [
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "伊犁河半程马拉松-2027",
+    "name": "伊犁河半程马拉松",
+    "country": "中国",
+    "province": "新疆",
+    "city": "伊犁",
+    "raceMonth": "2027-04",
+    "regStatus": "pending",
+    "events": [
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "奎屯半程马拉松-2027",
+    "name": "奎屯半程马拉松",
+    "country": "中国",
+    "province": "新疆",
+    "city": "奎屯",
+    "raceMonth": "2027-05",
+    "regStatus": "pending",
+    "events": [
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "吉木萨尔天山半程马拉松-2027",
+    "name": "吉木萨尔天山半程马拉松",
+    "country": "中国",
+    "province": "新疆",
+    "city": "昌吉",
+    "raceMonth": "2027-08",
+    "regStatus": "pending",
+    "events": [
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "克拉玛依半程马拉松-2027",
+    "name": "克拉玛依半程马拉松",
+    "country": "中国",
+    "province": "新疆",
+    "city": "克拉玛依",
+    "raceMonth": "2027-09",
+    "regStatus": "pending",
+    "events": [
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "阿克苏市半程马拉松-2027",
+    "name": "阿克苏市半程马拉松",
+    "country": "中国",
+    "province": "新疆",
+    "city": "阿克苏",
+    "raceMonth": "2027-09",
+    "regStatus": "pending",
+    "events": [
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "库尔勒半程马拉松-2027",
+    "name": "库尔勒半程马拉松",
+    "country": "中国",
+    "province": "新疆",
+    "city": "库尔勒",
+    "raceMonth": "2027-10",
+    "regStatus": "pending",
+    "events": [
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "喀什半程马拉松-2027",
+    "name": "喀什半程马拉松",
+    "country": "中国",
+    "province": "新疆",
+    "city": "喀什",
+    "raceMonth": "2027-11",
+    "regStatus": "pending",
+    "events": [
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
       }
     ]
   }

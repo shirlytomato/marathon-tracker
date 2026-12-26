@@ -39,14 +39,16 @@ function render() {
 afterEach(() => { mocks.search = ""; });
 
 describe("Tracker 页头与分区", () => {
-  it("tab 为国内赛事 / 海外赛事大字，下方标收录口径，去掉旗帜 emoji", () => {
+  it("tab 为道次板大字，收录口径并进头图布面，去掉旗帜 emoji", () => {
     const html = render();
     expect(html).toContain("国内赛事");
     expect(html).toContain("海外赛事");
-    expect(html).toContain("国内 = 田协 A 类全收 + 江浙沪 B 类；海外 = 世界马拉松大满贯 + 白金标");
+    expect(html).toContain("<b>国内</b> = 田协 A 类全收 + 江浙沪 B 类；<b>海外</b> = 世界马拉松大满贯 + 白金标");
     expect(html).not.toContain("九星");
     expect(html).toContain('aria-pressed="true"');
-    expect(html).toContain("border-orange-500");
+    expect(html).toContain('class="lane on"');
+    expect(html).toContain('class="lane"');
+    expect(html).toContain("LANE 1");
     expect(html).not.toContain("🇨🇳");
     expect(html).not.toContain("🌍");
     expect(html).not.toContain("全国赛事");
@@ -80,7 +82,7 @@ describe("Tracker 页头与分区", () => {
     expect(html).toContain("2027年1月");
     expect(html).toContain("2027年3月");
     expect(html).not.toContain("🗓️");
-    expect(html).toContain("找到 4 场赛事 · 国内 · 未结束");
+    expect(html).toContain("<b>4</b>场符合 · 未结束");
   });
 
   it("筛选到报名中时状态卡同步高亮，计数仍按 tab 全量", () => {
@@ -89,12 +91,12 @@ describe("Tracker 页头与分区", () => {
     expect(html).toContain("春季报名赛事");
     expect(html).not.toContain("待报名赛事");
     expect(html).toContain(`aria-pressed="true"`);
-    expect(html).toContain("border-emerald-400");
-    expect(html).toContain("状态：报名中");
+    expect(html).toContain('class="stat open sel"');
+    expect(html).toContain('<i>状态</i><span class="vv">报名中</span>');
     expect(html).toContain("场今日开跑");
     expect(html).toContain("场抽签中");
     expect(html).not.toContain('id="racing-today"');
-    expect(html).toContain("找到 1 场赛事 · 国内 · 未结束");
+    expect(html).toContain("<b>1</b>场符合 · 未结束");
   });
 
   it("海外 tab 不显示今日开跑卡，大满贯卡片正常渲染", () => {
@@ -111,7 +113,7 @@ describe("Tracker 页头与分区", () => {
     mocks.search = "?quick=finished";
     const html = render();
     expect(html).toContain("已完赛赛事");
-    expect(html).toContain("找到 1 场赛事 · 国内 · 已完赛");
+    expect(html).toContain("<b>1</b>场符合 · 已完赛");
     expect(html).not.toContain("已结束");
     expect(html).not.toContain("🏁");
     expect(html).not.toContain("今日开跑赛事");
@@ -121,9 +123,29 @@ describe("Tracker 页头与分区", () => {
     mocks.search = "?q=不存在的关键字";
     const html = render();
     expect(html).toContain("没有符合条件的赛事");
-    expect(html).toContain("h-8 w-8 text-orange-300");
+    expect(html).toContain('<div class="empty">');
+    expect(html).toContain('<p class="big">0</p>');
+    expect(html).toContain('<div class="ft"><button type="button" class="rst">');
     expect(html).toContain("Personal Best");
     expect(html).not.toContain("🔍");
     expect(html).not.toContain("🏅");
+  });
+
+  it("头图是真 DOM 号码布，不再引用 hero.jpg", () => {
+    const html = render();
+    expect(html).not.toContain("hero.jpg");
+    expect(html).toContain('<article class="bib hero">');
+    expect(html).toContain('<span class="perf"></span>');
+    expect(html).toContain('<span class="brand">PBRUN.RUN</span>');
+    expect(html).toContain("号码布 No.2027 赛季");
+    expect(html).toContain('<p class="title">');
+    expect(html).toContain('<p class="pv">6</p>');
+    expect(html).toContain("<b>5</b> · 海外 <b>1</b>");
+  });
+
+  it("头图今日开跑角标常驻，0 场时灰显而不是消失", () => {
+    expect(render()).toContain('<span class="live">今日开跑 1 场</span>');
+    mocks.search = "?tab=international";
+    expect(render()).toContain('<span class="live idle">今日开跑 0 场</span>');
   });
 });

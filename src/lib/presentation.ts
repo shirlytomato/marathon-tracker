@@ -87,6 +87,98 @@ export function formatFee(race: Race): string | null {
   return partsLine(eventParts(race, race.feeFull, race.feeHalf)) ?? fact(race.feeNote);
 }
 
+/** 卡面脚注的一段：文字前缀（国内/外籍）+ 数字 + 小字单位（元/人） */
+export interface FactChunk {
+  name?: string;
+  text?: string;
+  num?: string;
+  unit?: string;
+}
+
+export interface FactBits {
+  chunks: FactChunk[];
+  /** 同时办了全马和半马，但官方只给了一个合计数 */
+  combined: boolean;
+}
+
+const NUMBER_RE = /\d[\d,]*(?:\.\d+)?/;
+/** 货币写法归一：库里 €155 / 82.10 € / 150 USD / 180元/人 五种都有 */
+const CURRENCY: { re: RegExp; unit: string }[] = [
+  { re: /(€|eur|欧元)/i, unit: "欧元" },
+  { re: /(£|gbp|英镑)/i, unit: "英镑" },
+  { re: /(\$|usd|dollar|美金|美元)/i, unit: "美元" },
+  { re: /(¥|￥|cny|rmb|人民币)/i, unit: "元" },
+  { re: /日元|jpy/i, unit: "日元" },
+];
+const NUM_NOISE = /[/／]人|每人|规模|总|约|共|合计|人/g;
+
+const trimNum = (value: string) => String(Number(value.replace(/,/g, "")));
+
+/** 规模：万以下的原样，万以上的折成「3.5 万」，别把五位数摆进卡面 */
+function scaleNumUnit(raw: string): { num: string; unit: string } | null {
+  const m = raw.match(NUMBER_RE);
+  if (!m) return null;
+  const value = Number(m[0].replace(/,/g, ""));
+  if (/万/.test(raw)) return { num: `${m[0].replace(/,/g, "")} 万`, unit: "人" };
+  if (value >= 10000) {
+    const wan = value / 10000;
+    return { num: `${Number(wan.toFixed(2))} 万`, unit: "人" };
+  }
+  return { num: trimNum(m[0]), unit: "人" };
+}
+
+function moneyUnit(raw: string, fallback: string): string {
+  const hit = CURRENCY.find(c => c.re.test(raw));
+  if (hit) return hit.unit;
+  if (/元|块/.test(raw)) return "元";
+  return fallback;
+}
+
+/** 一段费用文字 → 文字前缀 + 数字 + 单位 */
+function moneyChunk(raw: string, fallback: string): FactChunk | null {
+  const cleaned = raw.replace(/[/／]人|每人/g, "").trim();
+  if (!cleaned) return null;
+  const m = cleaned.match(NUMBER_RE);
+  if (!m || m.index === undefined) return { text: cleaned.replace(NUM_NOISE, "").trim() || undefined } as FactChunk;
+  const lead = cleaned.slice(0, m.index);
+  const tail = cleaned.slice(m.index + m[0].length);
+  const unit = moneyUnit(cleaned, fallback);
+  const text = (lead + tail).replace(NUM_NOISE, "").replace(/[€$£¥￥]|usd|eur|gbp|cny|rmb|jpy|美元|欧元|英镑|日元|美金|元|块/gi, "").trim();
+  return { text: text || undefined, num: m[0].replace(/,/g, ""), unit };
+}
+
+/**
+ * 卡面脚注取数：有全马/半马分项就分项列，只有备注就按备注拆段。
+ * 拆不出数字的备注整段当文字，不为了排版编一个数出来。
+ */
+export function factBits(race: Race, kind: "scale" | "fee"): FactBits {
+  const full = kind === "scale" ? race.scaleFull : race.feeFull;
+  const half = kind === "scale" ? race.scaleHalf : race.feeHalf;
+  const note = kind === "scale" ? race.scaleNote : race.feeNote;
+  const both = new Set(race.events.map(e => e.trim()));
+  const fallback = kind === "fee" && race.country === "中国" ? "元" : "";
+  const one = (raw: string) => (kind === "scale" ? scaleNumUnit(raw) : moneyChunk(raw, fallback));
+
+  const parts: { name: string; value?: string }[] = [];
+  if (both.has(FULL_EVENT)) parts.push({ name: "全马", value: full });
+  if (both.has(HALF_EVENT)) parts.push({ name: "半马", value: half });
+  const chunks: FactChunk[] = [];
+  for (const part of parts) {
+    const bit = part.value?.trim() ? one(part.value.trim()) : null;
+    if (bit) chunks.push({ ...bit, name: part.name });
+  }
+  if (chunks.length) return { chunks, combined: false };
+
+  const trimmed = note?.trim();
+  if (!trimmed) return { chunks: [], combined: false };
+  const bits = trimmed
+    .split(/[，,、；;／|·]+/)
+    .map((seg): FactChunk | null => one(seg.trim()))
+    .filter((bit): bit is FactChunk => !!bit && (!!bit.num || !!bit.text));
+  const named = bits.length === 1 && bits[0].num && parts.length === 1 ? [{ ...bits[0], name: parts[0].name }] : bits;
+  return { chunks: named, combined: parts.length > 1 };
+}
+
 export interface HistoricSiteView {
   year: number;
   url: string;

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>图2 · 今日开跑怎么显示（Q2）</title>
+<link rel="stylesheet" href="拍板小样-base.css">
+</head>
+<body>
+<div class="sheet">
+  <p class="top-title">图 2 · 「今日开跑」的红卡：什么时候出现、点了干什么（Q2）</p>
+  <p class="top-sub">真数（2026-12-20）：国内 tab 今日开跑 <b>9 场</b>、报名中 <b>0</b>、抽签中 <b>0</b>；海外 tab 今日开跑 <b>0 场</b>、报名中 2 场、抽签中 0 场。<br>
+  代码现状（<code>StatsBar.tsx:21-27</code>）：红卡<b>只在 todayCount&gt;0 时出现</b>，出现时状态区从 2 列变 3 列；报名中/抽签中两张<b>永远常显</b>，0 场就整个卡淡成 50%。这张图要拍板的是红卡的<b>身份</b>，不是它出不出现。<br>
+卡面「规模 / 报名费」已按<b>图 4 的 B 口径（一句话，不成表）</b>重排；上一版写错的广州规模改回库里真值 <b>2.6 万人（全半合计，官方未拆项，报名费未公布）</b>。</p>
+
+  <div class="two">
+    <!-- A 有今日开跑 -->
+    <div class="side">
+      <div class="side-title">A · 今天（国内 tab）：红卡出现<span class="tag tag-cur">现状</span></div>
+      <div class="side-sub">三列，红卡在左。点红卡 = <b>滚到下方置顶小节</b>；点另外两张 = 筛选列表。三种行为、同一形制。</div>
+      <div class="screen">
+        <div class="stats n3">
+          <div class="stat today"><span class="n">9</span><span class="l">场今日开跑</span></div>
+          <div class="stat open zero"><span class="n">0</span><span class="l">场报名中</span></div>
+          <div class="stat draw zero"><span class="n">0</span><span class="l">场抽签中</span></div>
+        </div>
+        <div class="grp">今日开跑 <span class="gc">9</span></div>
+        <div class="stack-cards">
+          <div class="card">
+            <div class="badges"><span class="sb sb-today">今日开跑</span><span class="lv lv-gold"><span class="org">世界田联 ·</span>金标</span></div>
+            <p class="name">广州马拉松</p>
+            <p class="loc">◉ 广东 · 广州</p>
+            <div class="rows">
+              <div class="row"><span class="k">报名</span><span class="v-mut">2026-09-02 → 2026-09-11（已截止）</span></div>
+              <div class="row"><span class="k">抽签</span><span class="v-mut">2026-09-22</span></div>
+              <div class="row"><span class="k">比赛</span><span class="v-today">2026-12-20</span></div>
+            </div>
+            <p class="fsent"><em>规模</em><b>2.6 万人</b><span class="ms">（全半合计，官方未拆项）</span><span class="sep">·</span><em>报名费</em><span class="ms">待官方公布</span></p>
+          </div>
+          <div class="card">
+            <div class="badges"><span class="sb sb-today">今日开跑</span><span class="lv lv-a"><span class="org">中国田协 ·</span>A 类</span></div>
+            <p class="name">儋州马拉松</p>
+            <p class="loc">◉ 海南 · 儋州</p>
+            <div class="rows">
+              <div class="row"><span class="k">报名</span><span class="v-mut">2026-09-16 → 2026-11-12（已截止）</span></div>
+              <div class="row"><span class="k">比赛</span><span class="v-today">2026-12-20</span></div>
+            </div>
+            <p class="fsent"><em>报名费</em><b>全马 180 元</b><span class="sep">·</span><b>半马 160 元</b><span class="sep">·</span><em>规模</em><b>1.1 万人</b><span class="ms">（全半合计）</span></p>
+          </div>
+          <p class="cap" style="padding:2px 0 0">其余 7 场：阳江海陵岛、南宁、深圳南山半程、厦门环东半程、江门、莆田、汕头 —— 置顶小节把首屏占满，12 月分组要往下滚约两屏才看到。</p>
+        </div>
+      </div>
+      <div class="note"><b>要拍板 ①：</b>9 场全置顶（今天是真实峰值，一年只有几天）还是只置顶 3 场、其余归回 12 月分组？我倾向<b>全置顶</b>——漏掉任何一场，跑者看到的就是"今天没比赛"。</div>
+    </div>
+
+    <!-- B 无今日开跑 -->
+    <div class="side">
+      <div class="side-title">B · 海外 tab（今日 0 场）：红卡不出现<span class="tag tag-cur">现状</span></div>
+      <div class="side-sub">两列，各变宽。<b>这不是"今天全世界没比赛"</b>——海外 0 场只说明这个 tab 里没有，切回国内仍有 9 场。</div>
+      <div class="screen">
+        <div class="stats n2">
+          <div class="stat open"><span class="n">2</span><span class="l">场报名中</span></div>
+          <div class="stat draw zero"><span class="n">0</span><span class="l">场抽签中</span></div>
+        </div>
+        <div class="grp month">2027 年 1 月 <span class="gc">1</span></div>
+        <div class="stack-cards">
+          <div class="card">
+            <div class="badges"><span class="sb sb-open">报名中</span><span class="lv lv-platinum"><span class="org">世界田联 ·</span>白金标</span></div>
+            <p class="name">迪拜马拉松</p>
+            <p class="loc">◉ 阿联酋 · 迪拜</p>
+            <div class="rows">
+              <div class="row"><span class="k">报名</span><span class="v-open">至 2027-01-16（招满即止）</span></div>
+              <div class="row"><span class="k">比赛</span><span class="v-race">2027-01-17</span></div>
+            </div>
+            <p class="fsent"><em>报名费</em><b>全马 150 USD</b><span class="ms">（半马未单列）</span><span class="sep">·</span><em>规模</em><span class="ms">待官方公布</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="narrow-wrap">
+        <div class="narrow">
+          <div class="stats n3">
+            <div class="stat today"><span class="n">9</span><span class="l">场今日开跑</span></div>
+            <div class="stat open zero"><span class="n">0</span><span class="l">场报名中</span></div>
+            <div class="stat draw zero"><span class="n">0</span><span class="l">场抽签中</span></div>
+          </div>
+          <p class="cap" style="padding:10px 0 0">窄屏三列时每张卡只有约 105px 宽，数字 27px 还能站住；红卡排最左，手指第一下就落在它上面。</p>
+        </div>
+      </div>
+      <div class="note"><b>要拍板 ②：</b>0 场的「报名中 / 抽签中」现在<b>照样能点</b>（点进去是一张空列表）。建议 0 场改成不可点（<code>aria-disabled</code> + 不响应），省一次空跑。</div>
+    </div>
+  </div>
+
+  <!-- ============ C 红卡身份 ============ -->
+  <div class="side" style="margin-top:18px">
+    <div class="side-title">C · 同一排三张卡、两种行为，怎么让人不点错<span class="tag tag-rec">这一段才是 Q2 的真问题</span></div>
+    <div class="side-sub">红卡是"跳到名单"，另两张是"筛选列表"。现在它们只有配色不同，点错的人以为"今日开跑"也是个筛选项（点了没反应，只剩滚走）。</div>
+    <div class="screen">
+      <div class="two" style="gap:14px">
+        <div>
+          <p class="cap" style="padding:0 0 6px">C-1 · 现状：三张同形制，行为不一致</p>
+          <div class="stats n3">
+            <div class="stat today"><span class="n">9</span><span class="l">场今日开跑</span></div>
+            <div class="stat open sel-open"><span class="n">0</span><span class="l">场报名中</span></div>
+            <div class="stat draw"><span class="n">0</span><span class="l">场抽签中</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="cap" style="padding:0 0 6px">C-2 · 我的建议：红卡下面补一行动词，另两张点过之后带勾</p>
+          <div class="stats n3">
+            <div class="stat today"><span class="n">9</span><span class="l">场今日开跑</span><span class="arrow">↓ 看名单</span></div>
+            <div class="stat open sel-open"><span class="n">0</span><span class="l">场报名中 ✓</span></div>
+            <div class="stat draw"><span class="n">0</span><span class="l">场抽签中</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="note" style="margin:14px 0 0"><b>改动量都很小：</b>C-2 只是在 <code>StatsBar.tsx</code> 红卡里加一行 <code>↓ 看名单</code>（选中态那两张已经有 <code>aria-pressed</code>，把勾选符号带进文案即可），<b>不加高、不加卡</b>；C-1 是一行代码不改。选 C-2 我顺手把 0 场置灰改成不可点。</div>
+    </div>
+  </div>
+
+  <!-- ============ D 已拍板口径的效果预览 ============ -->
+  <div class="side" style="margin-top:18px">
+    <div class="side-title">D · 已拍板但还没落代码的三处，画出来给你验一眼<span class="tag tag-rec">12-19 你定的口径</span></div>
+    <div class="screen">
+      <div class="stack-cards">
+        <div class="card">
+          <div class="badges"><span class="sb sb-pending">待报名</span><span class="lv lv-a"><span class="org">中国田协 ·</span>A 类</span></div>
+          <p class="name">天津马拉松</p>
+          <p class="loc">◉ 天津 · 天津</p>
+          <div class="rows">
+            <div class="row"><span class="k">比赛</span><span class="v-race">2027-10</span><span class="tbd">待公布</span></div>
+          </div>
+          <p class="fsent"><span class="ms">规模与报名费待官方规程公布</span></p>
+          <p class="det">只到月的赛期（田协名录里的 245 场）：显示「2027-10」+ 灰色「待公布」，不进倒计时；状态仍按"待报名/待开跑"走，不加第七档；规模与报名费两项都缺时合并成一行淡灰字；折叠里不再抄一遍分项费用。</p>
+        </div>
+      </div>
+    </div>
+    <div class="narrow-wrap">
+      <div class="narrow">
+        <div class="card">
+          <div class="badges"><span class="sb sb-open">报名中</span><span class="urgent">⏰ 示意：3 天后截止</span><span class="lv lv-platinum basis-full"><span class="org">世界田联 ·</span>白金标</span></div>
+          <p class="name">第 25 届厦门马拉松赛</p>
+          <p class="loc">◉ 福建 · 厦门</p>
+          <div class="rows">
+            <div class="row"><span class="k">报名</span><span class="v-mut">至 2026-10-14（已截止）</span></div>
+            <div class="row"><span class="k">比赛</span><span class="v-race">2027-01-10</span></div>
+          </div>
+        </div>
+        <p class="cap" style="padding:10px 0 0">窄屏：级别徽章换行独占一条（<code>basis-full</code>，库里厦门真值：白金标、只办全马、规模 35,000 人、报名中、赛期 2027-01-10）。加急红标仍和状态徽章同一行，但<b>那枚「3 天后截止」是形制示意</b>——库里没有 7 天内截止的报名中场次，全图只有这一处是假的。</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="cap" style="padding:12px 0 0">小样 · 2026-12-20 · 图 2 / 3（另两张：图 1 tab 形制、图 3 点击筛选态）· 除"加急"标以外数字与日期均来自本机 races.json</p>
+</div>
+</body>
+</html>

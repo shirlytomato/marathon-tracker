@@ -10,6 +10,8 @@
 import { readFileSync, writeFileSync } from "fs";
 import type { Race } from "../src/types/race";
 import { cleanEvents, cleanRegion, cleanText, findDuplicate } from "./lib/validation";
+import { isCalendarDate } from "../src/lib/evidence";
+import { raceDateLabel } from "../src/lib/race-date";
 
 const APPLY = process.argv.includes("--apply");
 const PATH = "data/races.json";
@@ -35,6 +37,10 @@ function merge(keep: Race, drop: Race): Race {
   }
   m.events = cleanEvents([...keep.events, ...drop.events]);
   if (!m.events.length) m.events = ["全程马拉松"];
+  // 契约 v7：保留方只到月（名录场次）、被合并方有精确日时，赛期取精确日并清掉月份字段——
+  // 两者并存必须同月，同名不同月的两条合并后若留着旧月份，发布门禁会拦下整批。
+  if (!isCalendarDate(m.raceDate) && isCalendarDate(drop.raceDate)) { m.raceDate = drop.raceDate; m.raceMonth = undefined; }
+  else if (!m.raceMonth && drop.raceMonth) m.raceMonth = drop.raceMonth;
   if (CAT_RANK[drop.category] > CAT_RANK[keep.category]) m.category = drop.category;
   if (STATUS_RANK[drop.regStatus] > STATUS_RANK[keep.regStatus]) m.regStatus = drop.regStatus;
   return m;
@@ -72,7 +78,7 @@ for (const [keep, drop] of merged) {
 console.log(`清洗 ${cleaned} 条脏值；合并 ${merged.length} 组重复：${races.length} 场 → ${kept.length} 场\n`);
 for (const [keep, drop] of merged) {
   const m = kept.find(r => r.id === keep.id)!;
-  console.log(`  ${m.name}（${m.raceDate}）`);
+  console.log(`  ${m.name}（${raceDateLabel(m)}）`);
   console.log(`    保留 ${keep.id} ← 移除 ${drop.id}`);
   console.log(`    ${m.category}类 | ${m.regStatus} | 报名 ${m.regStart ?? "?"}~${m.regEnd ?? "?"} | ${m.officialSite ?? "无官网"}`);
 }

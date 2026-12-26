@@ -12,6 +12,7 @@ import { siteReachable } from "./lib/site-reach";
 import { collectSiteTargets } from "./lib/verify-sites";
 import { loadSchema, schemaIssues } from "./lib/schema";
 import { dateConflict } from "./lib/validation";
+import { raceYear } from "../src/lib/race-date";
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const VALID_STATUS: RegStatus[] = ["pending", "open", "drawing", "closed", "finished"];
@@ -21,15 +22,16 @@ const SITE_EXEMPT = ["nyrr.org", "szns-marathon.com"];
 
 function checkDates(r: Race): string[] {
   const errs: string[] = [];
-  const year = Number(r.raceDate.slice(0, 4));
+  // 契约 v7：赛期可能只到月，年份取精度不敏感的赛期年份（格式与「至少有一个赛期」由 schema 校验把关）
+  const year = Number(raceYear(r));
   // 大型赛事常提前一年开放报名（如 2027 东京 2026 年报名），允许同年或赛事年前一年；再往前视为往年数据污染
   const yearOk = (v: string) => [year, year - 1].includes(Number(v.slice(0, 4)));
-  if (!DATE_RE.test(r.raceDate)) errs.push(`raceDate 格式非法: ${r.raceDate}`);
+  if (r.raceDate && !DATE_RE.test(r.raceDate)) errs.push(`raceDate 格式非法: ${r.raceDate}`);
   for (const k of ["regStart", "regEnd", "lotteryDate"] as const) {
     const v = r[k];
     if (!v) continue;
     if (!DATE_RE.test(v)) errs.push(`${k} 格式非法: ${v}`);
-    else if (!yearOk(v)) errs.push(`${k} 年份(${v})与赛事年份(${year})不符`);
+    else if (year && !yearOk(v)) errs.push(`${k} 年份(${v})与赛事年份(${year})不符`);
   }
   const conflict = dateConflict(r);
   if (conflict) errs.push(conflict);

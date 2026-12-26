@@ -41,7 +41,7 @@ describe("RaceDetails 链接区", () => {
     expect(html).toContain("历年官网");
     expect(html).toContain("2026 版");
     expect(html).toContain("2025 版（已失效）");
-    expect(html).toContain("line-through");
+    expect(html).toContain('<span class="off">2025 版（已失效）</span>');
     expect(html).not.toContain("历年与官网同站");
   });
 

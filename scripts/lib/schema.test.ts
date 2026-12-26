@@ -4,10 +4,12 @@ import { describe, expect, it } from "vitest";
 import { loadSchema, schemaIssues, type RaceSchema } from "./schema";
 
 const SCHEMA: RaceSchema = {
-  schemaVersion: 6,
-  required: ["id", "name", "country", "raceDate", "regStatus", "events", "category", "updatedAt"],
-  optional: ["shortName", "province", "city", "location", "regStart", "regEnd", "lotteryDate", "needLottery", "scaleFull", "scaleHalf", "scaleNote", "feeFull", "feeHalf", "feeNote", "officialSite", "historicSites"],
+  schemaVersion: 7,
+  required: ["id", "name", "country", "regStatus", "events", "category", "updatedAt"],
+  optional: ["shortName", "province", "city", "raceDate", "raceMonth", "location", "regStart", "regEnd", "lotteryDate", "needLottery", "scaleFull", "scaleHalf", "scaleNote", "feeFull", "feeHalf", "feeNote", "officialSite", "historicSites", "sources", "registrationChannels"],
   types: {
+    raceDate: "string",
+    raceMonth: "string",
     regStatus: "enum:pending,open,drawing,closed,finished",
     events: "string[]",
     category: "enum:A,B,platinum,gold,elite,label,major,unknown",
@@ -25,6 +27,12 @@ const SCHEMA: RaceSchema = {
 const validRace = {
   id: "demo", name: "-demo", country: "中国", raceDate: "2026-12-06",
   regStatus: "open", events: ["全程马拉松"], category: "B", updatedAt: "2026-09-28T00:00:00.000Z",
+};
+
+const channel = {
+  name: "官网报名", kind: "general", url: "https://example.org/reg",
+  sourceUrl: "https://example.org/reg", verifiedAt: "2026-09-01T00:00:00Z", status: "open",
+  regStart: "2026-09-01", regEnd: "2026-10-01",
 };
 
 describe("schemaIssues", () => {
@@ -56,6 +64,35 @@ describe("schemaIssues", () => {
     const withNewFields = { ...validRace, feeFull: "200元", feeHalf: "150元", feeNote: "公益名额 5000 元" };
     expect(schemaIssues([withNewFields], SCHEMA)).toEqual([]);
     expect(schemaIssues([{ ...validRace, fee: "200 元" }], SCHEMA).join()).toContain("契约外字段 fee");
+  });
+
+  it("契约 v7：只公布到月的赛期（raceMonth）可以入库，不必编造具体日", () => {
+    expect(schemaIssues([{ ...validRace, raceDate: undefined, raceMonth: "2027-11" }], SCHEMA)).toEqual([]);
+    expect(schemaIssues([{ ...validRace, raceDate: "2027-03-14", raceMonth: "2027-03" }], SCHEMA)).toEqual([]);
+  });
+
+  it("契约 v7：赛期两个字段都缺被拦截（无赛期就无法排序与倒计时）", () => {
+    const { raceDate, ...noDate } = validRace;
+    expect(schemaIssues([noDate], SCHEMA).join()).toContain("缺少赛期");
+  });
+
+  it("契约 v7：raceMonth 必须是 YYYY-MM", () => {
+    expect(schemaIssues([{ ...validRace, raceMonth: "2027-11-08" }], SCHEMA).join()).toContain("raceMonth 格式非法");
+    expect(schemaIssues([{ ...validRace, raceMonth: "2027-13" }], SCHEMA).join()).toContain("raceMonth 格式非法");
+    expect(schemaIssues([{ ...validRace, raceMonth: "11 月" }], SCHEMA).join()).toContain("raceMonth 格式非法");
+  });
+
+  it("契约 v7：raceMonth 与 raceDate 不同月属于自相矛盾", () => {
+    expect(schemaIssues([{ ...validRace, raceMonth: "2027-04" }], SCHEMA).join()).toContain("与 raceDate 不符");
+  });
+
+  it("契约 v7：只到月时报名截止跨到比赛月之后才拦（与 dateConflict 同口径）", () => {
+    const race = { ...validRace, raceDate: undefined, raceMonth: "2027-03", registrationChannels: [channel] };
+    expect(schemaIssues([race], SCHEMA)).toEqual([]);
+    // 比赛可能落在 3 月末，3 月截止证不出矛盾；按月初硬拦会把整批发布卡在无法自证的记录上
+    expect(schemaIssues([{ ...race, registrationChannels: [{ ...channel, regEnd: "2027-03-20" }] }], SCHEMA)).toEqual([]);
+    expect(schemaIssues([{ ...race, registrationChannels: [{ ...channel, regEnd: "2027-04-01" }] }], SCHEMA).join())
+      .toContain("报名通道截止日期晚于比赛月");
   });
 
   it("旧 scale 字段已拆分为 scaleFull/scaleHalf，残留旧字段被拦截", () => {
@@ -98,9 +135,14 @@ describe("真实数据与契约一致性（冒烟检查）", () => {
     expect(schemaIssues(races, schema)).toEqual([]);
   });
 
-  it("data/schema.json 为 v6：报名费与赛事规模均拆为全程/半程分项，category 含 elite/label，historicSites 可选", () => {
+  it("data/schema.json 为 v7：赛期改为 raceDate（到日）/ raceMonth（到月）二选一，两者皆为可选", () => {
     const schema = loadSchema("data/schema.json");
-    expect(schema.schemaVersion).toBe(6);
+    expect(schema.schemaVersion).toBe(7);
+    expect(schema.required).not.toContain("raceDate");
+    expect(schema.optional).toContain("raceDate");
+    expect(schema.optional).toContain("raceMonth");
+    expect(schema.types.raceDate).toBe("string");
+    expect(schema.types.raceMonth).toBe("string");
     expect(schema.optional).toContain("historicSites");
     expect(schema.optional).toContain("feeFull");
     expect(schema.optional).toContain("feeHalf");

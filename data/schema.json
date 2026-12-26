@@ -1,8 +1,8 @@
 {
-  "schemaVersion": 6,
-  "description": "data/races.json 的字段契约。代码新增/删除字段时必须同步升级此文件（改字段 bump schemaVersion），verify-data.ts 在发布前拦截漂移。",
-  "required": ["id", "name", "country", "raceDate", "regStatus", "events", "category", "updatedAt"],
-  "optional": ["shortName", "province", "city", "location", "regStart", "regEnd", "lotteryDate", "needLottery", "scaleFull", "scaleHalf", "scaleNote", "feeFull", "feeHalf", "feeNote", "officialSite", "historicSites", "sources", "registrationChannels"],
+  "schemaVersion": 7,
+  "description": "data/races.json 的字段契约。代码新增/删除字段时必须同步升级此文件（改字段 bump schemaVersion），verify-data.ts 在发布前拦截漂移。赛期精度：官方公布到日填 raceDate（YYYY-MM-DD），只公布到月填 raceMonth（YYYY-MM），两者至少有一；同时填时月份必须一致。",
+  "required": ["id", "name", "country", "regStatus", "events", "category", "updatedAt"],
+  "optional": ["shortName", "province", "city", "raceDate", "raceMonth", "location", "regStart", "regEnd", "lotteryDate", "needLottery", "scaleFull", "scaleHalf", "scaleNote", "feeFull", "feeHalf", "feeNote", "officialSite", "historicSites", "sources", "registrationChannels"],
   "types": {
     "id": "string",
     "name": "string",
@@ -11,6 +11,7 @@
     "province": "string",
     "city": "string",
     "raceDate": "string",
+    "raceMonth": "string",
     "location": "string",
     "regStart": "string",
     "regEnd": "string",

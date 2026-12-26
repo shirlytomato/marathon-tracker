@@ -16,7 +16,8 @@ export interface Race {
   country: string;         // "中国" 或国家名
   province?: string;       // 国内赛事省份
   city?: string;           // 城市
-  raceDate: string;        // YYYY-MM-DD
+  raceDate?: string;       // YYYY-MM-DD（官方公布到日）
+  raceMonth?: string;      // YYYY-MM（名录只公布到月；与 raceDate 同时存在时必须同月）
   location?: string;       // 比赛地点
   regStart?: string;       // 报名开始 YYYY-MM-DD
   regEnd?: string;         // 报名截止 YYYY-MM-DD

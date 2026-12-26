@@ -1,3 +1,4 @@
+import { beijingToday, raceIsPast, raceSortKey } from "./race-date";
 import type { Race, RegStatus, DisplayStatus } from "@/types/race";
 
 const day = 86400000;
@@ -6,13 +7,23 @@ const toDate = (s: string) => new Date(s + "T00:00:00+08:00").getTime();
 /** 东八区的「自然日序号」：同一天里的任何时刻都落在同一个序号上 */
 const beijingDayIndex = (t: number) => Math.floor((t + 8 * 3600000) / day);
 
+/** 有符号的自然日差：未来为正、过去为负、当天为 0 */
+export function dayGap(dateStr: string, now: Date): number {
+  return beijingDayIndex(toDate(dateStr)) - beijingDayIndex(now.getTime());
+}
+
+/** 同上，入参是毫秒时刻（只到月的场次要按当月最后一天算） */
+export function dayGapFrom(time: number, now: Date): number {
+  return beijingDayIndex(time) - beijingDayIndex(now.getTime());
+}
+
 /**
  * 距目标日期还剩几个自然日：当天 = 0，次日 = 1，已过 = 0。
  * 按自然日而不是按小时差取整：小时差向上取整的话，截止当天无论多晚
  * 都显示「还剩 1 天」，「今天截止」永远出不来。
  */
 export function daysLeftUntil(dateStr: string, now: Date): number {
-  return Math.max(0, beijingDayIndex(toDate(dateStr)) - beijingDayIndex(now.getTime()));
+  return Math.max(0, dayGap(dateStr, now));
 }
 
 /** 已维护通道时，汇总状态仅代表普通报名；慈善/旅行通道不借用其状态。 */
@@ -30,13 +41,13 @@ function pastDeadline(race: Race, t: number): DisplayStatus {
 /**
  * 根据日期字段推导展示状态（数据管道的 regStatus 仅在日期推不出结论时兜底）。
  * 比赛日当天不算已结束：按自然日比较，当天是「today」，次日零点起才是「finished」。
+ * 只公布到月的场次（契约 v7）要整月过完才算已完赛，且永不判「今日开跑」——我们没有具体的日子。
  */
 export function deriveStatus(race: Race, now: Date): DisplayStatus {
   race = withGeneralRegistration(race);
   const t = now.getTime();
-  const dayGap = beijingDayIndex(toDate(race.raceDate)) - beijingDayIndex(t);
-  if (dayGap < 0) return "finished";
-  if (dayGap === 0) return "today";
+  if (raceIsPast(race, now)) return "finished";
+  if (race.raceDate && race.raceDate === beijingToday(now)) return "today";
   const start = race.regStart ? toDate(race.regStart) : null;
   const end = race.regEnd ? toDate(race.regEnd) : null;
   if (start !== null && end !== null) {
@@ -74,16 +85,16 @@ const order: Record<DisplayStatus, number> = { pending: 0, open: 1, drawing: 2, 
  */
 export const toStoredStatus = (s: DisplayStatus): RegStatus => (s === "today" ? "closed" : s);
 
-/** open 按报名截止紧迫度升序，其余按比赛日期升序 */
+/** open 按报名截止紧迫度升序，其余按比赛日期升序；没有赛期的场次沉底 */
 export function sortRaces(races: Race[], now: Date): Race[] {
   return [...races].sort((a, b) => {
     a = withGeneralRegistration(a);
     b = withGeneralRegistration(b);
     const sa = deriveStatus(a, now), sb = deriveStatus(b, now);
     if (order[sa] !== order[sb]) return order[sa] - order[sb];
-    const keyA = sa === "open" ? (a.regEnd ? toDate(a.regEnd) : Infinity) : toDate(a.raceDate);
-    const keyB = sb === "open" ? (b.regEnd ? toDate(b.regEnd) : Infinity) : toDate(b.raceDate);
-    return (keyA - keyB) || toDate(a.raceDate) - toDate(b.raceDate);
+    const keyA = sa === "open" ? (a.regEnd ? toDate(a.regEnd) : Infinity) : raceSortKey(a);
+    const keyB = sb === "open" ? (b.regEnd ? toDate(b.regEnd) : Infinity) : raceSortKey(b);
+    return (keyA - keyB) || raceSortKey(a) - raceSortKey(b);
   });
 }
 

@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>新貌 · 项目/规模/费用标签 —— 以厦门马拉松为案例</title>
+<style>
+:root{
+  --paper:#F1F2F4; --bib:#FFFFFF; --ink:#0E1116; --ink2:#3B424C;
+  --mut:#79818C; --mut2:#A7AEB7; --line:#D2D7DD; --red:#E4002B;
+  --blue:#1E4FD1; --amber:#C97A00; --slate:#6E7885;
+  --f-bib:"DIN Condensed","DIN Alternate","Oswald","Arial Narrow",sans-serif;
+  --f-num:"DIN Alternate","Helvetica Neue",-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --f-cjk:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --f-mono:ui-monospace,"SF Mono",Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:34px 30px 60px;background:var(--paper);font-family:var(--f-cjk);color:var(--ink);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1320px;margin:0 auto}
+h1{font-size:26px;letter-spacing:-.02em;margin:0 0 6px}
+h1,h2,h3,p{margin:0}
+.sub{font-size:13px;color:var(--mut);margin:0 0 24px;line-height:1.8;max-width:940px}
+.sub b{color:var(--ink)}
+.blk{margin:0 0 30px}
+.blk-t{display:flex;align-items:baseline;gap:10px;font-size:15px;font-weight:700;margin:0 0 12px}
+.blk-t .num{font-family:var(--f-num);font-size:12px;color:var(--red);letter-spacing:.06em}
+.blk-t .hint{font-weight:400;font-size:12.5px;color:var(--mut)}
+.frame{background:var(--bib);border:1px solid var(--line);padding:20px 22px}
+.frame.real{max-width:1164px}
+.mono{font-family:var(--f-mono)}
+.cap{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.13em;color:var(--mut);margin:0 0 8px}
+.note{font-size:12.5px;line-height:1.8;color:var(--ink2);background:#F7F8FA;border-left:3px solid var(--ink);padding:9px 12px;margin:12px 0 0}
+.note b{color:var(--ink)}
+.warn{border-left-color:var(--red)}
+code{font-family:var(--f-mono);font-size:11.5px;background:#EDEFF2;padding:1px 4px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.pad{background:#fff;border:1px solid var(--line);padding:14px 16px}
+.pad h4{margin:0 0 8px;font-size:13px;letter-spacing:.01em}
+.pad ul{margin:0;padding:0;list-style:none;font-size:12.5px;line-height:1.95;color:var(--ink2)}
+.pad ul li{position:relative;padding-left:13px}
+.pad ul li::before{content:"";position:absolute;left:0;top:.72em;width:4px;height:4px;border-radius:50%;background:#C6CCD4}
+.pad ul li b{color:var(--ink);font-family:var(--f-num);font-weight:600}
+.pad ul li.no::before{background:var(--red)}
+.pad ul li .tg{font-family:var(--f-mono);font-size:9px;letter-spacing:.1em;color:#B4560F;background:#FFF4E8;border-radius:3px;padding:1px 4px;margin-left:5px}
+
+/* ============ 号码布卡（与《新貌-日期三行-成组》逐字一致，patch14 字体口径不变） ============ */
+.bib{position:relative;background:#fff;border:1px solid #C8CED6;border-radius:12px;overflow:hidden}
+.card{display:grid;grid-template-columns:112px 1fr;align-items:stretch}
+.card .num{width:112px;padding:15px 6px 15px 16px;display:flex;flex-direction:column;justify-content:center;border-right:2px dashed var(--line)}
+.num .cd{font-family:var(--f-bib);font-size:56px;line-height:.84;letter-spacing:-.02em;color:var(--ink)}
+.num .cd i{font-family:var(--f-cjk);font-size:16px;font-style:normal;font-weight:600;color:var(--mut);letter-spacing:0;margin-left:2px}
+.bib.tdy .num .cd{color:var(--red)}
+.num .cl{font-family:var(--f-mono);font-size:9px;letter-spacing:.14em;color:var(--mut2);margin-top:7px}
+.info{padding:15px 18px 17px 16px;min-width:0}
+.nm{font-size:19px;font-weight:800;letter-spacing:-.02em;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.mt{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:6px;font-size:12.5px;color:var(--mut)}
+.mt .dv{color:#DDE1E6}
+.band{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 11px;background:var(--bandc,var(--ink));color:#fff;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.11em}
+.band .st{font-family:var(--f-cjk);font-size:11.5px;font-weight:700;letter-spacing:.02em}
+.bib.fin{box-shadow:none;border-style:dashed;background:#FCFCFD}
+.bib.fin .nm{color:var(--ink2)}
+.bib.fin .num .cd{color:var(--mut)}
+.chain{font-size:13px;color:var(--ink2)}
+.chain .r{position:relative;padding:5px 0 5px 20px;display:flex;align-items:baseline;gap:9px}
+.chain .r::before{content:"";position:absolute;left:5px;top:0;height:100%;width:1.5px;background:var(--seg)}
+.chain .r:first-child::before{top:12px;height:calc(100% - 12px)}
+.chain .r:last-child::before{top:0;height:12px}
+.chain .r::after{content:"";position:absolute;left:1.75px;top:9px;width:8px;height:8px;border-radius:50%;background:#fff;border:1.5px solid var(--seg)}
+.chain .r.done{--seg:#CDD3DA}
+.chain .r.done::after{background:#9AA3AE;border-color:#9AA3AE}
+.chain .r.now{--seg:var(--red)}
+.chain .r.now::after{background:var(--red);border-color:var(--red);box-shadow:0 0 0 3.5px rgba(228,0,43,.12)}
+.chain .r.next{--seg:#E4E8EC}
+.chain .r.na{--seg:#EBEEF1}
+.chain .r.na::after{border-style:dashed;border-color:#C9CFD6}
+.chain .k{font-size:11px;font-weight:500;color:var(--mut);letter-spacing:.02em;flex:none}
+.chain .past,.chain .live,.chain .race,.chain .miss{font-size:13.5px;font-weight:600;letter-spacing:.01em}
+.chain .past,.chain .live,.chain .race{font-family:var(--f-num)}
+.chain .miss{font-family:var(--f-cjk);color:#B6BEC8}
+.chain .past{color:var(--mut)}
+.chain .live{color:var(--blue)}
+.chain .race{color:var(--ink)}
+.chain .r.done .race{color:#8B95A1}
+.chain .r.tdy .race{color:var(--red)}
+.chain .gap .k{color:#B6BEC8;font-weight:400}
+.chain .pb{font-family:var(--f-mono);font-size:9px;letter-spacing:.12em;color:#8A6D3B;
+  border:1px solid #EFD9B4;background:#FFFAF1;border-radius:3px;padding:1px 5px;margin-left:6px;font-weight:400;vertical-align:1px}
+.wa{width:20px;height:20px;vertical-align:-4px;margin-left:9px}
+.wt{font-size:11px;font-weight:600;color:#8A929C;letter-spacing:.02em;margin-left:5px;vertical-align:1px}
+
+/* ============ 脚注区（基线 = 已认可的 .fn，本轮只加不改） ============ */
+.fn{border-top:1px solid #EFF2F5;margin-top:2px;padding-top:9px;display:flex;align-items:baseline;gap:8px;font-size:11.5px;color:var(--mut);line-height:1.5}
+.fn b{font-family:var(--f-num);font-size:12.5px;font-weight:600;color:var(--ink2);letter-spacing:.01em}
+.fn em{font-style:normal;font-size:10px;color:#B4BCC6;margin-left:1px}
+.fn u{text-decoration:none;color:#CBD1D9;margin:0 1px}
+.fn .r{margin-left:auto;white-space:nowrap}
+.fn.pale{color:#B4BCC6;border-top-color:#F4F6F9}
+.fn.pale b{color:var(--mut);font-weight:600}
+/* 甲案新增：数字后的状态词 */
+.np{font-style:normal;font-size:10px;color:#B4BCC6;margin-left:4px}
+/* 乙案新增：一行一个项目（流式，不做列对齐） */
+.fns{border-top:1px solid #EFF2F5;margin-top:2px;padding-top:8px;display:grid;gap:2px;font-size:11.5px;color:var(--mut);line-height:1.55}
+.fns .l{display:flex;align-items:baseline;gap:8px}
+.fns .l::before{content:"";flex:none;width:3px;height:3px;border-radius:50%;background:#D6DBE1;position:relative;top:-3px;margin-right:2px}
+.fns b{font-family:var(--f-num);font-size:12.5px;font-weight:600;color:var(--ink2);letter-spacing:.01em}
+.fns em{font-style:normal;font-size:10px;color:#B4BCC6;margin-left:1px}
+.fns u{text-decoration:none;color:#CBD1D9;margin:0 1px}
+.fns .tip{font-size:11px;color:#B4BCC6}
+.fns.pale{color:#B4BCC6;border-top-color:#F4F6F9}
+/* 丙案新增：人数并进项目信息行 */
+.mt b{font-family:var(--f-num);font-size:12.5px;font-weight:600;color:var(--ink2);letter-spacing:.01em}
+.mt em{font-style:normal;font-size:10px;color:#B4BCC6;margin-left:1px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>把"全马多少人、半马多少钱"画清楚 —— 用厦门马拉松做样板</h1>
+  <p class="sub">你的原话：<b>"拿那个厦门马拉松作为一个案例，然后你把那个标签设计一下，重新优化一下，就是可以写清楚它全马有多少人的，然后规模还有费用。"</b><br>
+  卡面 CSS 全部逐字沿用你已经说"很漂亮了"的那一版（含三行日期同族同字号、层级只靠颜色）。这一张只动<b>最底下那行项目/规模/费用</b>，其余一个像素都不改。<br>
+  先说一件我查完才发现的事：<b>厦门在卡上显示"抽签未记录""全马报名费未公布"，不是官方没公布，是我们库里没录。</b>所以下面所有卡都按官方规程的真实值重画，并把"官方只给了总数、没给分项"这种状态单独画出来——不然形制再好看也是在骗人。</p>
+
+  <!-- ============ 01 ============ -->
+  <div class="blk">
+    <div class="blk-t"><span class="num">01</span>厦门这场官方到底公布了什么，库里又缺了什么<span class="hint">左栏 = 2027 厦门马拉松竞赛规程（官网 www.xmim.org，HTTP 实测 200 可达）；右栏 = data/races.json 现值</span></div>
+    <div class="frame">
+      <div class="two">
+        <div class="pad">
+          <h4>官方规程写明的（我逐条核过）</h4>
+          <ul>
+            <li>比赛日 <b>2027-01-10</b> 7:00，起点厦门国际会展中心</li>
+            <li>比赛项目：<b>只设马拉松</b>（42.195 公里）——没有半马、没有欢乐跑</li>
+            <li>总规模 <b>35000</b> 人；因为只有一个项目，所以<b>全马就是 3.5 万人</b></li>
+            <li>报名 <b>2026-09-23</b> 10:00 → <b>2026-10-14</b> 18:00</li>
+            <li>抽签结果 <b>2026-10-22</b> 10:00 公布；候补报名 10-23~10-25，候补结果 10-28，公布号码 12-10</li>
+            <li>报名费：国内选手（含港澳台）<b>200</b> 元/人；外籍选手 <b>80</b> 美元/人；永久号码选手与特邀选手免收</li>
+            <li>分区 <b>16</b> 区 <b>8</b> 枪：第 1-6 枪各 4500 人、第 7-8 枪各 4000 人</li>
+            <li>直通名额：XQ 直通 <b>10000</b>、厦门市民专属抽签 <b>1500</b>、女性 <b>500</b>、连续三届未中签 <b>500</b></li>
+          </ul>
+        </div>
+        <div class="pad">
+          <h4>库里这条记录现在有什么</h4>
+          <ul>
+            <li><code>raceDate</code> 2027-01-10 / <code>regStart</code> 2026-09-23 / <code>regEnd</code> 2026-10-14 ✓</li>
+            <li><code>events</code> ["全程马拉松"] ✓ ——所以"半马多少人"对厦门<b>不成立</b></li>
+            <li><code>category</code> platinum ✓、<code>scaleNote</code> "35000人" ✓</li>
+            <li class="no"><code>lotteryDate</code> 缺失 <span class="tg">该补</span> ——官方是 2026-10-22，卡上却写成"未记录"</li>
+            <li class="no"><code>feeFull</code> 缺失 <span class="tg">该补</span> ——官方是 200 元，卡上却写成"未公布"</li>
+            <li class="no"><code>feeNote</code> 缺失 <span class="tg">该补</span> ——外籍 80 美元、永久号与特邀免收</li>
+            <li><code>scaleFull</code>／<code>scaleHalf</code> 留空是对的：单项目赛事不需要分项，<b>不该拿总数冒充全马人数</b></li>
+          </ul>
+        </div>
+      </div>
+      <div class="note warn"><b>字段早就有，缺的是录入。</b><code>feeFull / feeHalf / feeNote / scaleFull / scaleHalf / lotteryDate</code> 在契约 v5、v6 就进了 <code>data/schema.json</code>（当前 v7），补录<b>不用升契约、不用改前端</b>，改一条 JSON 就完事。厦门这三项要不要我现在写进 <code>data/races.json</code>，等你点头——按你定的规矩，我不猜也不自作主张改数据。</div>
+      <div class="note"><b>顺带把家底交代清楚，免得形制白设计。</b>364 场里：<code>scaleNote</code> 52 场、<code>feeFull</code> 10 场、<code>feeHalf</code> 11 场、<code>feeNote</code> 4 场、<code>scaleFull</code> 2 场（鹿特丹、塞维利亚）、<code>scaleHalf</code> <b>0 场</b>；全马+半马分项人数<b>同时有值的场次 = 0</b>；规模和费用<b>全缺的 310 场</b>。也就是说：<b>"全马多少人、半马多少人"目前在官网上大多是没分项公布的</b>，标签必须能把「未分项 / 未公布 / 不设」三种情况画出区别，而不是摆一副两栏都齐的架子。</div>
+    </div>
+  </div>
+
+  <!-- ============ 02 甲 ============ -->
+  <div class="blk">
+    <div class="blk-t"><span class="num">02</span>甲案 · 数值前面挂项目名<span class="hint">仍是现在那一行脚注，改动最小；左永远是钱、右永远是规模</span></div>
+    <div class="frame">
+      <p class="cap">同一套形制跑三种真实状态：单项目数据齐（厦门）／双项目人数未分项（宁德，已完赛）／几乎全缺（天津，只到月）</p>
+      <div class="three">
+
+        <div>
+          <p class="cap">A-1 厦门 · 只办全马</p>
+          <div class="bib" style="--bandc:var(--blue)">
+            <div class="band"><span>NO. 04</span><span class="st">待开跑</span><span>2027·01·10 SUN</span></div>
+            <div class="card">
+              <div class="num"><span class="cd">18</span><span class="cl">天后开跑</span></div>
+              <div class="info">
+                <h3 class="nm">第25届厦门马拉松赛<img class="wa" src="badges/platinum.png" alt="世界田联白金标" title="世界田联 · 白金标 · PLATINUM · 2027"><span class="wt">白金标</span></h3>
+                <p class="mt"><span>福建 · 厦门</span><span class="dv">/</span><span>只办全马</span></p>
+                <div class="chain" style="margin-top:11px">
+                  <div class="r done"><span class="k">报名</span><span class="past">2026-09-23 → 10-14</span></div>
+                  <div class="r done"><span class="k">抽签</span><span class="past">2026-10-22</span></div>
+                  <div class="r next"><span class="k">比赛</span><span class="race">2027-01-10</span></div>
+                </div>
+                <div class="fn"><span>全马 <b>200</b><em>元</em><u>·</u>外籍 <b>80</b><em>美元</em></span><span class="r">全马 <b>3.5 万</b><em>人</em></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <p class="cap">A-2 宁德 · 双项目未分项</p>
+          <div class="bib fin" style="--bandc:#B9C0C8">
+            <div class="band" style="color:#3B424C"><span>NO. 33</span><span class="st">已完赛</span><span>2026·12·12 SAT</span></div>
+            <div class="card">
+              <div class="num"><span class="cd">11</span><span class="cl">天前完赛</span></div>
+              <div class="info">
+                <h3 class="nm">宁德马拉松</h3>
+                <p class="mt"><span>福建 · 宁德</span><span class="dv">/</span><span>设全马 · 半马</span></p>
+                <div class="chain" style="margin-top:11px">
+                  <div class="r done"><span class="k">报名</span><span class="past">2026-09-30 → 11-20</span></div>
+                  <div class="r na"><span class="k">抽签</span><span class="miss">不抽签</span></div>
+                  <div class="r done"><span class="k">比赛</span><span class="race">2026-12-12</span></div>
+                </div>
+                <div class="fn"><span>全马 <b>168</b><em>元</em><u>·</u>半马 <b>139</b><em>元</em></span><span class="r">合计 <b>1.2 万</b><em>人</em><i class="np">未分项</i></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <p class="cap">A-3 天津 · 什么都没公布</p>
+          <div class="bib" style="--bandc:var(--slate)">
+            <div class="band"><span>NO. 12</span><span class="st">待报名</span><span>2027·10 日期待定</span></div>
+            <div class="card">
+              <div class="num"><span class="cd">10<i>月</i></span><span class="cl">OCT · 2027</span></div>
+              <div class="info">
+                <h3 class="nm">天津马拉松<span class="wt">中国田协 A 类</span></h3>
+                <p class="mt"><span>天津</span><span class="dv">/</span><span>设全马 · 半马</span></p>
+                <div class="chain" style="margin-top:11px">
+                  <div class="r na gap"><span class="k">报名 · 抽签</span><span class="miss">未记录</span></div>
+                  <div class="r next"><span class="k">比赛</span><span class="race">2027-10<span class="pb">待公布</span></span></div>
+                </div>
+                <div class="fn pale"><span>规模与报名费均未公布</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="note"><b>甲案怎么读：</b>每个数字前都挂项目名，谁都不会被当成"总数"。「未分项」这个小尾巴只在官方真的没分项时出现，宁缺毋滥。<b>空态整行退成淡灰、只留一句话</b>，不摆 <code>— · —</code> 的空格子。<br><b>代价：</b>钱和规模挤在同一行，若一场赛同时有「全马费 / 半马费 / 接力费 / 规模」四项就会撑爆，得砍到详情页；而且右半区在线上真实卡宽下会被推得很远——<b>见 05 节</b>。</div>
+    </div>
+  </div>
+
+  <!-- ============ 03 乙 ============ -->
+  <div class="blk">
+    <div class="blk-t"><span class="num">03</span>乙案 · 一行一个项目<span class="hint">最贴合你说的"写清楚全马多少人有几块钱"，代价是卡会变高</span></div>
+    <div class="frame">
+      <p class="cap">项目各占一行，行内只写下这个项目的人数与费用；官方只给总数时补一行淡字</p>
+      <div class="three">
+
+        <div>
+          <p class="cap">B-1 厦门 · 一行就够</p>
+          <div class="bib" style="--bandc:var(--blue)">
+            <div class="band"><span>NO. 04</span><span class="st">待开跑</span><span>2027·01·10 SUN</span></div>
+            <div class="card">
+              <div class="num"><span class="cd">18</span><span class="cl">天后开跑</span></div>
+              <div class="info">
+                <h3 class="nm">第25届厦门马拉松赛<img class="wa" src="badges/platinum.png" alt="世界田联白金标" title="世界田联 · 白金标 · PLATINUM · 2027"><span class="wt">白金标</span></h3>
+                <p class="mt"><span>福建 · 厦门</span><span class="dv">/</span><span>只办全马</span></p>
+                <div class="chain" style="margin-top:11px">
+                  <div class="r done"><span class="k">报名</span><span class="past">2026-09-23 → 10-14</span></div>
+                  <div class="r done"><span class="k">抽签</span><span class="past">2026-10-22</span></div>
+                  <div class="r next"><span class="k">比赛</span><span class="race">2027-01-10</span></div>
+                </div>
+                <div class="fns">
+                  <div class="l">全马 · <b>3.5 万</b><em>人</em><u>·</u><b>200</b><em>元</em></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <p class="cap">B-2 宁德 · 三行（含合计）</p>
+          <div class="bib fin" style="--bandc:#B9C0C8">
+            <div class="band" style="color:#3B424C"><span>NO. 33</span><span class="st">已完赛</span><span>2026·12·12 SAT</span></div>
+            <div class="card">
+              <div class="num"><span class="cd">11</span><span class="cl">天前完赛</span></div>
+              <div class="info">
+                <h3 class="nm">宁德马拉松</h3>
+                <p class="mt"><span>福建 · 宁德</span><span class="dv">/</span><span>设全马 · 半马</span></p>
+                <div class="chain" style="margin-top:11px">
+                  <div class="r done"><span class="k">报名</span><span class="past">2026-09-30 → 11-20</span></div>
+                  <div class="r na"><span class="k">抽签</span><span class="miss">不抽签</span></div>
+                  <div class="r done"><span class="k">比赛</span><span class="race">2026-12-12</span></div>
+                </div>
+                <div class="fns">
+                  <div class="l">全马 · <b>168</b><em>元</em><u>·</u>人数未分项</div>
+                  <div class="l">半马 · <b>139</b><em>元</em><u>·</u>人数未分项</div>
+                  <div class="l"><span class="tip">合计规模 <b>1.2 万</b><em>人</em>（官方未分项）</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <p class="cap">B-3 天津 · 塌回一行</p>
+          <div class="bib" style="--bandc:var(--slate)">
+            <div class="band"><span>NO. 12</span><span class="st">待报名</span><span>2027·10 日期待定</span></div>
+            <div class="card">
+              <div class="num"><span class="cd">10<i>月</i></span><span class="cl">OCT · 2027</span></div>
+              <div class="info">
+                <h3 class="nm">天津马拉松<span class="wt">中国田协 A 类</span></h3>
+                <p class="mt"><span>天津</span><span class="dv">/</span><span>设全马 · 半马</span></p>
+                <div class="chain" style="margin-top:11px">
+                  <div class="r na gap"><span class="k">报名 · 抽签</span><span class="miss">未记录</span></div>
+                  <div class="r next"><span class="k">比赛</span><span class="race">2027-10<span class="pb">待公布</span></span></div>
+                </div>
+                <div class="fns pale">
+                  <div class="l">规模与报名费均未公布</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="note"><b>乙案怎么读：</b>三个小圆点把项目分成"几件事"，读的时候眼睛不用左右跳。它不列对齐、不给列宽，所以不是表格——只是把一句话拆成两三句。<b>代价最大：</b>双项目未分项的赛要占三行，实测卡高从 234px 涨到 279px（+45px），346 张卡列表页的节奏会变；而且<b>行越多越容易让人误以为这行信息重要</b>，这跟你上次说的"钱和规模不是最重要的"有冲突。</div>
+    </div>
+  </div>
+
+  <!-- ============ 04 丙 ============ -->
+  <div class="blk">
+    <div class="blk-t"><span class="num">04</span>丙案 · 人数并进项目行，钱单独一行<span class="hint">人数属于"这场赛是什么"，费用属于"要不要报"，分开放</span></div>
+    <div class="frame">
+      <p class="cap">项目行（名称下面那行）从「设全马 · 半马」升级成「全马 3.5万人」；脚注只留费用</p>
+      <div class="three">
+
+        <div>
+          <p class="cap">C-1 厦门 · 人数进项目行</p>
+          <div class="bib" style="--bandc:var(--blue)">
+            <div class="band"><span>NO. 04</span><span class="st">待开跑</span><span>2027·01·10 SUN</span></div>
+            <div class="card">
+              <div class="num"><span class="cd">18</span><span class="cl">天后开跑</span></div>
+              <div class="info">
+                <h3 class="nm">第25届厦门马拉松赛<img class="wa" src="badges/platinum.png" alt="世界田联白金标" title="世界田联 · 白金标 · PLATINUM · 2027"><span class="wt">白金标</span></h3>
+                <p class="mt"><span>福建 · 厦门</span><span class="dv">/</span><span>全马 <b>3.5 万</b><em>人</em></span></p>
+                <div class="chain" style="margin-top:11px">
+                  <div class="r done"><span class="k">报名</span><span class="past">2026-09-23 → 10-14</span></div>
+                  <div class="r done"><span class="k">抽签</span><span class="past">2026-10-22</span></div>
+                  <div class="r next"><span class="k">比赛</span><span class="race">2027-01-10</span></div>
+                </div>
+                <div class="fn"><span>国内 <b>200</b><em>元</em><u>·</u>外籍 <b>80</b><em>美元</em><u>·</u>永久号免收</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <p class="cap">C-2 宁德 · 双项目挂合计</p>
+          <div class="bib fin" style="--bandc:#B9C0C8">
+            <div class="band" style="color:#3B424C"><span>NO. 33</span><span class="st">已完赛</span><span>2026·12·12 SAT</span></div>
+            <div class="card">
+              <div class="num"><span class="cd">11</span><span class="cl">天前完赛</span></div>
+              <div class="info">
+                <h3 class="nm">宁德马拉松</h3>
+                <p class="mt"><span>福建 · 宁德</span><span class="dv">/</span><span>全马 · 半马 合计 <b>1.2 万</b><em>人</em></span><span class="np">未分项</span></p>
+                <div class="chain" style="margin-top:11px">
+                  <div class="r done"><span class="k">报名</span><span class="past">2026-09-30 → 11-20</span></div>
+                  <div class="r na"><span class="k">抽签</span><span class="miss">不抽签</span></div>
+                  <div class="r done"><span class="k">比赛</span><span class="race">2026-12-12</span></div>
+                </div>
+                <div class="fn"><span>全马 <b>168</b><em>元</em><u>·</u>半马 <b>139</b><em>元</em></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <p class="cap">C-3 天津 · 两处都缺就一句</p>
+          <div class="bib" style="--bandc:var(--slate)">
+            <div class="band"><span>NO. 12</span><span class="st">待报名</span><span>2027·10 日期待定</span></div>
+            <div class="card">
+              <div class="num"><span class="cd">10<i>月</i></span><span class="cl">OCT · 2027</span></div>
+              <div class="info">
+                <h3 class="nm">天津马拉松<span class="wt">中国田协 A 类</span></h3>
+                <p class="mt"><span>天津</span><span class="dv">/</span><span>设全马 · 半马</span></p>
+                <div class="chain" style="margin-top:11px">
+                  <div class="r na gap"><span class="k">报名 · 抽签</span><span class="miss">未记录</span></div>
+                  <div class="r next"><span class="k">比赛</span><span class="race">2027-10<span class="pb">待公布</span></span></div>
+                </div>
+                <div class="fn pale"><span>规模与报名费均未公布</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="note"><b>丙案怎么读：</b>卡面高度最省（跟已认可的那版几乎一样），钱那一行还能多塞两档（永久号免收这种规则放得下）。缺点：项目行原本只是"哪儿/办什么"，现在夹了数字，宁德那张已经排到 4 段，窄屏容易折行；而且它把"人数"这件事分成了两种位置（单项目挂项目上、双项目挂合计），一致性不如甲。</div>
+    </div>
+  </div>
+
+  <!-- ============ 05 ============ -->
+  <div class="blk">
+    <div class="blk-t"><span class="num">05</span>放到线上真实宽度再看一遍<span class="hint">线上列表是单列全宽（Tracker.tsx:139 max-w-6xl + space-y-3，卡宽约 1120px），上面三栏只是比对用</span></div>
+    <div class="frame real">
+      <p class="cap">同一场厦门，三种脚注形制按真实卡宽渲染——差距在这里才看得出来</p>
+
+      <div style="margin:0 0 18px">
+        <p class="cap">甲 · 左钱右规模（实测空档 777px）</p>
+        <div class="bib" style="--bandc:var(--blue)">
+          <div class="band"><span>NO. 04</span><span class="st">待开跑</span><span>2027·01·10 SUN</span></div>
+          <div class="card">
+            <div class="num"><span class="cd">18</span><span class="cl">天后开跑</span></div>
+            <div class="info">
+              <h3 class="nm">第25届厦门马拉松赛<img class="wa" src="badges/platinum.png" alt="世界田联白金标" title="世界田联 · 白金标 · PLATINUM · 2027"><span class="wt">白金标</span></h3>
+              <p class="mt"><span>福建 · 厦门</span><span class="dv">/</span><span>只办全马</span></p>
+              <div class="chain" style="margin-top:11px">
+                <div class="r done"><span class="k">报名</span><span class="past">2026-09-23 → 10-14</span></div>
+                <div class="r done"><span class="k">抽签</span><span class="past">2026-10-22</span></div>
+                <div class="r next"><span class="k">比赛</span><span class="race">2027-01-10</span></div>
+              </div>
+              <div class="fn"><span>全马 <b>200</b><em>元</em><u>·</u>外籍 <b>80</b><em>美元</em></span><span class="r">全马 <b>3.5 万</b><em>人</em></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin:0 0 18px">
+        <p class="cap">乙 · 每项目一行（线上每行只占左边一小截，右边全空）</p>
+        <div class="bib" style="--bandc:var(--blue)">
+          <div class="band"><span>NO. 04</span><span class="st">待开跑</span><span>2027·01·10 SUN</span></div>
+          <div class="card">
+            <div class="num"><span class="cd">18</span><span class="cl">天后开跑</span></div>
+            <div class="info">
+              <h3 class="nm">第25届厦门马拉松赛<img class="wa" src="badges/platinum.png" alt="世界田联白金标" title="世界田联 · 白金标 · PLATINUM · 2027"><span class="wt">白金标</span></h3>
+              <p class="mt"><span>福建 · 厦门</span><span class="dv">/</span><span>只办全马</span></p>
+              <div class="chain" style="margin-top:11px">
+                <div class="r done"><span class="k">报名</span><span class="past">2026-09-23 → 10-14</span></div>
+                <div class="r done"><span class="k">抽签</span><span class="past">2026-10-22</span></div>
+                <div class="r next"><span class="k">比赛</span><span class="race">2027-01-10</span></div>
+              </div>
+              <div class="fns">
+                <div class="l">全马 · <b>3.5 万</b><em>人</em><u>·</u><b>200</b><em>元</em></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <p class="cap">丙 · 连排一句（线上读起来最顺，也最不像表）</p>
+        <div class="bib" style="--bandc:var(--blue)">
+          <div class="band"><span>NO. 04</span><span class="st">待开跑</span><span>2027·01·10 SUN</span></div>
+          <div class="card">
+            <div class="num"><span class="cd">18</span><span class="cl">天后开跑</span></div>
+            <div class="info">
+              <h3 class="nm">第25届厦门马拉松赛<img class="wa" src="badges/platinum.png" alt="世界田联白金标" title="世界田联 · 白金标 · PLATINUM · 2027"><span class="wt">白金标</span></h3>
+              <p class="mt"><span>福建 · 厦门</span><span class="dv">/</span><span>全马 <b>3.5 万</b><em>人</em></span></p>
+              <div class="chain" style="margin-top:11px">
+                <div class="r done"><span class="k">报名</span><span class="past">2026-09-23 → 10-14</span></div>
+                <div class="r done"><span class="k">抽签</span><span class="past">2026-10-22</span></div>
+                <div class="r next"><span class="k">比赛</span><span class="race">2027-01-10</span></div>
+              </div>
+              <div class="fn"><span>国内 <b>200</b><em>元</em><u>·</u>外籍 <b>80</b><em>美元</em><u>·</u>永久号免收</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="note warn"><b>这一节才是结论的来源。</b>甲案那个 <code>margin-left:auto</code> 在 555px 的比对格里看不出问题，放到 1120px 的真实卡上，"规模 3.5万人"会被推到最右边，跟左边那串价格之间空出 777px（实测：费用那串到 140px 就结束，规模那串从 917px 才开始）——<b>这恰恰就是你两次退回的"没有表格线的表格"</b>。乙案同样：三行都只占左边一百多像素，右边大片空白，越看越像字段清单。<b>丙案把数字连排成一句话，宽度怎么变都成立</b>。所以选型不能只看比对格里的样子，得按真实卡宽定。</div>
+    </div>
+  </div>
+
+  <!-- ============ 06 ============ -->
+  <div class="blk">
+    <div class="blk-t"><span class="num">06</span>三种"缺"必须长得不一样<span class="hint">这是这一轮真正要定的规矩，比选哪套形制更重要</span></div>
+    <div class="frame">
+      <div class="three">
+        <div class="pad">
+          <h4>未分项</h4>
+          <ul>
+            <li>官方公布了总规模，没公布各项目人数</li>
+            <li>库里形态：<code>scaleNote</code> 有值、<code>scaleFull/scaleHalf</code> 空（52 场都是这样）</li>
+            <li>写法：<b>合计 1.2 万人</b> + 灰字小尾巴「未分项」</li>
+            <li>数字照常显示，只是诚实说明它不等于全马人数</li>
+          </ul>
+        </div>
+        <div class="pad">
+          <h4>未公布</h4>
+          <ul>
+            <li>规程还没出，什么都没有（310 场）</li>
+            <li>库里形态：<code>scaleNote / feeFull / feeHalf / feeNote</code> 全空</li>
+            <li>写法：整行淡灰一句「规模与报名费均未公布」</li>
+            <li>不摆空格子、不写 <code>—</code>、不给黄色待公布标签（脚注区不做提醒）</li>
+          </ul>
+        </div>
+        <div class="pad">
+          <h4>不设</h4>
+          <ul>
+            <li>官方明确没有这个项目／环节</li>
+            <li>例：厦门<b>只办全马</b>、宁德<b>先报先得不抽签</b></li>
+            <li>写法：项目行写「只办全马」，<b>不出现半马占位</b>；抽签行用淡字「不抽签」</li>
+            <li>跟"未记录"区别开——没记录是我们的锅，不设置是赛事的事实</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">现状是这三件事在卡上全被写成同一句「未记录／未公布」，所以你把"官方没分项"和"我没查到"混在了一起看。<b>这一轮我建议先定措辞规矩，再选甲/乙/丙</b>——三套用词都一样，只是把数字摆在不同位置。</div>
+    </div>
+  </div>
+
+  <!-- ============ 07 ============ -->
+  <div class="blk">
+    <div class="blk-t"><span class="num">07</span>落地代价 + 两件等你点头的事<span class="hint">都不动 src/ 正式代码，等你选定再改</span></div>
+    <div class="frame">
+      <div class="two">
+        <div class="pad">
+          <h4>三套的改动量</h4>
+          <ul>
+            <li><b>甲</b>：只改脚注拼装，1 处；但必须先废掉 <code>.fn .r</code> 的右对齐，否则真实卡宽下就是张隐形表</li>
+            <li><b>乙</b>：脚注从 1 行变 1~3 行；窄格里最清楚，<b>全宽卡里最空</b>——我建议它只用在详情页</li>
+            <li><b>丙</b>：项目行与脚注两处都改，卡高与认可版持平；分项人数目前全库只有 2 场有值，<b>内容还得靠补录撑</b></li>
+            <li class="no">附带一个脏数据问题：<code>feeFull</code> 现在混着 <code>168元</code> / <code>180元/人</code> / <code>€155</code> / <code>82.10 €</code> / <code>150 USD</code> 五种写法，要显示成"数字 + 小字单位"必须先归一化（上面乙/丙的数我是手工整理过的）</li>
+            <li class="no">丙案的 C-2（宁德）在 413px 的比对格里项目行已经折成两行（实测 2 行）；真实卡宽没问题，但手机窄屏要单独看一次</li>
+          </ul>
+        </div>
+        <div class="pad">
+          <h4>等你点头</h4>
+          <ul>
+            <li>① 厦门三条补录：<code>lotteryDate 2026-10-22</code>、<code>feeFull 200元</code>、<code>feeNote 外籍80美元·永久号与特邀免收</code> ——写不写进 <code>data/races.json</code>？（只动这一条记录，字段已存在，不用升契约）</li>
+            <li>② 分项人数（全马 X 人 / 半马 Y 人）全库 0 场有值，<b>只能逐场读官方规程才有</b>。要不要我挑 2027 上半年 10~15 场热门赛先补一批？我补的话一律走官网核实、查不到就留空，不按往年经验猜。</li>
+            <li>我的倾向：<b>形制选丙（单行连排、不留右区），措辞用甲（每个数字挂项目名）</b>，配合第 06 节那三种"缺"的写法。理由就是 05 节那一屏——真实宽度下只有连排不空。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

@@ -52,4 +52,15 @@ describe("collectSiteTargets 官网实测清单", () => {
     };
     expect(collectSiteTargets([race], today, new Set(), ["nyrr.org"])).toEqual([]);
   });
+
+  // v7：名录里 245 场只公布到月。赛期当月还没过完就不能停测，整月过完才停。
+  it("只公布到月的赛事：当月仍实测官网，整月过完才跳过", () => {
+    const races: Race[] = [
+      { ...base, id: "this-month", raceDate: undefined, raceMonth: "2026-12", officialSite: "https://dec.example.org" },
+      { ...base, id: "last-month", raceDate: undefined, raceMonth: "2026-11", officialSite: "https://nov.example.org" },
+      { ...base, id: "next-year", raceDate: undefined, raceMonth: "2027-03", officialSite: "https://mar.example.org" },
+    ];
+    expect(collectSiteTargets(races, today, new Set(), []).map(t => t.url))
+      .toEqual(["https://dec.example.org", "https://mar.example.org"]);
+  });
 });

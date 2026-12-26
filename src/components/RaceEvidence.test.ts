@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import RaceEvidence from "./RaceEvidence";
 import RaceCard from "./RaceCard";
 import type { Race, RegistrationChannel } from "@/types/race";
-vi.mock("../../data/pending-reviews.json", () => ({ default: [{ raceId: "demo", from: "2026-11-01" }] }));
+vi.mock("../../data/pending-reviews.json", () => ({ default: [{ raceId: "demo", from: "2026-11-01" }, { raceId: "month", from: "2027-03" }] }));
 const now = new Date("2026-10-16T04:00:00Z");
 const race: Race = { id: "demo", name: "测试赛事", country: "中国", raceDate: "2026-11-01", regStatus: "open", events: ["全程马拉松"], category: "unknown", updatedAt: now.toISOString() };
 it("无来源时点名缺哪项，不把官网称作直接报名链接", () => {
@@ -104,6 +104,14 @@ describe("当前官网在来源面板与详情链接区的展示", () => {
   });
 });
 
+// 契约 v7：名录场次只公布到月，入队候选是「把月份落成具体比赛日」，from 记的是月份而不是日期。
+it("赛期只到月：月份→具体日的候选提示待复核，且不说成改期", () => {
+  const item: Race = { ...race, id: "month", raceDate: undefined, raceMonth: "2027-03" };
+  const html = renderToStaticMarkup(createElement(RaceEvidence, { race: item, now }));
+  expect(html).toContain("具体比赛日");
+  expect(html).not.toContain("有赛期变更线索待复核");
+});
+
 // 2026-11-02 定：面板里有已核验通道公告时，报名/信息类来源与赛事网站一并收起，赛期与认证保留。
 describe("通道公告优先：一台卡片只留一个核验网址", () => {
   const stamp = { observedAt: now.toISOString(), verifiedAt: now.toISOString() };
@@ -140,9 +148,9 @@ describe("通道公告优先：一台卡片只留一个核验网址", () => {
 describe("卡片事实行与报名窗口的 v18 口径", () => {
   it("规模与报名费固定卡面展示", () => {
     const html = renderToStaticMarkup(createElement(RaceCard, { race: { ...race, scaleNote: "12000人", feeFull: "168元", feeHalf: "139元", location: "福建省宁德市" }, now }));
-    expect(html).toContain("12000人");
-    expect(html).toContain("168元");
-    expect(html).toContain("赛事规模");
+    expect(html).toContain("<b>1.2 万</b><em>人</em>");
+    expect(html).toContain("<b>168</b><em>元</em>");
+    expect(html).toContain('class="live"');
     expect(html).toContain("报名费");
     expect(html).toContain("全程马拉松");
     expect(html).toContain("记录更新");

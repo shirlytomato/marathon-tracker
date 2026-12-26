@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Race } from "@/types/race";
-import { eventFeeLine, formatFee, formatScale, historicSitesView, locationLine, lotteryRow, officialSiteVerifiedDate, registrationRow, requirementsText } from "./presentation";
+import { eventFeeLine, factBits, formatFee, formatScale, historicSitesView, locationLine, lotteryRow, officialSiteVerifiedDate, registrationRow, requirementsText } from "./presentation";
 
 const now = new Date("2026-12-13T08:00:00+08:00");
 const base: Race = {
@@ -204,5 +204,57 @@ describe("详情折叠补充文案", () => {
     expect(eventFeeLine({ ...base, events: ["全程马拉松", "半程马拉松"], feeFull: "200 元" })).toBe("全程马拉松 / 半程马拉松 · 全马 200 元");
     expect(eventFeeLine({ ...base, events: ["全程马拉松", "10公里"], feeFull: "USD 150", feeNote: "10km USD 100" })).toBe("全程马拉松 / 10公里 · 全马 USD 150 · 10km USD 100");
     expect(eventFeeLine({ ...base, events: ["10公里"], feeNote: "50 元" })).toBe("10公里 · 50 元");
+  });
+});
+
+describe("factBits 脚注的数值与单位", () => {
+  it("全马半马都有分项就分开列，不标未分项", () => {
+    const race = { ...base, events: ["全程马拉松", "半程马拉松"], scaleFull: "3万人", scaleHalf: "1万人" };
+    expect(factBits(race, "scale")).toEqual({ chunks: [{ name: "全马", num: "3 万", unit: "人" }, { name: "半马", num: "1 万", unit: "人" }], combined: false });
+  });
+
+  it("只公布了全马就只写全马", () => {
+    const race = { ...base, events: ["全程马拉松", "半程马拉松"], scaleFull: "3万人" };
+    expect(factBits(race, "scale").chunks).toEqual([{ name: "全马", num: "3 万", unit: "人" }]);
+  });
+
+  it("单项目 + 只有备注：备注挂上项目名，且 chunks 仍是数组", () => {
+    const race = { ...base, events: ["全程马拉松"], scaleNote: "12000人" };
+    expect(factBits(race, "scale")).toEqual({ chunks: [{ num: "1.2 万", unit: "人", name: "全马" }], combined: false });
+  });
+
+  it("纯数字规模折成万，避免出现五位数巨号", () => {
+    const race = { ...base, scaleFull: "35000" };
+    expect(factBits(race, "scale").chunks).toEqual([{ name: "全马", num: "3.5 万", unit: "人" }]);
+  });
+
+  it("只有合计备注时给一段并标未分项", () => {
+    const race = { ...base, events: ["全程马拉松", "半程马拉松"], scaleNote: "总规模1.2万人" };
+    expect(factBits(race, "scale")).toEqual({ chunks: [{ num: "1.2 万", unit: "人" }], combined: true });
+  });
+
+  it("费用认货币符号与写法", () => {
+    expect(factBits({ ...base, feeFull: "€155" }, "fee").chunks).toEqual([{ name: "全马", num: "155", unit: "欧元" }]);
+    expect(factBits({ ...base, feeFull: "82.10 €" }, "fee").chunks).toEqual([{ name: "全马", num: "82.10", unit: "欧元" }]);
+    expect(factBits({ ...base, feeFull: "150 USD" }, "fee").chunks).toEqual([{ name: "全马", num: "150", unit: "美元" }]);
+    expect(factBits({ ...base, feeFull: "180元/人" }, "fee").chunks).toEqual([{ name: "全马", num: "180", unit: "元" }]);
+  });
+
+  it("备注里有几档费用就拆几段，原文字保留", () => {
+    const race = { ...base, feeNote: "国内200元，外籍80美元，永久号免收" };
+    expect(factBits(race, "fee").chunks).toEqual([
+      { text: "国内", num: "200", unit: "元" },
+      { text: "外籍", num: "80", unit: "美元" },
+      { text: "永久号免收" },
+    ]);
+  });
+
+  it("拆不出数字的备注整段当文字，不编数字", () => {
+    expect(factBits({ ...base, feeNote: "以官网规程为准" }, "fee").chunks).toEqual([{ text: "以官网规程为准" }]);
+  });
+
+  it("全缺给空数组，卡面自己退成一行的待补", () => {
+    expect(factBits(base, "scale")).toEqual({ chunks: [], combined: false });
+    expect(factBits(base, "fee")).toEqual({ chunks: [], combined: false });
   });
 });

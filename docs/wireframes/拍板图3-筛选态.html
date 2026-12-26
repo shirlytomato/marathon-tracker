@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>图3 · 点击筛选态（Q3）</title>
+<link rel="stylesheet" href="拍板小样-base.css">
+</head>
+<body>
+<div class="sheet">
+  <p class="top-title">图 3 · 点了一张状态卡之后，页面该说什么（Q3）</p>
+  <p class="top-sub">真数：海外 tab 报名中 2 场（迪拜、塞维利亚），抽签中 0 场。<b>筛选栏已经有"已选条件"标签行和"重置筛选"按钮</b>（<code>FilterBar.tsx:87-92</code>），所以这张图不是问"要不要做筛选态"，而是问<b>三件还没定的小事</b>：状态卡选中后要不要同时出现在标签行里、点 0 场卡给什么、窄屏折叠时用户看不看得见自己筛过。<br>
+卡面「规模 / 报名费」已按<b>图 4 的 B 口径（一句话，不成表）</b>重排。</p>
+
+  <div class="two">
+    <!-- A 桌面现状 -->
+    <div class="side">
+      <div class="side-title">A · 桌面：现状已经有的<span class="tag tag-cur">线上就是这样</span></div>
+      <div class="side-sub">绿卡描边加 ring（<code>StatsBar.tsx:33</code>）→ 标签行出现「状态：报名中 ×」→ 结果行从「未结束」变成同一句。<b>三处提示都在</b>，只是彼此隔了一屏。</div>
+      <div class="screen">
+        <div class="stats n2">
+          <div class="stat open sel-open"><span class="n">2</span><span class="l">场报名中</span></div>
+          <div class="stat draw zero"><span class="n">0</span><span class="l">场抽签中</span></div>
+        </div>
+        <div class="fcard" style="margin-top:12px">
+          <div class="frow">
+            <span class="fsearch"><span class="mag">⌕</span><input placeholder="搜索赛事、城市、国家…"></span>
+            <button class="fbtn">↺ 重置筛选</button>
+          </div>
+          <div class="fgrid">
+            <select class="fsel"><option>全部地区</option></select>
+            <select class="fsel"><option>报名中</option></select>
+            <select class="fsel"><option>全部项目</option></select>
+            <select class="fsel"><option>全部级别</option></select>
+            <select class="fsel"><option>全部月份</option></select>
+          </div>
+          <div class="fchips"><button class="fchip hot">状态：报名中 <span class="x">×</span></button></div>
+        </div>
+        <p class="result">找到 2 场赛事 · 海外 · 未结束</p>
+        <div class="stack-cards">
+          <div class="card">
+            <div class="badges"><span class="sb sb-open">报名中</span><span class="lv lv-platinum"><span class="org">世界田联 ·</span>白金标</span></div>
+            <p class="name">迪拜马拉松</p>
+            <p class="loc">◉ 阿联酋 · 迪拜</p>
+            <div class="rows">
+              <div class="row"><span class="k">报名</span><span class="v-open">至 2027-01-16（招满即止）</span></div>
+              <div class="row"><span class="k">比赛</span><span class="v-race">2027-01-17</span></div>
+            </div>
+            <p class="fsent"><em>报名费</em><b>全马 150 USD</b><span class="ms">（半马未单列）</span><span class="sep">·</span><em>规模</em><span class="ms">待官方公布</span></p>
+          </div>
+          <div class="card">
+            <div class="badges"><span class="sb sb-open">报名中</span><span class="lv lv-platinum"><span class="org">世界田联 ·</span>白金标</span></div>
+            <p class="name">塞维利亚马拉松</p>
+            <p class="loc">◉ 西班牙 · 塞维利亚</p>
+            <div class="rows">
+              <div class="row"><span class="k">报名</span><span class="v-open">2026-04-09 → 2027-02-15</span></div>
+              <div class="row"><span class="k">比赛</span><span class="v-race">2027-02-21</span></div>
+            </div>
+            <p class="fsent"><em>全马</em><b>20,000 人</b><span class="sep">·</span><b>82.10 €</b></p>
+          </div>
+        </div>
+      </div>
+      <div class="note">绿卡选中 = 状态筛选，标签行也写"状态：报名中"，<b>同一个条件在两处各说一遍</b>。不算错，但窄屏（看 B）会出现"上面绿卡亮着、下面标签被折叠藏住"的错位。</div>
+    </div>
+
+    <!-- B 窄屏 -->
+    <div class="side">
+      <div class="side-title">B · 窄屏：筛选栏默认收起<span class="tag tag-cur">线上就是这样</span></div>
+      <div class="side-sub">5 个下拉被 <code>hidden</code> 收进「筛选 (1)」按钮里，<b>但标签行和重置按钮仍然露在外面</b>——这一条我认为是对的，别改。</div>
+      <div class="narrow-wrap" style="padding-top:14px">
+        <div class="narrow">
+          <div class="stats n2">
+            <div class="stat open sel-open"><span class="n">2</span><span class="l">场报名中</span></div>
+            <div class="stat draw zero"><span class="n">0</span><span class="l">场抽签中</span></div>
+          </div>
+          <div class="fcard" style="margin-top:12px">
+            <div class="frow">
+              <span class="fsearch"><span class="mag">⌕</span><input placeholder="搜索赛事、城市、国家…"></span>
+              <button class="fbtn">⚙ 筛选 (1)</button>
+              <button class="fbtn">↺</button>
+            </div>
+            <div class="fchips"><button class="fchip hot">状态：报名中 <span class="x">×</span></button></div>
+          </div>
+          <p class="result">找到 2 场赛事 · 海外 · 未结束</p>
+          <div class="stack-cards">
+            <div class="card">
+              <div class="badges"><span class="sb sb-open">报名中</span><span class="lv lv-platinum"><span class="org">世界田联 ·</span>白金标</span></div>
+              <p class="name">迪拜马拉松</p>
+              <p class="loc">◉ 阿联酋 · 迪拜</p>
+              <div class="rows">
+                <div class="row"><span class="k">报名</span><span class="v-open">至 2027-01-16</span></div>
+                <div class="row"><span class="k">比赛</span><span class="v-race">2027-01-17</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note">窄屏两个小毛病：① 搜索框被两个按钮挤到很窄，placeholder 只剩"搜索赛事、城…"；②「筛选 (1)」的数字和标签行重复计数。建议把重置按钮收进标签行末尾（"清除全部"），把宽度还给搜索框。</div>
+    </div>
+  </div>
+
+  <!-- ============ C 三个待拍板 ============ -->
+  <div class="side" style="margin-top:18px">
+    <div class="side-title">C · 三件要你点头的事，都只改文案或一行条件<span class="tag tag-rec">推荐见每格</span></div>
+    <div class="screen">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start">
+        <div>
+          <p class="cap" style="padding:0 0 6px">C-1 · 点 0 场的卡（国内 tab 今天报名中=0）</p>
+          <div class="stats n3">
+            <div class="stat today"><span class="n">9</span><span class="l">场今日开跑</span></div>
+            <div class="stat open dim"><span class="n">0</span><span class="l">场报名中</span></div>
+            <div class="stat draw dim"><span class="n">0</span><span class="l">场抽签中</span></div>
+          </div>
+          <div class="note" style="margin:10px 0 0"><b>推荐：</b>0 场整卡 <code>opacity-50</code> 且<b>不可点</b>（现在能点、点了空列表）。鼠标悬停给一句"今天这个分区没有报名中的赛事"。</div>
+        </div>
+        <div>
+          <p class="cap" style="padding:0 0 6px">C-2 · 筛完真的没有结果时</p>
+          <div class="empty">
+            <b>这个组合下没有赛事</b>
+            海外 · 报名中 · 2027 年 3 月<br>
+            <span style="color:#c2410c;font-weight:600">清除月份筛选</span> 后还有 2 场
+            <div class="fchips" style="justify-content:center">
+              <button class="fchip">月份：2027-03 <span class="x">×</span></button>
+              <button class="fchip ghost">清除全部</button>
+            </div>
+          </div>
+          <div class="note" style="margin:10px 0 0"><b>推荐：</b>空态不只说"没有"，还要指出<b>是哪一条筛选造成的</b>并给一键退回——这是站内唯一会出现"暂无"的地方，最容易被读成"数据没更新"。</div>
+        </div>
+        <div>
+          <p class="cap" style="padding:0 0 6px">C-3 · 选中状态要不要进标签行</p>
+          <div class="fcard">
+            <div class="fchips" style="margin-top:0">
+              <button class="fchip hot">状态：报名中 <span class="x">×</span></button>
+              <button class="fchip">级别：白金标 <span class="x">×</span></button>
+              <button class="fchip">地区：欧洲 <span class="x">×</span></button>
+              <button class="fchip ghost">清除全部</button>
+            </div>
+          </div>
+          <div class="note" style="margin:10px 0 0"><b>推荐：保留现状</b>（状态卡与下拉是同一个条件的两种入口，标签行照抄一次反而好读），只把标签行的<b>状态标签做成绿色</b>、和绿卡同色，让眼睛能把两处连起来。</div>
+        </div>
+      </div>
+    </div>
+    <div class="note"><b>实现代价：</b>C-1、C-2 是 <code>StatsBar.tsx</code> 与 <code>Tracker.tsx</code> 各加一个条件；C-3 只改 chip 的 class。三条都不动数据结构、不动契约，编码周（12-21 起）随核心页面一起做，不用单排期。</div>
+  </div>
+
+  <p class="cap" style="padding:12px 0 0">小样 · 2026-12-20 · 图 3 / 3（另两张：图 1 tab 形制、图 2 今日开跑）· C-2 的空态是组合示意，其余数字来自 races.json</p>
+</div>
+</body>
+</html>

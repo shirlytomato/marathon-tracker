@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>图1 · 一级分类形制（Q1）</title>
+<link rel="stylesheet" href="拍板小样-base.css">
+</head>
+<body>
+<div class="sheet">
+  <p class="top-title">图 1 · 国内 / 海外怎么切（Q1）</p>
+  <p class="top-sub">两个形制的差别只有一处：<b>收录口径这句解释，是挂在 tab 下面（A），还是塞进 tab 自己身上（B）</b>。<br>
+  数字全部取自今天（2026-12-20）的 races.json：国内 346 场、海外 18 场。宽度、字号照站内实际值，没有美化。<br>
+  卡面下方的「规模 / 报名费」已按<b>图 4 的 B 口径（一句话，不成表）</b>重排，广州的规模也改回库里真值 <b>2.6 万人（全半合计，官方未拆项）</b>。</p>
+
+  <div class="two">
+    <!-- ============ A 现状 ============ -->
+    <div class="side">
+      <div class="side-title">A · 大字 tab + 粗下划线<span class="tag tag-cur">现在线上就是这样</span></div>
+      <div class="side-sub">代码已实现（<code>Tracker.tsx:141-162</code>）。占地最省：一行 40px 高，口径两行小字跟在下面。</div>
+      <div class="screen">
+        <div class="tabs">
+          <span class="tab on">国内赛事 <span class="cnt">346</span></span>
+          <span class="tab">海外赛事 <span class="cnt">18</span></span>
+        </div>
+        <p class="scope">ⓘ 国内 = 田协 A 类全收 + 江浙沪 B 类；海外 = 世界马拉松大满贯 + 白金标</p>
+        <p class="legend">先世界田联标牌，没标牌才看田协 A / B 类，一场只按最高头衔显示一档。</p>
+        <div class="stack-cards">
+          <div class="card">
+            <div class="badges"><span class="sb sb-today">今日开跑</span><span class="lv lv-gold"><span class="org">世界田联 ·</span>金标</span></div>
+            <p class="name">广州马拉松</p>
+            <p class="loc">◉ 广东 · 广州</p>
+            <div class="rows">
+              <div class="row"><span class="k">报名</span><span class="v-mut">2026-09-02 → 2026-09-11（已截止）</span></div>
+              <div class="row"><span class="k">抽签</span><span class="v-mut">2026-09-22</span></div>
+              <div class="row"><span class="k">比赛</span><span class="v-today">2026-12-20</span></div>
+            </div>
+            <p class="fsent"><em>规模</em><b>2.6 万人</b><span class="ms">（全半合计，官方未拆项）</span><span class="sep">·</span><em>报名费</em><span class="ms">待官方公布</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="narrow-wrap">
+        <div class="narrow">
+          <div class="tabs" style="gap:16px">
+            <span class="tab on" style="font-size:17px">国内赛事 <span class="cnt">346</span></span>
+            <span class="tab" style="font-size:17px">海外赛事 <span class="cnt">18</span></span>
+          </div>
+          <p class="scope">ⓘ 国内 = 田协 A 类全收 + 江浙沪 B 类</p>
+          <p class="legend">海外 = 世界马拉松大满贯 + 白金标</p>
+        </div>
+      </div>
+      <p class="cap">窄屏：两个 tab 一行放得下，口径小字换两行。不用折叠、不占额外高度。</p>
+      <div class="note"><b>A 的短板：</b>点 tab 的人眼睛只扫那行大字，口径解释挂在下面很容易被跳过——这正是"白金标和 A 类什么关系"反复被问的原因。</div>
+    </div>
+
+    <!-- ============ B 宽横幅 ============ -->
+    <div class="side">
+      <div class="side-title">B · 两张宽横幅卡<span class="tag tag-alt">要改 Tracker</span></div>
+      <div class="side-sub">每个 tab 自己带一句口径，选中的描橙边、右上角给个"在选择"的勾。<b>形态和状态卡拉开</b>：横幅更高、字数更多，不会被当成第三个统计卡。</div>
+      <div class="screen">
+        <div class="banners">
+          <div class="banner on">
+            <div><div class="bt">国内赛事</div><div class="bs">田协 A 类全收 + 江浙沪 B 类</div></div>
+            <div class="bn">346</div>
+            <span class="chk">✓</span>
+          </div>
+          <div class="banner off">
+            <div><div class="bt">海外赛事</div><div class="bs">世界马拉松大满贯 + 白金标</div></div>
+            <div class="bn">18</div>
+          </div>
+        </div>
+        <p class="legend" style="margin-top:8px">先世界田联标牌，没标牌才看田协 A / B 类，一场只按最高头衔显示一档。</p>
+        <div class="stack-cards">
+          <div class="card">
+            <div class="badges"><span class="sb sb-today">今日开跑</span><span class="lv lv-gold"><span class="org">世界田联 ·</span>金标</span></div>
+            <p class="name">广州马拉松</p>
+            <p class="loc">◉ 广东 · 广州</p>
+            <div class="rows">
+              <div class="row"><span class="k">报名</span><span class="v-mut">2026-09-02 → 2026-09-11（已截止）</span></div>
+              <div class="row"><span class="k">抽签</span><span class="v-mut">2026-09-22</span></div>
+              <div class="row"><span class="k">比赛</span><span class="v-today">2026-12-20</span></div>
+            </div>
+            <p class="fsent"><em>规模</em><b>2.6 万人</b><span class="ms">（全半合计，官方未拆项）</span><span class="sep">·</span><em>报名费</em><span class="ms">待官方公布</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="narrow-wrap">
+        <div class="narrow">
+          <div class="banners rows2">
+            <div class="banner on"><div class="bt">国内赛事</div><div class="bn">346</div><div class="bs">田协 A 类全收 + 江浙沪 B 类</div></div>
+            <div class="banner off"><div class="bt">海外赛事</div><div class="bn">18</div><div class="bs">大满贯 + 白金标</div></div>
+          </div>
+        </div>
+      </div>
+      <p class="cap">窄屏走 <b>B-1</b>：两张横幅并排、各自竖排三行（标题 / 数量 / 口径），仍是一眼能看出"这是切大类"，不是统计数。</p>
+      <div class="note"><b>B 的代价：</b>首屏高度多约 60px，手机上今天开跑的红卡要往下推一屏；横幅和状态卡形制接近，靠"字号 + 口径行 + 勾选"拉开，不如 A 干脆。</div>
+    </div>
+  </div>
+
+  <div class="note" style="margin:18px 0 0"><b>我的推荐：留 A，只补一件事。</b>B 想解决的"口径被跳过"，A 也能治——把口径那行从 <code>text-xs text-slate-500</code> 提成一句带背景的说明条，并把它挪到状态卡下方（用户视线是先看数字再看解释）。这样不动结构、不加首屏高度，代码只改 <code>Tracker.tsx</code> 一处。<b>如果你更想要"tab 自己把话说清楚"</b>，就选 B，我按上面 B-1 的窄屏形态实现。</div>
+  <p class="cap" style="padding:12px 0 0">小样 · 2026-12-20 · 图 1 / 3（另两张：图 2 今日开跑条件显示、图 3 点击筛选态）</p>
+</div>
+</body>
+</html>

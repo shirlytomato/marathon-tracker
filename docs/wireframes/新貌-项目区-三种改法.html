@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新貌 · 项目区三种改法（去掉表格感）</title>
+<style>
+/* ============================================================
+   只解决一件事：全马 / 半马 / 合计 这三格怎么摆才不像表格。
+   数据是真数：儋州（有报名费、规模未拆项）、广州（两项都没公布）。
+   ============================================================ */
+:root{
+  --paper:#F1F2F4;--paper2:#E7E9EC;--bib:#FFFFFF;
+  --ink:#0E1116;--ink2:#3B424C;--mut:#79818C;--mut2:#A7AEB7;--line:#D2D7DD;
+  --red:#E4002B;--red-dk:#A80020;--blue:#1E4FD1;--amber:#C97A00;--slate:#6E7885;
+  --f-bib:"DIN Condensed","DIN Alternate","Oswald","Arial Narrow",sans-serif;
+  --f-num:"DIN Alternate","Helvetica Neue",sans-serif;
+  --f-cjk:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --f-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#DFE3E8;color:var(--ink);font-family:var(--f-cjk);-webkit-font-smoothing:antialiased}
+.sheet{max-width:1240px;margin:0 auto;padding:30px 20px 72px}
+h1,h2,h3,p,dl,dd,dt{margin:0}
+.mono{font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.16em;font-size:10.5px}
+.doc-h{font-size:23px;font-weight:800;letter-spacing:-.02em}
+.doc-sub{font-size:13px;color:#5A6470;line-height:1.85;margin-top:5px}
+.doc-sub b{color:var(--ink)}
+.blk{margin-top:22px}
+.blk-t{font-size:14px;font-weight:800;letter-spacing:.01em;margin-bottom:9px;display:flex;align-items:center;gap:9px}
+.blk-t .num{font-family:var(--f-num);font-weight:700;background:var(--ink);color:#fff;border-radius:4px;padding:1px 7px;font-size:12px;letter-spacing:.06em}
+.blk-t .hint{font-weight:500;font-size:12px;color:var(--mut)}
+.frame{background:var(--paper);border:1px solid #C8CED6;border-radius:18px;padding:24px;
+  background-image:repeating-linear-gradient(90deg,rgba(14,17,22,.028) 0 1px,transparent 1px 96px),
+  radial-gradient(120% 80% at 50% -10%,rgba(228,0,43,.05),transparent 60%);}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.case{font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.case b{color:var(--ink);font-weight:700}
+
+/* 共用：卡面外壳（只画到项目区，上面部分省略） */
+.card{background:var(--bib);border:2px solid var(--ink);border-radius:12px;overflow:hidden;
+  box-shadow:0 10px 26px -18px rgba(14,17,22,.5)}
+.band{background:var(--red);color:#fff;padding:8px 14px;display:flex;align-items:center;gap:10px;position:relative}
+.band .no{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;opacity:.86}
+.band .st{font-size:12.5px;font-weight:800;letter-spacing:.02em}
+.band .rt{margin-left:auto;font-family:var(--f-bib);font-size:12.5px;letter-spacing:.1em}
+.band::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:5px;
+  background-image:repeating-linear-gradient(90deg,var(--bib) 0 5px,transparent 5px 11px)}
+.body{padding:16px 18px 18px}
+.nm{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.mt{font-size:12px;color:var(--mut);margin-top:4px;display:flex;align-items:center;gap:7px}
+.mt .dv{color:#C6CCD4}
+.dates{margin-top:12px;border-top:1px dashed #E3E7EB;padding-top:10px;display:grid;gap:5px}
+.dates .r{display:flex;align-items:baseline;gap:10px;font-size:12.5px}
+.dates .k{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.14em;color:var(--mut2);width:34px;flex:none}
+.dates .past{color:var(--mut);text-decoration:none}
+.dates .race{color:var(--ink);font-weight:700;font-family:var(--f-num)}
+.zone{margin-top:14px}
+
+/* ============ A · 副券（双联小票） ============ */
+.stubs{display:flex;align-items:stretch;border:1px dashed #C3CAD3;border-radius:9px;background:linear-gradient(180deg,#FCFCFD,#F6F7F9);overflow:hidden}
+.stub{flex:1;padding:11px 14px 12px;min-width:0}
+.stub + .perf + .stub{}
+.perf{width:0;border-left:1px dashed #C3CAD3;position:relative;flex:none}
+.perf::before,.perf::after{content:"";position:absolute;left:-4.5px;width:9px;height:9px;border-radius:50%;background:var(--bib);border:1px dashed #C3CAD3}
+.perf::before{top:-5px}
+.perf::after{bottom:-5px}
+.stub .lb{font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;color:var(--ink2);display:flex;align-items:baseline;gap:6px}
+.stub .lb s{text-decoration:none;color:var(--mut2);font-size:8.5px;letter-spacing:.18em}
+.stub .big{font-family:var(--f-bib);font-size:31px;line-height:1.02;letter-spacing:.01em;margin-top:3px;position:relative;color:var(--ink)}
+.stub .big i{font-family:var(--f-cjk);font-style:normal;font-size:11.5px;font-weight:600;color:var(--mut);margin-left:3px;letter-spacing:0}
+.stub .big.na{font-family:var(--f-cjk);font-size:14px;font-weight:600;color:var(--mut2);letter-spacing:.02em}
+/* 套印不准：数字下面压一层偏 1px 的淡影 */
+.stub .big:not(.na){text-shadow:1.2px 1.2px 0 rgba(14,17,22,.11)}
+.stub .kv{font-size:11px;color:var(--mut);margin-top:5px;display:flex;align-items:baseline;gap:5px}
+.stub .kv b{font-weight:600;color:var(--ink2)}
+.stub .kv b.na{color:var(--mut2);font-weight:500}
+.sum{display:flex;align-items:baseline;gap:6px;justify-content:flex-end;margin-top:8px;font-size:11px;color:var(--mut);
+  font-family:var(--f-mono);letter-spacing:.12em;text-transform:uppercase}
+.sum b{font-family:var(--f-num);font-size:14px;color:var(--ink2);letter-spacing:0}
+
+/* ============ B · 印号行（无框、纯排版） ============ */
+.lines{border-top:1px solid #EAEDF1}
+.ln{display:flex;align-items:baseline;gap:12px;padding:11px 2px;border-bottom:1px solid #EAEDF1}
+.ln .ev{font-size:13.5px;font-weight:800;width:38px;flex:none;letter-spacing:.02em}
+.ln .fee{font-family:var(--f-bib);font-size:26px;line-height:1;letter-spacing:.01em;text-shadow:1.2px 1.2px 0 rgba(14,17,22,.1)}
+.ln .fee em{font-family:var(--f-cjk);font-style:normal;font-size:11px;font-weight:600;color:var(--mut);margin-left:3px}
+.ln .fee.na{font-family:var(--f-cjk);font-size:13px;font-weight:600;color:var(--mut2);letter-spacing:.03em;text-shadow:none}
+.ln .sep{color:#DCE1E6;font-size:13px}
+.ln .sc{font-size:11.5px;color:var(--mut);margin-left:auto}
+.ln .sc b{font-family:var(--f-num);font-size:14px;font-weight:700;color:var(--ink2)}
+.ln .sc.na b{font-family:var(--f-cjk);font-size:11.5px;font-weight:500;color:var(--mut2)}
+.ln.tot{border-bottom:none;padding-top:9px}
+.ln.tot .ev{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.14em;color:var(--mut2);font-weight:400;width:auto}
+.ln.tot .sc{margin-left:0;color:var(--mut2)}
+
+/* ============ E · 脚注级（12-20 定：价格与规模不是主角） ============ */
+.fn{border-top:1px solid #EFF2F5;margin-top:2px;padding-top:9px;display:flex;align-items:baseline;gap:8px;font-size:11.5px;color:var(--mut);line-height:1.5}
+.fn b{font-family:var(--f-num);font-size:12.5px;font-weight:600;color:var(--ink2);letter-spacing:.01em}
+.fn em{font-style:normal;font-size:10px;color:#B4BCC6;margin-left:1px}
+.fn u{text-decoration:none;color:#CBD1D9;margin:0 1px}
+.fn .r{margin-left:auto;white-space:nowrap}
+.fn.pale{color:#B4BCC6;border-top-color:#F4F6F9}
+.fn.pale b{color:var(--mut);font-weight:600}
+
+/* ============ C · 填空线（布面留白，待填的那道线） ============ */
+.fill{display:grid;gap:13px}
+.fr{display:flex;align-items:flex-end;gap:14px}
+.fr .ev{font-size:13.5px;font-weight:800;letter-spacing:.02em;flex:none;width:34px;padding-bottom:2px}
+.slot{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.slot em{font-family:var(--f-mono);font-style:normal;font-size:9px;letter-spacing:.16em;color:var(--mut2);text-transform:uppercase}
+.slot .v{font-family:var(--f-bib);font-size:23px;line-height:1.05;letter-spacing:.01em;
+  border-bottom:1px dotted #B9C1CA;padding-bottom:3px;text-shadow:1.2px 1.2px 0 rgba(14,17,22,.09)}
+.slot .v i{font-family:var(--f-cjk);font-style:normal;font-size:11px;font-weight:600;color:var(--mut);margin-left:3px}
+.slot .v.na{font-family:var(--f-cjk);font-size:12px;font-weight:500;color:var(--mut2);letter-spacing:.03em;text-shadow:none}
+.fr.half{margin-left:48px}
+.fr.tot{margin-top:-2px}
+.fr.tot .ev{font-family:var(--f-mono);font-size:9px;letter-spacing:.16em;color:var(--mut2);font-weight:400;width:auto}
+.fr.tot .slot .v{font-family:var(--f-num);font-size:15px;font-weight:700;color:var(--ink2);border-bottom-color:#E3E7EB;text-shadow:none}
+
+/* 说明条 */
+.note{margin-top:12px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:0 9px 9px 0;padding:10px 13px;font-size:12.5px;line-height:1.8;color:var(--ink2)}
+.note b{color:var(--ink)}
+.pick{display:inline-block;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.14em;background:var(--red);color:#fff;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1 class="doc-h">项目区 · 三种改法（把表格感去掉）</h1>
+  <p class="doc-sub">
+    你的要求：<b>全马和半马要分开</b>、<b>缺的值不能编</b>、但<b>不要一张带框带表头的表格</b>。
+    下面三种都满足前两条，区别只在"第三格怎么消掉"。每张都画两个真实案例：
+    <b>儋州</b>（官方只给了合计 1.1 万人，但报名费拆了全半）和 <b>广州</b>（两项都没公布）——
+    广州这种"几乎全空"才是库里的常态，64 场未结束里有 62 场缺全马人数，所以<b>挑之前请重点看左边第二张好不好看</b>。
+    数字下面那层淡影是我上条说的"套印不准"，三种里都加了。
+  </p>
+
+  <!-- ============ A ============ -->
+  <div class="blk">
+    <div class="blk-t"><span class="num">A</span>副券式 · 号码布边上的撕票<span class="hint">两块并排小票，中间一道齿线；合计挂在票外右下角</span></div>
+    <div class="frame">
+      <div class="pair">
+        <div>
+          <p class="case">儋州马拉松 · <b>有报名费 / 规模未单列</b></p>
+          <div class="card">
+            <div class="band"><span class="no">NO. 02</span><span class="st">今天开跑 · 报名中</span><span class="rt">12·20 SUN</span></div>
+            <div class="body">
+              <p class="nm">儋州马拉松</p>
+              <p class="mt"><span>海南 · 儋州</span><span class="dv">/</span><span>设全马 · 半马</span></p>
+              <div class="dates">
+                <div class="r"><span class="k">报名</span><span class="past">2026-09-16 → 11-12（已截止）</span></div>
+                <div class="r"><span class="k">抽签</span><span class="past" style="color:var(--mut2)">未记录</span></div>
+                <div class="r"><span class="k">比赛</span><span class="race">2026-12-20</span></div>
+              </div>
+              <div class="zone">
+                <div class="stubs">
+                  <div class="stub">
+                    <p class="lb">全马<s>FULL</s></p>
+                    <p class="big">180<i>元</i></p>
+                    <p class="kv">规模 <b class="na">未单列</b></p>
+                  </div>
+                  <div class="perf"></div>
+                  <div class="stub">
+                    <p class="lb">半马<s>HALF</s></p>
+                    <p class="big">160<i>元</i></p>
+                    <p class="kv">规模 <b class="na">未单列</b></p>
+                  </div>
+                </div>
+                <p class="sum">全半合计 <b>1.1万</b>人</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <p class="case">广州马拉松 · <b>两项都没公布</b></p>
+          <div class="card">
+            <div class="band"><span class="no">NO. 01</span><span class="st">今天开跑</span><span class="rt">12·20 SUN</span></div>
+            <div class="body">
+              <p class="nm">广州马拉松</p>
+              <p class="mt"><span>广东 · 广州</span><span class="dv">/</span><span>设全马 · 半马</span><span class="dv">/</span><span>需抽签</span></p>
+              <div class="dates">
+                <div class="r"><span class="k">报名</span><span class="past">2026-09-02 → 09-11（已截止）</span></div>
+                <div class="r"><span class="k">抽签</span><span class="past">2026-09-22</span></div>
+                <div class="r"><span class="k">比赛</span><span class="race">2026-12-20</span></div>
+              </div>
+              <div class="zone">
+                <div class="stubs">
+                  <div class="stub">
+                    <p class="lb">全马<s>FULL</s></p>
+                    <p class="big na">未公布</p>
+                    <p class="kv">规模 <b class="na">未单列</b></p>
+                  </div>
+                  <div class="perf"></div>
+                  <div class="stub">
+                    <p class="lb">半马<s>HALF</s></p>
+                    <p class="big na">未公布</p>
+                    <p class="kv">规模 <b class="na">未单列</b></p>
+                  </div>
+                </div>
+                <p class="sum">全半合计 <b>2.6万</b>人</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>A 的长处是"有形状"：</b>两块票并排，一眼就是"两个项目"，齿线还顺手把号码布的味道带进来了。<b>短板是空的时候最弱</b>——广州那张两个格子都写成"未公布"，小票会变成两块空白纸，占高不给信息。适合放在信息密度高的桌面卡，窄屏建议收起来。</div>
+    </div>
+  </div>
+
+  <!-- ============ B ============ -->
+  <div class="blk">
+    <div class="blk-t"><span class="num">B</span>印号行 · 完全不要框<span class="hint">两行字，费用当主角，规模跟在后面；合计压成第三行淡字</span></div>
+    <div class="frame">
+      <div class="pair">
+        <div>
+          <p class="case">儋州马拉松 · <b>有报名费 / 规模未单列</b></p>
+          <div class="card">
+            <div class="band"><span class="no">NO. 02</span><span class="st">今天开跑 · 报名中</span><span class="rt">12·20 SUN</span></div>
+            <div class="body">
+              <p class="nm">儋州马拉松</p>
+              <p class="mt"><span>海南 · 儋州</span><span class="dv">/</span><span>设全马 · 半马</span></p>
+              <div class="dates">
+                <div class="r"><span class="k">报名</span><span class="past">2026-09-16 → 11-12（已截止）</span></div>
+                <div class="r"><span class="k">抽签</span><span class="past" style="color:var(--mut2)">未记录</span></div>
+                <div class="r"><span class="k">比赛</span><span class="race">2026-12-20</span></div>
+              </div>
+              <div class="zone">
+                <div class="lines">
+                  <div class="ln"><span class="ev">全马</span><span class="fee">180<em>元</em></span><span class="sc">规模 <b class="">未单列</b></span></div>
+                  <div class="ln"><span class="ev">半马</span><span class="fee">160<em>元</em></span><span class="sc">规模 <b>未单列</b></span></div>
+                  <div class="ln tot"><span class="ev">全半合计</span><span class="sc">规模 <b>1.1 万人</b></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <p class="case">广州马拉松 · <b>两项都没公布</b></p>
+          <div class="card">
+            <div class="band"><span class="no">NO. 01</span><span class="st">今天开跑</span><span class="rt">12·20 SUN</span></div>
+            <div class="body">
+              <p class="nm">广州马拉松</p>
+              <p class="mt"><span>广东 · 广州</span><span class="dv">/</span><span>设全马 · 半马</span><span class="dv">/</span><span>需抽签</span></p>
+              <div class="dates">
+                <div class="r"><span class="k">报名</span><span class="past">2026-09-02 → 09-11（已截止）</span></div>
+                <div class="r"><span class="k">抽签</span><span class="past">2026-09-22</span></div>
+                <div class="r"><span class="k">比赛</span><span class="race">2026-12-20</span></div>
+              </div>
+              <div class="zone">
+                <div class="lines">
+                  <div class="ln"><span class="ev">全马</span><span class="fee na">费用未公布</span><span class="sc na">规模 <b>未单列</b></span></div>
+                  <div class="ln"><span class="ev">半马</span><span class="fee na">费用未公布</span><span class="sc na">规模 <b>未单列</b></span></div>
+                  <div class="ln tot"><span class="ev">全半合计</span><span class="sc">规模 <b>2.6 万人</b></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>B 最干净、也最省地方</b>：没有边框、没有底色、没有表头，只剩两行字，缺的时候整行自动变淡，卡面不会空出一块难看的洞。<b>代价是"两个项目"的分区感变弱</b>——靠"全马／半马"两个粗字撑，扫得快的时候不如 A 直观。窄屏表现最好。</div>
+    </div>
+  </div>
+
+  <!-- ============ C ============ -->
+  <div class="blk">
+    <div class="blk-t"><span class="num">C</span>填空线 · 把缺口画成"待填的那道线"<span class="hint">报名费与规模各占一道虚线，有值就印在线上，没值就空着</span><span class="pick">我最推荐</span></div>
+    <div class="frame">
+      <div class="pair">
+        <div>
+          <p class="case">儋州马拉松 · <b>有报名费 / 规模未单列</b></p>
+          <div class="card">
+            <div class="band"><span class="no">NO. 02</span><span class="st">今天开跑 · 报名中</span><span class="rt">12·20 SUN</span></div>
+            <div class="body">
+              <p class="nm">儋州马拉松</p>
+              <p class="mt"><span>海南 · 儋州</span><span class="dv">/</span><span>设全马 · 半马</span></p>
+              <div class="dates">
+                <div class="r"><span class="k">报名</span><span class="past">2026-09-16 → 11-12（已截止）</span></div>
+                <div class="r"><span class="k">抽签</span><span class="past" style="color:var(--mut2)">未记录</span></div>
+                <div class="r"><span class="k">比赛</span><span class="race">2026-12-20</span></div>
+              </div>
+              <div class="zone">
+                <div class="fill">
+                  <div class="fr">
+                    <span class="ev">全马</span>
+                    <span class="slot"><em>报名费</em><span class="v">180<i>元</i></span></span>
+                    <span class="slot"><em>规模</em><span class="v na">未单列</span></span>
+                  </div>
+                  <div class="fr">
+                    <span class="ev">半马</span>
+                    <span class="slot"><em>报名费</em><span class="v">160<i>元</i></span></span>
+                    <span class="slot"><em>规模</em><span class="v na">未单列</span></span>
+                  </div>
+                  <div class="fr tot">
+                    <span class="ev">全半合计</span>
+                    <span class="slot"><em>规模</em><span class="v">1.1 万人</span></span>
+                    <span class="slot"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <p class="case">广州马拉松 · <b>两项都没公布</b></p>
+          <div class="card">
+            <div class="band"><span class="no">NO. 01</span><span class="st">今天开跑</span><span class="rt">12·20 SUN</span></div>
+            <div class="body">
+              <p class="nm">广州马拉松</p>
+              <p class="mt"><span>广东 · 广州</span><span class="dv">/</span><span>设全马 · 半马</span><span class="dv">/</span><span>需抽签</span></p>
+              <div class="dates">
+                <div class="r"><span class="k">报名</span><span class="past">2026-09-02 → 09-11（已截止）</span></div>
+                <div class="r"><span class="k">抽签</span><span class="past">2026-09-22</span></div>
+                <div class="r"><span class="k">比赛</span><span class="race">2026-12-20</span></div>
+              </div>
+              <div class="zone">
+                <div class="fill">
+                  <div class="fr">
+                    <span class="ev">全马</span>
+                    <span class="slot"><em>报名费</em><span class="v na">未公布</span></span>
+                    <span class="slot"><em>规模</em><span class="v na">未单列</span></span>
+                  </div>
+                  <div class="fr">
+                    <span class="ev">半马</span>
+                    <span class="slot"><em>报名费</em><span class="v na">未公布</span></span>
+                    <span class="slot"><em>规模</em><span class="v na">未单列</span></span>
+                  </div>
+                  <div class="fr tot">
+                    <span class="ev">全半合计</span>
+                    <span class="slot"><em>规模</em><span class="v">2.6 万人</span></span>
+                    <span class="slot"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>C 把"缺"变成了设计本身。</b>号码布上本来就有一道道留着让人填写的线——所以空着不丢人，反而像在说"这里官方还没印上"。有值的那格数字站在线上，天然对齐；没值的那格只剩一道虚线，眼睛自动跳过去，不用读"—"这种符号。<b>代价是高度比 B 多约 12px</b>，窄屏今日开跑那组会稍微变长。</div>
+    </div>
+  </div>
+
+  <!-- ============ D ============ -->
+  <div class="blk">
+    <div class="blk-t"><span class="num">D</span>顺手补的一条 · 全空的时候干脆不占位<span class="hint">库里绝大多数是"两项都没公布"，可以让它退成一行灰字</span></div>
+    <div class="frame">
+      <div class="pair">
+        <div>
+          <p class="case">儋州（有数据）· <b>照常出两行</b></p>
+          <div class="card">
+            <div class="band"><span class="no">NO. 02</span><span class="st">今天开跑 · 报名中</span><span class="rt">12·20 SUN</span></div>
+            <div class="body">
+              <p class="nm">儋州马拉松</p>
+              <p class="mt"><span>海南 · 儋州</span><span class="dv">/</span><span>设全马 · 半马</span></p>
+              <div class="zone" style="margin-top:12px">
+                <div class="fill">
+                  <div class="fr">
+                    <span class="ev">全马</span>
+                    <span class="slot"><em>报名费</em><span class="v">180<i>元</i></span></span>
+                    <span class="slot"><em>规模</em><span class="v na">未单列</span></span>
+                  </div>
+                  <div class="fr">
+                    <span class="ev">半马</span>
+                    <span class="slot"><em>报名费</em><span class="v">160<i>元</i></span></span>
+                    <span class="slot"><em>规模</em><span class="v na">未单列</span></span>
+                  </div>
+                  <div class="fr tot">
+                    <span class="ev">全半合计</span>
+                    <span class="slot"><em>规模</em><span class="v">1.1 万人</span></span>
+                    <span class="slot"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <p class="case">天津（全空）· <b>退成一行，别摆三格空线</b></p>
+          <div class="card">
+            <div class="band" style="background:var(--slate)"><span class="no">NO. 05</span><span class="st">待报名</span><span class="rt">2027·10</span></div>
+            <div class="body">
+              <p class="nm">天津马拉松</p>
+              <p class="mt"><span>天津</span><span class="dv">/</span><span>设全马 · 半马</span></p>
+              <div class="zone" style="margin-top:12px">
+                <p style="font-size:12.5px;color:var(--mut);border-bottom:1px dotted #C9D0D8;padding-bottom:6px">
+                  全马 / 半马的规模与报名费 <b style="color:var(--ink2);font-weight:700">官方均未公布</b>
+                  <span style="font-family:var(--f-mono);font-size:9px;letter-spacing:.14em;color:var(--mut2);margin-left:6px">待规程发布</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>建议 C + D 配着用</b>：有值就按 C 出两行填空线；<b>四项全缺时不再摆四道空线</b>，退成一行"官方均未公布 · 待规程发布"。这样卡面高度跟着数据走，64 场里那 62 场缺人数的卡会明显变矮，一屏能看到 3 张而不是 2 张。这条也守住了你的红线——写的是"官方未公布"，不是"没有"，也不是留白让人以为我漏查。</div>
+    </div>
+  <!-- ============ E ============ -->
+  <div class="blk">
+    <div class="blk-t"><span class="num">E</span>再压一档 · 价格退回脚注<span class="hint">你 12-20 的意见：A/B/C 都把费用放得太重了</span><span class="pick">这一案定稿</span></div>
+    <div class="frame">
+      <p class="mono" style="font-size:11px;color:var(--mut);margin:0 0 14px">你说得对：卡面的主角是<b>状态、倒计时、赛期</b>这三样，报名费和规模只是"要不要点进详情"的参考。A/B/C 三案我都把费用做成了 26px 的大号数字，等于让参考信息跟主角抢眼睛。E 案把它压回脚注：<b>字号 26 → 12.5，三行 → 一行，颜色整体降一档</b>，全马 / 半马仍然分开写清楚，只是不再各占一行大字。左改前右改后，同一场台州马拉松（库里唯一一场费用真拆了全马半马、又有合计规模的样本）。</p>
+      <div class="pair">
+        <div>
+          <p class="case">台州马拉松 · <b>改前（B 案印号行）</b></p>
+          <div class="card">
+            <div class="band"><span class="no">NO. 07</span><span class="st">已完赛</span><span class="rt">11·15 SUN</span></div>
+            <div class="body">
+              <p class="nm">台州马拉松</p>
+              <p class="mt"><span>浙江 · 台州</span><span class="dv">/</span><span>设全马 · 半马</span></p>
+              <div class="dates">
+                <div class="r"><span class="k">报名</span><span class="past">2026-09-15 → 09-30</span></div>
+                <div class="r"><span class="k">抽签</span><span class="past">不需抽签</span></div>
+                <div class="r"><span class="k">比赛</span><span class="race">2026-11-15</span></div>
+              </div>
+              <div class="zone">
+                <div class="lines">
+                  <div class="ln"><span class="ev">全马</span><span class="fee">150<em>元</em></span><span class="sc">规模 <b class="na">未单列</b></span></div>
+                  <div class="ln"><span class="ev">半马</span><span class="fee">100<em>元</em></span><span class="sc">规模 <b class="na">未单列</b></span></div>
+                  <div class="ln tot"><span class="ev">全半合计</span><span class="sc">规模 <b>1.2 万人</b></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <p class="case">台州马拉松 · <b>改后（E 案一行脚注）</b></p>
+          <div class="card">
+            <div class="band"><span class="no">NO. 07</span><span class="st">已完赛</span><span class="rt">11·15 SUN</span></div>
+            <div class="body">
+              <p class="nm">台州马拉松</p>
+              <p class="mt"><span>浙江 · 台州</span><span class="dv">/</span><span>设全马 · 半马</span></p>
+              <div class="dates">
+                <div class="r"><span class="k">报名</span><span class="past">2026-09-15 → 09-30</span></div>
+                <div class="r"><span class="k">抽签</span><span class="past">不需抽签</span></div>
+                <div class="r"><span class="k">比赛</span><span class="race">2026-11-15</span></div>
+              </div>
+              <div class="zone">
+                <div class="fn"><span>全马 <b>150</b><em>元</em><u>·</u>半马 <b>100</b><em>元</em></span><span class="r">规模合计 <b>1.2 万</b><em>人</em></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pair" style="margin-top:22px">
+        <div>
+          <p class="case">广州马拉松 · <b>改前（三项都空，还占三行）</b></p>
+          <div class="card">
+            <div class="band"><span class="no">NO. 01</span><span class="st">今日开跑</span><span class="rt">12·20 SUN</span></div>
+            <div class="body">
+              <p class="nm">广州马拉松</p>
+              <p class="mt"><span>广东 · 广州</span><span class="dv">/</span><span>设全马 · 半马</span></p>
+              <div class="dates">
+                <div class="r"><span class="k">报名</span><span class="past">2026-09-02 → 09-11</span></div>
+                <div class="r"><span class="k">抽签</span><span class="past">2026-09-22</span></div>
+                <div class="r"><span class="k">比赛</span><span class="race">2026-12-20</span></div>
+              </div>
+              <div class="zone">
+                <div class="lines">
+                  <div class="ln"><span class="ev">全马</span><span class="fee na">未公布</span><span class="sc">规模 <b class="na">未单列</b></span></div>
+                  <div class="ln"><span class="ev">半马</span><span class="fee na">未公布</span><span class="sc">规模 <b class="na">未单列</b></span></div>
+                  <div class="ln tot"><span class="ev">全半合计</span><span class="sc">规模 <b>2.6 万人</b></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <p class="case">广州马拉松 · <b>改后（缺的降淡，一行收完）</b></p>
+          <div class="card">
+            <div class="band"><span class="no">NO. 01</span><span class="st">今日开跑</span><span class="rt">12·20 SUN</span></div>
+            <div class="body">
+              <p class="nm">广州马拉松</p>
+              <p class="mt"><span>广东 · 广州</span><span class="dv">/</span><span>设全马 · 半马</span></p>
+              <div class="dates">
+                <div class="r"><span class="k">报名</span><span class="past">2026-09-02 → 09-11</span></div>
+                <div class="r"><span class="k">抽签</span><span class="past">2026-09-22</span></div>
+                <div class="r"><span class="k">比赛</span><span class="race">2026-12-20</span></div>
+              </div>
+              <div class="zone">
+                <div class="fn pale"><span>报名费均未单列</span><span class="r">规模合计 <b>2.6 万</b><em>人</em></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>三条落地的规矩，钉死在这里。</b>① <b>一行</b>：费用与规模挤在同一行，费用靠左、规模靠右对齐，不再拆成三行——三行是把参考信息做成了一个小节，一行才是脚注。② <b>12.5px / 600 字重</b>：数字用 DIN，但字号只比正文大 1px、字重只到 600，跟上面日期链的"比赛"行（15px / 700）差两档，眼睛不会先看到钱。③ <b>缺就降淡</b>：整行没公布时套 <code>.pale</code>，颜色从 <code>#79818C</code> 掉到 <code>#B4BCC6</code>，连上分隔线都变淡——<b>缺数据的卡不该和有声有色的卡一样重</b>，这也是把焦点还给赛期的办法。</div>
+      <div class="note" style="margin-top:10px"><b>代价：约 6 行 CSS，零逻辑改动。</b>字段还是那五个（<code>feeFull / feeHalf / scaleFull / scaleHalf / scaleNote</code>），只是渲染层从三行压成一行。附带好处是卡片矮一截——<b>实测同一张卡：台州 353 → 243px、广州 341 → 243px，矮约 100px</b>，桌面一屏从 2 张卡变 3 张。拆项的完整对照（含"未单列""未公布"这些细节）留到详情页展开。</div>
+    </div>
+  </div>
+
+  </div>
+</div>
+</body>
+</html>
