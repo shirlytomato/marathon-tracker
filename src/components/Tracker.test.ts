@@ -55,9 +55,29 @@ describe("Tracker 页头与分区", () => {
     expect(html).not.toContain("国际赛事");
   });
 
-  it("页头图例一句话讲清认证方，随 tab 切换", () => {
-    expect(render()).toContain("一场只按最高头衔显示一档");
-    expect(render()).toContain("中国田径协会");
+  it("头图用小圆圈标牌排出世界田联四档（由高到低），中国田协 A/B 类纯文字跟随", () => {
+    const html = render();
+    const start = html.indexOf('<div class="lvl-legend"');
+    expect(start).toBeGreaterThan(-1);
+    const block = html.slice(start, html.indexOf("</div>", start));
+    const icons = ["platinum", "gold", "elite", "label"].map(k => block.indexOf(`src="/badges/${k}.png"`));
+    for (const i of icons) expect(i).toBeGreaterThan(-1);
+    expect([...icons].sort((a, b) => a - b)).toEqual(icons);
+    expect(block).toContain('alt="世界田联白金标"');
+    for (const label of ["白金标", "金标", "精英标", "普通标牌"]) expect(block).toContain(`<b>${label}</b>`);
+    expect(block).toContain("世界田联标牌");
+    expect(block).toContain("由高到低");
+    expect(block).toContain("<b>A 类</b>");
+    expect(block).toContain("<b>B 类</b>");
+    expect((block.match(/<img/g) ?? []).length).toBe(4);
+    expect(html).not.toContain("由世界田联认证");
+    expect(html).not.toContain("一场只按最高头衔显示一档");
+    expect(html).not.toContain("中国田径协会");
+  });
+
+  it("标牌图例不随 tab 切换：海外页同样展示世界田联四档关系", () => {
+    mocks.search = "?tab=international";
+    expect(render()).toContain('<div class="lvl-legend"');
   });
 
   it("状态卡计数按当前 tab 全量，今日开跑置顶小节紧随筛选区", () => {

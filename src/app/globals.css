@@ -185,6 +185,54 @@ body {
   color: var(--ink2);
   font-weight: 600;
 }
+/* 头图图例：世界田联四档挂小圆圈标牌、由高到低排开，中国田协 A/B 类纯文字跟上 */
+.hero .lvl-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 20px;
+  margin-top: 11px;
+}
+.lvl-legend .lg-grp {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 4px;
+}
+.lvl-legend .lg-title {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--ink2);
+  margin-right: 9px;
+}
+.lvl-legend .lg-hint {
+  font-size: 10px;
+  color: var(--mut2);
+  margin-right: 10px;
+}
+.lvl-legend .lg-tier {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.lvl-legend .lg-tier img {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+.lvl-legend .lg-tier b {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink2);
+  letter-spacing: 0.01em;
+}
+.lvl-legend .lg-arrow {
+  color: #c3c9d1;
+  font-size: 12px;
+  margin: 0 7px;
+}
 .plate {
   border: 2px solid var(--ink);
   border-radius: 8px;

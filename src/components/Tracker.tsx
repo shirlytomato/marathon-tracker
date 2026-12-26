@@ -8,7 +8,7 @@ import { raceMonthKey, raceSortKey } from "@/lib/race-date";
 import StatsBar from "./StatsBar";
 import FilterBar from "./FilterBar";
 import { DEFAULT_FILTERS, filterRaces, parseRaceView, serializeRaceView, type RaceView } from "@/lib/filters";
-import { LEVEL_LEGEND, type RaceTab } from "@/lib/categories";
+import { levelOptions, type RaceTab } from "@/lib/categories";
 import RaceCard from "./RaceCard";
 import { ArrowUpIcon, MedalIcon, RotateCcwIcon, SearchIcon } from "./icons";
 
@@ -25,6 +25,10 @@ const getServerSearch = () => "";
 
 /** 备案号预留位：完成 ICP 备案后填入备案号（如 "京ICP备XXXXXXXX号"），页脚会自动展示 */
 const ICP_NUMBER = "";
+
+const DOMESTIC_LEVELS = levelOptions("domestic");
+const WA_TIERS = DOMESTIC_LEVELS.filter(level => level.icon);
+const CAA_TIERS = DOMESTIC_LEVELS.filter(level => !level.icon);
 
 export default function Tracker({ races, nowIso }: { races: Race[]; nowIso: string }) {
   // 页面是构建时一次性生成的静态页，nowIso 只代表构建那一刻，只用作首屏兜底；
@@ -144,9 +148,30 @@ export default function Tracker({ races, nowIso }: { races: Race[]; nowIso: stri
                 都是 <span className="hl"><em>Personal Best</em></span>
               </p>
               <p className="legend">
-                <b>国内</b> = 田协 A 类全收 + 江浙沪 B 类；<b>海外</b> = 世界马拉松大满贯 + 白金标。<br />
-                {LEVEL_LEGEND[tab]}
+                <b>国内</b> = 田协 A 类全收 + 江浙沪 B 类；<b>海外</b> = 世界马拉松大满贯 + 白金标。
               </p>
+              <div className="lvl-legend" aria-label="认证标牌等级：世界田联由高到低，中国田协 A 类、B 类">
+                <span className="lg-grp">
+                  <span className="lg-title">世界田联标牌</span>
+                  <span className="lg-hint">由高到低</span>
+                  {WA_TIERS.map((tier, i) => (
+                    <span className="lg-tier" key={tier.key}>
+                      {i > 0 && <span className="lg-arrow" aria-hidden="true">›</span>}
+                      <img src={tier.icon} alt={`${tier.org}${tier.label}`} />
+                      <b>{tier.label}</b>
+                    </span>
+                  ))}
+                </span>
+                <span className="lg-grp">
+                  <span className="lg-title">中国田协</span>
+                  {CAA_TIERS.map((tier, i) => (
+                    <span className="lg-tier" key={tier.key}>
+                      {i > 0 && <span className="lg-arrow" aria-hidden="true">·</span>}
+                      <b>{tier.label}</b>
+                    </span>
+                  ))}
+                </span>
+              </div>
             </div>
             <div className="plate">
               <p className="ph">已收录赛事</p>

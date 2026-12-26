@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { LEVEL_LEGEND, levelOf, levelOptionLabel, levelOptions, matchLevel } from "./categories";
+import { levelOf, levelOptionLabel, levelOptions, matchLevel } from "./categories";
 
 describe("levelOptions", () => {
   it("国内六档从高到低、文案与色调固定", () => {
@@ -47,12 +47,6 @@ describe("levelOptions", () => {
     expect(hint("domestic", "A")).toBe("无国际标牌");
     expect(hint("domestic", "B")).toBe("限江浙沪");
     expect(hint("domestic", "platinum")).toBeUndefined();
-  });
-
-  it("图例一句话讲清两套体系，随 tab 切换", () => {
-    expect(LEVEL_LEGEND.domestic).toContain("一场只按最高头衔显示一档");
-    expect(LEVEL_LEGEND.domestic).toContain("中国田径协会");
-    expect(LEVEL_LEGEND.international).toContain("世界马拉松大满贯联盟");
   });
 });
 

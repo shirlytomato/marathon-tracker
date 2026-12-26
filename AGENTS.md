@@ -11,7 +11,7 @@ DarkWake，Wi-Fi/DNS 还没挂上就睡回去，连挂 4 天；新方案改成�
 ## 数据流（改任何一环前先读这段）
 
 ```
-data/races.json（唯一事实源，364 场）
+data/races.json（唯一事实源，92 场：2027 赛季 84 场 + 2026-12-27 过渡 8 场）
   ├─ 自动触发（LaunchAgent run.pbrun.update-3day）：每天 10:00 + 每次登录补跑
   │    cd ~/pbrun/marathon-tracker && bash scripts/daily-update-mac.sh --scheduled
   │    （在运行副本里跑；脚本第一步自己 git pull，副本代码隔久了会在下一次触发时自动跟上）
@@ -53,6 +53,9 @@ bash scripts/draft-digest-mac.sh             # 本机推送：当日简报→Mai
 npx tsx scripts/dedupe-races.ts              # 存量清洗+重复合并（默认预览，加 --apply 才写回）
 npx tsx scripts/seed-2027-catalog.ts         # 田协《2027 名录》按收录口径补录（默认预览，加 --apply 才写回；
                                              # 名单是脚本里抄好的 38 行常量，赛期精度照名录、报名信息一律留空）
+npx tsx scripts/collect-fee-scale.ts         # 报名费/规模线索采集：data/fee-scale-input.json → 候选 data/fee-scale-candidates.json
+                                             # （公开页面 GET、串行条间 3 秒、不调 AI、不碰 races.json；人工把候选标
+                                             # decision: "accept" 后加 --apply 才写入 races.json；--delay-ms= 可调间隔）
 npm run dev                                   # 本地预览前端
 ```
 
@@ -125,6 +128,11 @@ launchctl bootout gui/$(id -u)/run.pbrun.update-3day         # 停用
    判据唯一实现在 `src/lib/intl-scope.ts`（带单元测试），discover-races.ts 在花钱核实前拦掉范围外候选；
    巡检拿不到认证级别（一律 unknown），实际效果是非中国、非日本赛事不再自动入库，
    大满贯/金标/白金标需人工核验后手动添加。删除赛事时同步清 `data/knownIds.json`。
+9. **报名费/规模采集（collect-fee-scale.ts）红线**：只公开 HTTP GET 公开页面，不登录、不带用户 cookie、
+   不调微信私有接口、不绕验证码/登录墙；串行抓取条间留秒级间隔，已删除/需验证的页面直接跳过不硬闯；
+   只存「事实 + ≤80 字引用 + 链接」不做全文镜像；脚本不调 AI、不直接改 races.json
+   （人工逐条核对后标 `decision: "accept"`，再 `--apply` 才写入并过 schema 校验）。
+   `data/fee-scale-input.json`（线索清单）入库，`data/fee-scale-candidates.json`（候选，运行时产物）不入库。
 
 ## GitHub Secrets（仓库 Settings → Secrets and variables → Actions）
 

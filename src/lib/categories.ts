@@ -28,10 +28,6 @@ const INTERNATIONAL: LevelMeta[] = [
 ];
 
 /** 田协官方用「类」不用「级」；大满贯星数无官方依据，一律不带星数。 */
-export const LEVEL_LEGEND: Record<RaceTab, string> = {
-  domestic: "白金标、金标、精英标、普通标牌由世界田联认证；A 类、B 类由中国田径协会认证，一场只按最高头衔显示一档。",
-  international: "大满贯由世界马拉松大满贯联盟认证，白金标由世界田联认证，海外只收这两档。",
-};
 
 export function levelOptionLabel(level: LevelMeta): string {
   return `${level.org} · ${level.label}`;

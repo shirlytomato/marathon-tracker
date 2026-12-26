@@ -1,1936 +1,5 @@
 [
   {
-    "id": "上海嘉定半程马拉松暨蒸蒸日上迎新跑",
-    "name": "上海嘉定半程马拉松暨蒸蒸日上迎新跑",
-    "country": "中国",
-    "province": "上海",
-    "raceDate": "2026-01-01",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "顺德容桂环岛马拉松",
-    "name": "顺德容桂环岛马拉松",
-    "country": "中国",
-    "province": "广东",
-    "raceDate": "2026-01-03",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "厦门马拉松",
-    "name": "厦门马拉松",
-    "country": "中国",
-    "province": "福建",
-    "raceDate": "2026-01-11",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "platinum",
-    "updatedAt": "2026-08-21T16:00:00+08:00",
-    "needLottery": true,
-    "officialSite": "https://www.xmim.org",
-    "scaleNote": "35000人"
-  },
-  {
-    "id": "重庆马拉松",
-    "name": "重庆马拉松",
-    "country": "中国",
-    "province": "重庆",
-    "raceDate": "2026-01-18",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "gold",
-    "updatedAt": "2026-08-21T16:00:00+08:00",
-    "scaleNote": "30000人"
-  },
-  {
-    "id": "普洱思茅马拉松",
-    "name": "普洱思茅马拉松",
-    "country": "中国",
-    "province": "云南",
-    "raceDate": "2026-01-18",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "南京溧水半程马拉松",
-    "name": "南京溧水半程马拉松",
-    "country": "中国",
-    "province": "江苏",
-    "raceDate": "2026-03-01",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "江油马拉松",
-    "name": "江油马拉松",
-    "country": "中国",
-    "province": "四川",
-    "raceDate": "2026-03-01",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "南京浦口马拉松",
-    "name": "南京浦口马拉松",
-    "country": "中国",
-    "province": "江苏",
-    "raceDate": "2026-03-08",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "宁海马拉松",
-    "name": "宁海马拉松",
-    "country": "中国",
-    "province": "浙江",
-    "raceDate": "2026-03-08",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "永川马拉松",
-    "name": "永川马拉松",
-    "country": "中国",
-    "province": "重庆",
-    "raceDate": "2026-03-08",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "上海半程马拉松",
-    "name": "上海半程马拉松",
-    "country": "中国",
-    "province": "上海",
-    "raceDate": "2026-03-15",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "gold",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "南京半程马拉松",
-    "name": "南京半程马拉松",
-    "country": "中国",
-    "province": "江苏",
-    "raceDate": "2026-03-15",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "宁波马拉松",
-    "name": "宁波马拉松",
-    "country": "中国",
-    "province": "浙江",
-    "raceDate": "2026-03-15",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "温州龙湾半程马拉松",
-    "name": "温州龙湾半程马拉松",
-    "country": "中国",
-    "province": "浙江",
-    "raceDate": "2026-03-15",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "孝感马拉松",
-    "name": "孝感马拉松",
-    "country": "中国",
-    "province": "湖北",
-    "raceDate": "2026-03-15",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "重庆女子半程马拉松",
-    "name": "重庆女子半程马拉松",
-    "country": "中国",
-    "province": "重庆",
-    "raceDate": "2026-03-15",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "重庆铜梁马拉松",
-    "name": "重庆铜梁马拉松",
-    "country": "中国",
-    "province": "重庆",
-    "raceDate": "2026-03-15",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "重庆万州环湖马拉松",
-    "name": "重庆万州环湖马拉松",
-    "country": "中国",
-    "province": "重庆",
-    "raceDate": "2026-03-15",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "眉山仁寿半程马拉松",
-    "name": "眉山仁寿半程马拉松",
-    "country": "中国",
-    "province": "四川",
-    "raceDate": "2026-03-15",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "platinum",
-    "updatedAt": "2026-08-21T16:00:00+08:00",
-    "needLottery": true
-  },
-  {
-    "id": "曲靖罗平花海马拉松",
-    "name": "曲靖罗平花海马拉松",
-    "country": "中国",
-    "province": "云南",
-    "raceDate": "2026-03-15",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "清远马拉松",
-    "name": "清远马拉松",
-    "country": "中国",
-    "province": "广东",
-    "raceDate": "2026-03-15",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "上海长江半程马拉松",
-    "name": "上海长江半程马拉松",
-    "country": "中国",
-    "province": "上海",
-    "raceDate": "2026-03-22",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "无锡马拉松",
-    "name": "无锡马拉松",
-    "country": "中国",
-    "province": "江苏",
-    "raceDate": "2026-03-22",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "gold",
-    "updatedAt": "2026-08-21T16:00:00+08:00",
-    "needLottery": true,
-    "officialSite": "https://wuxi.marathon.org.cn",
-    "scaleNote": "35000人"
-  },
-  {
-    "id": "西湖半程马拉松",
-    "name": "西湖半程马拉松",
-    "country": "中国",
-    "province": "浙江",
-    "raceDate": "2026-03-22",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "奉化马拉松",
-    "name": "奉化马拉松",
-    "country": "中国",
-    "province": "浙江",
-    "raceDate": "2026-03-22",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "乐清半程马拉松",
-    "name": "乐清半程马拉松",
-    "country": "中国",
-    "province": "浙江",
-    "raceDate": "2026-03-22",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "丽水马拉松",
-    "name": "丽水马拉松",
-    "country": "中国",
-    "province": "浙江",
-    "raceDate": "2026-03-22",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "安阳马拉松",
-    "name": "安阳马拉松",
-    "country": "中国",
-    "province": "河南",
-    "raceDate": "2026-03-22",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "武汉马拉松",
-    "name": "武汉马拉松",
-    "country": "中国",
-    "province": "湖北",
-    "raceDate": "2026-03-22",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00",
-    "needLottery": true,
-    "officialSite": "http://www.wuhanmarathon.org",
-    "scaleNote": "30000人"
-  },
-  {
-    "id": "重庆垫江马拉松",
-    "name": "重庆垫江马拉松",
-    "country": "中国",
-    "province": "重庆",
-    "raceDate": "2026-03-22",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "成都世遗马拉松",
-    "name": "成都世遗马拉松",
-    "country": "中国",
-    "province": "四川",
-    "raceDate": "2026-03-22",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "自贡恐龙半程马拉松",
-    "name": "自贡恐龙半程马拉松",
-    "country": "中国",
-    "province": "四川",
-    "raceDate": "2026-03-22",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "广元半程马拉松",
-    "name": "广元半程马拉松",
-    "country": "中国",
-    "province": "四川",
-    "raceDate": "2026-03-22",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "石家庄马拉松",
-    "name": "石家庄马拉松",
-    "country": "中国",
-    "province": "河北",
-    "raceDate": "2026-03-29",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00",
-    "scaleNote": "35000人"
-  },
-  {
-    "id": "盐城马拉松",
-    "name": "盐城马拉松",
-    "country": "中国",
-    "province": "江苏",
-    "raceDate": "2026-03-29",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "扬州半程马拉松",
-    "name": "扬州半程马拉松",
-    "country": "中国",
-    "province": "江苏",
-    "raceDate": "2026-03-29",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "platinum",
-    "updatedAt": "2026-08-21T16:00:00+08:00",
-    "needLottery": true,
-    "officialSite": "https://www.yzmls.com"
-  },
-  {
-    "id": "宿迁马拉松",
-    "name": "宿迁马拉松",
-    "country": "中国",
-    "province": "江苏",
-    "raceDate": "2026-03-29",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "杭州梦想小镇半程马拉松",
-    "name": "杭州梦想小镇半程马拉松",
-    "country": "中国",
-    "province": "浙江",
-    "raceDate": "2026-03-29",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "桐乡半程马拉松",
-    "name": "桐乡半程马拉松",
-    "country": "中国",
-    "province": "浙江",
-    "raceDate": "2026-03-29",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "郑州马拉松",
-    "name": "郑州马拉松",
-    "country": "中国",
-    "province": "河南",
-    "raceDate": "2026-10-18",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-10-17T03:37:38.164Z",
-    "officialSite": "http://www.zhengzhou42195.com/",
-    "regStart": "2026-08-10"
-  },
-  {
-    "id": "仙桃马拉松",
-    "name": "仙桃马拉松",
-    "country": "中国",
-    "province": "湖北",
-    "raceDate": "2026-03-29",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "咸宁马拉松",
-    "name": "咸宁马拉松",
-    "country": "中国",
-    "province": "湖北",
-    "raceDate": "2026-03-29",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "芜湖马拉松",
-    "name": "芜湖马拉松",
-    "country": "中国",
-    "province": "安徽",
-    "raceDate": "2026-03-29",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "连南半程马拉松",
-    "name": "连南半程马拉松",
-    "country": "中国",
-    "province": "广东",
-    "raceDate": "2026-03-29",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "柳州马拉松",
-    "name": "柳州马拉松",
-    "country": "中国",
-    "province": "广西",
-    "raceDate": "2026-03-29",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "重庆长寿湖半程马拉松",
-    "name": "重庆长寿湖半程马拉松",
-    "country": "中国",
-    "province": "重庆",
-    "raceDate": "2026-03-29",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "乐山犍为茉莉之乡半程马拉松",
-    "name": "乐山犍为茉莉之乡半程马拉松",
-    "country": "中国",
-    "province": "四川",
-    "raceDate": "2026-03-29",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "上虞半程马拉松",
-    "name": "上虞半程马拉松",
-    "country": "中国",
-    "province": "浙江",
-    "raceDate": "2026-03-29",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "岱山县海岬半程马拉松",
-    "name": "岱山县海岬半程马拉松",
-    "country": "中国",
-    "province": "浙江",
-    "raceDate": "2026-03-29",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "湘鄂龙凤马拉松",
-    "name": "湘鄂龙凤马拉松",
-    "country": "中国",
-    "province": "湖南",
-    "raceDate": "2026-04-11",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "北京半程马拉松",
-    "name": "北京半程马拉松",
-    "country": "中国",
-    "province": "北京",
-    "raceDate": "2026-04-12",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "顺义后沙峪人才社区半程马拉松",
-    "name": "顺义后沙峪人才社区半程马拉松",
-    "country": "中国",
-    "province": "北京",
-    "raceDate": "2026-04-12",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "雄安马拉松",
-    "name": "雄安马拉松",
-    "country": "中国",
-    "province": "河北",
-    "raceDate": "2026-04-12",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "上海佘山半程马拉松",
-    "name": "上海佘山半程马拉松",
-    "country": "中国",
-    "province": "上海",
-    "raceDate": "2026-04-12",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "南京仙林半程马拉松",
-    "name": "南京仙林半程马拉松",
-    "country": "中国",
-    "province": "江苏",
-    "raceDate": "2026-04-12",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "江阴半程马拉松",
-    "name": "江阴半程马拉松",
-    "country": "中国",
-    "province": "江苏",
-    "raceDate": "2026-04-12",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "淮安马拉松",
-    "name": "淮安马拉松",
-    "country": "中国",
-    "province": "江苏",
-    "raceDate": "2026-04-12",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "阜阳马拉松",
-    "name": "阜阳马拉松",
-    "country": "中国",
-    "province": "安徽",
-    "raceDate": "2026-04-12",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "江西永修半程马拉松",
-    "name": "江西永修半程马拉松",
-    "country": "中国",
-    "province": "江西",
-    "raceDate": "2026-04-12",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "新县半程马拉松",
-    "name": "新县半程马拉松",
-    "country": "中国",
-    "province": "河南",
-    "raceDate": "2026-04-12",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "十堰马拉松",
-    "name": "十堰马拉松",
-    "country": "中国",
-    "province": "湖北",
-    "raceDate": "2026-04-12",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "宜城半程马拉松",
-    "name": "宜城半程马拉松",
-    "country": "中国",
-    "province": "湖北",
-    "raceDate": "2026-04-12",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "黄姚古镇马拉松",
-    "name": "黄姚古镇马拉松",
-    "country": "中国",
-    "province": "广西",
-    "raceDate": "2026-04-12",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "奉节半程马拉松",
-    "name": "奉节半程马拉松",
-    "country": "中国",
-    "province": "重庆",
-    "raceDate": "2026-04-12",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "杨凌农科城马拉松",
-    "name": "杨凌农科城马拉松",
-    "country": "中国",
-    "province": "陕西",
-    "raceDate": "2026-04-12",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "遵义马拉松",
-    "name": "遵义马拉松",
-    "country": "中国",
-    "province": "贵州",
-    "raceDate": "2026-04-12",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "湖州马拉松",
-    "name": "湖州马拉松",
-    "country": "中国",
-    "province": "浙江",
-    "raceDate": "2026-04-12",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "北京城市副中心马拉松",
-    "name": "北京城市副中心马拉松",
-    "country": "中国",
-    "province": "北京",
-    "raceDate": "2026-04-19",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "北京亦庄半程马拉松",
-    "name": "北京亦庄半程马拉松",
-    "country": "中国",
-    "province": "北京",
-    "raceDate": "2026-04-19",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "定州半程马拉松",
-    "name": "定州半程马拉松",
-    "country": "中国",
-    "province": "河北",
-    "raceDate": "2026-04-19",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "青岛马拉松",
-    "name": "青岛马拉松",
-    "country": "中国",
-    "province": "山东",
-    "raceDate": "2026-04-19",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00",
-    "needLottery": true,
-    "scaleNote": "25000人"
-  },
-  {
-    "id": "荣成滨海马拉松",
-    "name": "荣成滨海马拉松",
-    "country": "中国",
-    "province": "山东",
-    "raceDate": "2026-04-19",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "老河口半程马拉松",
-    "name": "老河口半程马拉松",
-    "country": "中国",
-    "province": "湖北",
-    "raceDate": "2026-04-19",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "宜宾长江首城马拉松",
-    "name": "宜宾长江首城马拉松",
-    "country": "中国",
-    "province": "四川",
-    "raceDate": "2026-04-19",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "延安新区马拉松",
-    "name": "延安新区马拉松",
-    "country": "中国",
-    "province": "陕西",
-    "raceDate": "2026-04-19",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "陇南康县青龙山半程马拉松",
-    "name": "陇南康县青龙山半程马拉松",
-    "country": "中国",
-    "province": "甘肃",
-    "raceDate": "2026-04-19",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "密云马拉松",
-    "name": "密云马拉松",
-    "country": "中国",
-    "province": "北京",
-    "raceDate": "2026-04-26",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "保定马拉松",
-    "name": "保定马拉松",
-    "country": "中国",
-    "province": "河北",
-    "raceDate": "2026-04-26",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "大连马拉松",
-    "name": "大连马拉松",
-    "country": "中国",
-    "province": "辽宁",
-    "raceDate": "2026-04-26",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00",
-    "scaleNote": "30000人"
-  },
-  {
-    "id": "蚌埠马拉松",
-    "name": "蚌埠马拉松",
-    "country": "中国",
-    "province": "安徽",
-    "raceDate": "2026-04-26",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "湘江半程马拉松",
-    "name": "湘江半程马拉松",
-    "country": "中国",
-    "province": "湖南",
-    "raceDate": "2026-04-26",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "昆明半程马拉松",
-    "name": "昆明半程马拉松",
-    "country": "中国",
-    "province": "云南",
-    "raceDate": "2026-04-26",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "天津宁河七里海半程马拉松",
-    "name": "天津宁河七里海半程马拉松",
-    "country": "中国",
-    "province": "天津",
-    "raceDate": "2026-04-26",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "临汾半程马拉松",
-    "name": "临汾半程马拉松",
-    "country": "中国",
-    "province": "山西",
-    "raceDate": "2026-10-25",
-    "regStatus": "pending",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-10-17T03:38:30.701Z"
-  },
-  {
-    "id": "九江马拉松",
-    "name": "九江马拉松",
-    "country": "中国",
-    "province": "江西",
-    "raceDate": "2026-04-26",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "梧州半程马拉松",
-    "name": "梧州半程马拉松",
-    "country": "中国",
-    "province": "广西",
-    "raceDate": "2026-04-26",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "伊犁河马拉松",
-    "name": "伊犁河马拉松",
-    "country": "中国",
-    "province": "新疆",
-    "raceDate": "2026-04-26",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "聊城半程马拉松",
-    "name": "聊城半程马拉松",
-    "country": "中国",
-    "province": "山东",
-    "raceDate": "2026-11-01",
-    "regStatus": "pending",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-10-31T06:49:23.619Z"
-  },
-  {
-    "id": "北京大兴半程马拉松",
-    "name": "北京大兴半程马拉松",
-    "country": "中国",
-    "province": "北京",
-    "raceDate": "2026-05-10",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "大觉山半程马拉松",
-    "name": "大觉山半程马拉松",
-    "country": "中国",
-    "province": "江西",
-    "raceDate": "2026-05-10",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "长春马拉松",
-    "name": "长春马拉松",
-    "country": "中国",
-    "province": "吉林",
-    "raceDate": "2026-05-17",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00",
-    "scaleNote": "30000人"
-  },
-  {
-    "id": "弥勒半程马拉松",
-    "name": "弥勒半程马拉松",
-    "country": "中国",
-    "province": "云南",
-    "raceDate": "2026-05-17",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "大理马拉松",
-    "name": "大理马拉松",
-    "country": "中国",
-    "province": "云南",
-    "raceDate": "2026-05-17",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "兰州马拉松",
-    "name": "兰州马拉松",
-    "country": "中国",
-    "province": "甘肃",
-    "raceDate": "2026-05-24",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "gold",
-    "updatedAt": "2026-08-21T16:00:00+08:00",
-    "needLottery": true,
-    "officialSite": "http://www.lzmarathon.com",
-    "scaleNote": "40000人"
-  },
-  {
-    "id": "吉林市马拉松",
-    "name": "吉林市马拉松",
-    "country": "中国",
-    "province": "吉林",
-    "raceDate": "2026-05-31",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "银川马拉松",
-    "name": "银川马拉松",
-    "country": "中国",
-    "province": "宁夏",
-    "raceDate": "2026-05-31",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "新疆奎屯兵地融合半程马拉松",
-    "name": "新疆奎屯兵地融合半程马拉松",
-    "country": "中国",
-    "province": "新疆",
-    "raceDate": "2026-05-31",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "贵阳马拉松",
-    "name": "贵阳马拉松",
-    "country": "中国",
-    "province": "贵州",
-    "raceDate": "2026-06-14",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "嘉峪关长城马拉松",
-    "name": "嘉峪关长城马拉松",
-    "country": "中国",
-    "province": "甘肃",
-    "raceDate": "2026-06-21",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "临泽马拉松",
-    "name": "临泽马拉松",
-    "country": "中国",
-    "province": "甘肃",
-    "raceDate": "2026-06-28",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "宝鸡麟游夏季半程马拉松",
-    "name": "宝鸡麟游夏季半程马拉松",
-    "country": "中国",
-    "province": "陕西",
-    "raceDate": "2026-06-28",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "西宁半程马拉松",
-    "name": "西宁半程马拉松",
-    "country": "中国",
-    "province": "青海",
-    "raceDate": "2026-06-28",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "六盘水马拉松",
-    "name": "六盘水马拉松",
-    "country": "中国",
-    "province": "贵州",
-    "raceDate": "2026-07-19",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "镇宁黄果树半程马拉松",
-    "name": "镇宁黄果树半程马拉松",
-    "country": "中国",
-    "province": "贵州",
-    "raceDate": "2026-07-12",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "林芝半程马拉松",
-    "name": "林芝半程马拉松",
-    "country": "中国",
-    "province": "西藏",
-    "raceDate": "2026-07-26",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "楚雄马拉松",
-    "name": "楚雄马拉松",
-    "country": "中国",
-    "province": "云南",
-    "raceDate": "2026-08-02",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-21T22:49:45+08:00",
-    "officialSite": "https://chuxiongmarathon.shuzixindong.com/"
-  },
-  {
-    "id": "威宁半程马拉松",
-    "name": "威宁半程马拉松",
-    "country": "中国",
-    "province": "贵州",
-    "raceDate": "2026-08-23",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-24T01:41:00.567Z",
-    "officialSite": "https://gw.iborun.cn/"
-  },
-  {
-    "id": "哈尔滨马拉松",
-    "name": "哈尔滨马拉松",
-    "country": "中国",
-    "province": "黑龙江",
-    "raceDate": "2026-09-13",
-    "regStatus": "pending",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-09T01:23:05.187Z",
-    "needLottery": true,
-    "scaleNote": "30000人",
-    "officialSite": "https://hrb-marathon.chinaath.com/#/"
-  },
-  {
-    "id": "拉萨半程马拉松",
-    "name": "拉萨半程马拉松",
-    "country": "中国",
-    "province": "西藏",
-    "raceDate": "2026-08-23",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-24T01:41:05.305Z"
-  },
-  {
-    "id": "康保草原马拉松",
-    "name": "康保草原马拉松",
-    "country": "中国",
-    "province": "河北",
-    "raceDate": "2026-08-23",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-24T01:41:07.914Z"
-  },
-  {
-    "id": "兰州新区马拉松",
-    "name": "兰州新区马拉松",
-    "country": "中国",
-    "province": "甘肃",
-    "raceDate": "2026-08-30",
-    "regStatus": "pending",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-29T04:16:34.511Z"
-  },
-  {
-    "id": "吉木萨尔天山马拉松",
-    "name": "吉木萨尔天山马拉松",
-    "country": "中国",
-    "province": "新疆",
-    "raceDate": "2026-08-16",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-08-24T01:41:13.036Z",
-    "officialSite": "https://tianshan.shuzixindong.com/"
-  },
-  {
-    "id": "金昌半程马拉松",
-    "name": "金昌半程马拉松",
-    "country": "中国",
-    "province": "甘肃",
-    "raceDate": "2026-09-06",
-    "regStatus": "pending",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-04T01:17:27.291Z",
-    "officialSite": "http://www.jinchangmarathon.cn/"
-  },
-  {
-    "id": "沈阳马拉松",
-    "name": "沈阳马拉松",
-    "country": "中国",
-    "province": "辽宁",
-    "raceDate": "2026-09-06",
-    "regStatus": "pending",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-04T01:17:29.870Z",
-    "needLottery": true,
-    "scaleNote": "25000人",
-    "officialSite": "http://www.symarathon.com/"
-  },
-  {
-    "id": "庐山半程马拉松",
-    "name": "庐山半程马拉松",
-    "country": "中国",
-    "province": "江西",
-    "raceDate": "2026-09-26",
-    "regStatus": "pending",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-09T01:23:07.721Z",
-    "officialSite": "http://lushanmarathon.umaysports.cn/"
-  },
-  {
-    "id": "榆林马拉松",
-    "name": "榆林马拉松",
-    "country": "中国",
-    "province": "陕西",
-    "raceDate": "2026-09-26",
-    "regStatus": "pending",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-09T01:23:10.169Z",
-    "officialSite": "https://yulin-marathon.com/"
-  },
-  {
-    "id": "北京房山良乡大学城半程马拉松",
-    "name": "北京房山良乡大学城半程马拉松",
-    "country": "中国",
-    "province": "北京",
-    "raceDate": "2026-09-27",
-    "regStatus": "pending",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-09T01:23:13.082Z"
-  },
-  {
-    "id": "天津团泊湖半程马拉松",
-    "name": "天津团泊湖半程马拉松",
-    "country": "中国",
-    "province": "天津",
-    "raceDate": "2026-09-27",
-    "regStatus": "pending",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-09T01:23:16.028Z"
-  },
-  {
-    "id": "太原马拉松",
-    "name": "太原马拉松",
-    "country": "中国",
-    "province": "山西",
-    "raceDate": "2026-09-27",
-    "regStatus": "pending",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "gold",
-    "updatedAt": "2026-09-09T01:23:18.562Z",
-    "needLottery": true,
-    "officialSite": "http://www.tymarathon.org",
-    "scaleNote": "35000人"
-  },
-  {
-    "id": "延安红色半程马拉松",
-    "name": "延安红色半程马拉松",
-    "country": "中国",
-    "province": "陕西",
-    "raceDate": "2026-09-27",
-    "regStatus": "pending",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-09T01:23:21.053Z"
-  },
-  {
-    "id": "官厅湖马拉松",
-    "name": "官厅湖马拉松",
-    "country": "中国",
-    "province": "河北",
-    "raceDate": "2026-09-13",
-    "regStatus": "pending",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-09T01:23:23.563Z"
-  },
-  {
-    "id": "铁岭莲花湿地半程马拉松",
-    "name": "铁岭莲花湿地半程马拉松",
-    "country": "中国",
-    "province": "辽宁",
-    "raceDate": "2026-09-06",
-    "regStatus": "pending",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-04T01:17:50.412Z"
-  },
-  {
-    "id": "盘锦红海滩马拉松",
-    "name": "盘锦红海滩马拉松",
-    "country": "中国",
-    "province": "辽宁",
-    "raceDate": "2026-09-20",
-    "regStatus": "pending",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-09T01:23:26.059Z"
-  },
-  {
-    "id": "查干湖马拉松",
-    "name": "查干湖马拉松",
-    "country": "中国",
-    "province": "吉林",
-    "raceDate": "2026-09-20",
-    "regStatus": "pending",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-09T01:23:28.698Z"
-  },
-  {
-    "id": "大理小河淌水半程马拉松",
-    "name": "大理小河淌水半程马拉松",
-    "country": "中国",
-    "province": "云南",
-    "raceDate": "2026-09-27",
-    "regStatus": "pending",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-09T01:23:31.522Z"
-  },
-  {
-    "id": "北京马拉松",
-    "name": "北京马拉松",
-    "country": "中国",
-    "province": "北京",
-    "raceDate": "2026-10-18",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "gold",
-    "updatedAt": "2026-09-09T01:23:33.954Z",
-    "needLottery": true,
-    "officialSite": "https://www.beijing-marathon.com",
-    "scaleNote": "30000人",
-    "regStart": "2026-06-20",
-    "regEnd": "2026-06-30"
-  },
-  {
-    "id": "西安马拉松",
-    "name": "西安马拉松",
-    "country": "中国",
-    "province": "陕西",
-    "raceDate": "2026-10-18",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-09T01:23:36.253Z",
-    "needLottery": true,
-    "officialSite": "https://xi-ma.com",
-    "scaleNote": "38000人",
-    "regStart": "2026-08-04",
-    "regEnd": "2026-08-20",
-    "lotteryDate": "2026-08-31"
-  },
-  {
-    "id": "南京马拉松",
-    "name": "南京马拉松",
-    "country": "中国",
-    "province": "江苏",
-    "raceDate": "2026-11-22",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-28T06:45:33.001Z",
-    "needLottery": true,
-    "officialSite": "https://www.nj-marathon.cn/",
-    "scaleNote": "30000人",
-    "regStart": "2026-07-28",
-    "regEnd": "2026-08-28",
-    "lotteryDate": "2026-09-04"
-  },
-  {
-    "id": "长沙马拉松",
-    "name": "长沙马拉松",
-    "country": "中国",
-    "province": "湖南",
-    "raceDate": "2026-10-25",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-09T01:23:41.907Z",
-    "regStart": "2026-08-04",
-    "regEnd": "2026-08-11",
-    "lotteryDate": "2026-08-25",
-    "needLottery": true,
-    "scaleNote": "35000人",
-    "officialSite": "http://www.changsha-marathon.com"
-  },
-  {
-    "id": "南昌马拉松",
-    "name": "南昌马拉松",
-    "country": "中国",
-    "province": "江西",
-    "raceDate": "2026-11-15",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-09T01:23:44.214Z",
-    "regStart": "2026-08-08",
-    "regEnd": "2026-08-18",
-    "needLottery": true,
-    "scaleNote": "32000人",
-    "officialSite": "https://www.nanchangmarathon.cn",
-    "lotteryDate": "2026-09-01"
-  },
-  {
-    "id": "衡水湖马拉松",
-    "name": "衡水湖马拉松",
-    "country": "中国",
-    "province": "河北",
-    "raceDate": "2026-09-27",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-09T01:23:47.055Z",
-    "regStart": "2026-07-24",
-    "regEnd": "2026-07-30",
-    "lotteryDate": "2026-08-20",
-    "needLottery": true,
-    "scaleNote": "12000人",
-    "officialSite": "http://www.hengshuilakemarathon.com"
-  },
-  {
-    "id": "杭州马拉松",
-    "name": "杭州马拉松",
-    "country": "中国",
-    "province": "浙江",
-    "raceDate": "2026-11-01",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "gold",
-    "updatedAt": "2026-09-09T01:23:50.042Z",
-    "regStart": "2026-06-23",
-    "regEnd": "2026-07-15",
-    "lotteryDate": "2026-07-31",
-    "needLottery": true,
-    "scaleNote": "36000人",
-    "officialSite": "https://hm.zhetiyu.cn"
-  },
-  {
-    "id": "上海马拉松",
-    "name": "上海马拉松",
-    "country": "中国",
-    "province": "上海",
-    "raceDate": "2026-12-06",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "platinum",
-    "updatedAt": "2026-09-09T01:23:52.347Z",
-    "regStart": "2026-04-29",
-    "regEnd": "2026-05-29",
-    "lotteryDate": "2026-06-30",
-    "needLottery": true,
-    "scaleNote": "30000人",
-    "officialSite": "https://www.shang-ma.com",
-    "location": "外滩金牛广场"
-  },
-  {
-    "id": "深圳马拉松",
-    "name": "深圳马拉松",
-    "country": "中国",
-    "province": "广东",
-    "raceDate": "2026-12-06",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "gold",
-    "updatedAt": "2026-10-07T23:30:51.965Z",
-    "needLottery": true,
-    "officialSite": "http://shenzhenmarathon.org.cn",
-    "scaleNote": "30000人",
-    "regStart": "2026-09-20",
-    "regEnd": "2026-09-28"
-  },
-  {
-    "id": "广州马拉松",
-    "name": "广州马拉松",
-    "country": "中国",
-    "province": "广东",
-    "raceDate": "2026-12-20",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "gold",
-    "updatedAt": "2026-10-11T13:06:12.002Z",
-    "needLottery": true,
-    "officialSite": "https://www.guangzhou-marathon.com",
-    "scaleNote": "26000人",
-    "regStart": "2026-09-02",
-    "regEnd": "2026-09-11",
-    "lotteryDate": "2026-09-22"
-  },
-  {
     "id": "福州马拉松",
     "name": "福州马拉松",
     "country": "中国",
@@ -1947,1118 +16,6 @@
     "regStart": "2026-09-10",
     "regEnd": "2026-09-19",
     "lotteryDate": "2026-09-30"
-  },
-  {
-    "id": "合肥马拉松",
-    "name": "合肥马拉松",
-    "country": "中国",
-    "province": "安徽",
-    "raceDate": "2026-11-08",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-09T01:23:57.220Z",
-    "needLottery": true,
-    "scaleNote": "30000人",
-    "officialSite": "https://www.hefeimarathon.com/",
-    "regStart": "2026-08-20",
-    "regEnd": "2026-08-26"
-  },
-  {
-    "id": "眉山马拉松",
-    "name": "眉山马拉松",
-    "country": "中国",
-    "province": "四川",
-    "raceDate": "2026-11-08",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-10-17T04:32:36.326Z",
-    "sources": [
-      {
-        "url": "http://m.cd.bendibao.com/xiuxian/210799.shtm",
-        "scope": "raceDate",
-        "observedAt": "2026-10-17T04:32:01.391Z",
-        "verifiedAt": "2026-10-17T04:32:01.391Z"
-      },
-      {
-        "url": "http://m.cd.bendibao.com/xiuxian/210799.shtm",
-        "scope": "registration",
-        "observedAt": "2026-10-17T04:32:36.326Z",
-        "verifiedAt": "2026-10-17T04:32:36.326Z"
-      }
-    ],
-    "regStart": "2026-07-06",
-    "regEnd": "2026-08-31",
-    "needLottery": true,
-    "lotteryDate": "2026-09-14"
-  },
-  {
-    "id": "乐山双遗马拉松",
-    "name": "乐山双遗马拉松暨跑遍四川(乐山站)",
-    "country": "中国",
-    "province": "四川",
-    "raceDate": "2026-11-29",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-09T01:24:01.878Z",
-    "regStart": "2026-08-14",
-    "regEnd": "2026-08-31",
-    "needLottery": true,
-    "lotteryDate": "2026-09-02",
-    "city": "乐山",
-    "shortName": "乐山双遗马拉松"
-  },
-  {
-    "id": "粤港澳大湾区女子半程马拉松",
-    "name": "粤港澳大湾区女子半程马拉松",
-    "country": "中国",
-    "province": "广东",
-    "raceDate": "2026-01-01",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "徐闻马拉松",
-    "name": "徐闻马拉松",
-    "country": "中国",
-    "province": "广东",
-    "raceDate": "2026-01-18",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "茂名马拉松",
-    "name": "茂名马拉松",
-    "country": "中国",
-    "province": "广东",
-    "raceDate": "2026-01-18",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "南昌鄱阳湖半程马拉松",
-    "name": "南昌鄱阳湖半程马拉松",
-    "country": "中国",
-    "province": "江西",
-    "raceDate": "2026-03-15",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "武汉空港国际商务新城半程马拉松",
-    "name": "武汉空港国际商务新城半程马拉松",
-    "country": "中国",
-    "province": "湖北",
-    "raceDate": "2026-03-15",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "远安马拉松",
-    "name": "远安马拉松",
-    "country": "中国",
-    "province": "湖北",
-    "raceDate": "2026-03-15",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "万峰林马拉松",
-    "name": "万峰林马拉松",
-    "country": "中国",
-    "province": "贵州",
-    "raceDate": "2026-03-15",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "苏州环金鸡湖半程马拉松",
-    "name": "苏州环金鸡湖半程马拉松",
-    "country": "中国",
-    "province": "江苏",
-    "raceDate": "2026-03-29",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "鄂州梁子湖半程马拉松",
-    "name": "鄂州梁子湖半程马拉松",
-    "country": "中国",
-    "province": "湖北",
-    "raceDate": "2026-03-29",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "钦州马拉松",
-    "name": "钦州马拉松",
-    "country": "中国",
-    "province": "广西",
-    "raceDate": "2026-03-22",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "武宣半程马拉松",
-    "name": "武宣半程马拉松",
-    "country": "中国",
-    "province": "广西",
-    "raceDate": "2026-03-22",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "中新天津生态城半程马拉松",
-    "name": "中新天津生态城半程马拉松",
-    "country": "中国",
-    "province": "天津",
-    "raceDate": "2026-04-12",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "杭州富阳半程马拉松",
-    "name": "杭州富阳半程马拉松",
-    "country": "中国",
-    "province": "浙江",
-    "raceDate": "2026-04-12",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "合肥紫蓬山半程马拉松",
-    "name": "合肥紫蓬山半程马拉松",
-    "country": "中国",
-    "province": "安徽",
-    "raceDate": "2026-04-12",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "三江半程马拉松",
-    "name": "三江半程马拉松",
-    "country": "中国",
-    "province": "广西",
-    "raceDate": "2026-04-12",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "富平半程马拉松",
-    "name": "富平半程马拉松",
-    "country": "中国",
-    "province": "陕西",
-    "raceDate": "2026-04-12",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "和县半程马拉松",
-    "name": "和县半程马拉松",
-    "country": "中国",
-    "province": "安徽",
-    "raceDate": "2026-04-19",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "曲阜半程马拉松",
-    "name": "曲阜半程马拉松",
-    "country": "中国",
-    "province": "山东",
-    "raceDate": "2026-04-19",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "德州马拉松",
-    "name": "德州马拉松",
-    "country": "中国",
-    "province": "山东",
-    "raceDate": "2026-04-19",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "民权马拉松",
-    "name": "民权马拉松",
-    "country": "中国",
-    "province": "河南",
-    "raceDate": "2026-04-19",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "济宁太白湖半程马拉松",
-    "name": "济宁太白湖半程马拉松",
-    "country": "中国",
-    "province": "山东",
-    "raceDate": "2026-10-25",
-    "regStatus": "open",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-10-17T03:43:20.671Z",
-    "officialSite": "https://ipaohui.saihuitong.com",
-    "regStart": "2026-05-18"
-  },
-  {
-    "id": "临朐半程马拉松",
-    "name": "临朐半程马拉松",
-    "country": "中国",
-    "province": "山东",
-    "raceDate": "2026-11-01",
-    "regStatus": "closed",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-10-26T14:52:03.623Z",
-    "regStart": "2026-07-23"
-  },
-  {
-    "id": "宁夏贺兰山东麓半程马拉松花季赛",
-    "name": "宁夏贺兰山东麓半程马拉松花季赛",
-    "country": "中国",
-    "province": "宁夏",
-    "raceDate": "2026-04-26",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "怀宁马拉松",
-    "name": "怀宁马拉松",
-    "country": "中国",
-    "province": "安徽",
-    "raceDate": "2026-04-26",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "招远黄金马拉松",
-    "name": "招远黄金马拉松",
-    "country": "中国",
-    "province": "山东",
-    "raceDate": "2026-11-22",
-    "regStatus": "open",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-09-09T01:24:04.088Z",
-    "regStart": "2026-08-17",
-    "regEnd": "2026-09-17"
-  },
-  {
-    "id": "于都半程马拉松",
-    "name": "于都半程马拉松",
-    "country": "中国",
-    "province": "江西",
-    "raceDate": "2026-05-10",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "青岛西海岸半程马拉松",
-    "name": "青岛西海岸半程马拉松",
-    "country": "中国",
-    "province": "山东",
-    "raceDate": "2026-05-17",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "乳山半程马拉松",
-    "name": "乳山半程马拉松",
-    "country": "中国",
-    "province": "山东",
-    "raceDate": "2026-05-17",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "沈阳皇姑半程马拉松",
-    "name": "沈阳皇姑半程马拉松",
-    "country": "中国",
-    "province": "辽宁",
-    "raceDate": "2026-05-30",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "宝清马拉松",
-    "name": "宝清马拉松",
-    "country": "中国",
-    "province": "黑龙江",
-    "raceDate": "2026-05-31",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "稷山马拉松",
-    "name": "稷山马拉松",
-    "country": "中国",
-    "province": "山西",
-    "raceDate": "2026-05-24",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "高平马拉松",
-    "name": "高平马拉松",
-    "country": "中国",
-    "province": "山西",
-    "raceDate": "2026-05-24",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "万峰林警察半程马拉松",
-    "name": "万峰林警察半程马拉松",
-    "country": "中国",
-    "province": "贵州",
-    "raceDate": "2026-05-17",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "普洱墨江半程马拉松",
-    "name": "普洱墨江半程马拉松",
-    "country": "中国",
-    "province": "云南",
-    "raceDate": "2026-10-25",
-    "regStatus": "pending",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-10-17T03:45:40.616Z",
-    "officialSite": "https://www.sichuanbojiesports.com/"
-  },
-  {
-    "id": "金秀半程马拉松",
-    "name": "金秀半程马拉松",
-    "country": "中国",
-    "province": "广西",
-    "raceDate": "2026-06-28",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "巴东野三关半程马拉松",
-    "name": "巴东野三关半程马拉松",
-    "country": "中国",
-    "province": "湖北",
-    "raceDate": "2026-08-16",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-08-21T22:49:45+08:00",
-    "officialSite": "http://www.badongmarathon.com/"
-  },
-  {
-    "id": "沈阳康平卧龙湖马拉松",
-    "name": "沈阳康平卧龙湖马拉松",
-    "country": "中国",
-    "province": "辽宁",
-    "raceDate": "2026-08-23",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-08-24T01:42:15.979Z",
-    "officialSite": "http://www.kangpingmarathon.luojiweiye.com/"
-  },
-  {
-    "id": "宁夏沙坡头半程马拉松",
-    "name": "宁夏沙坡头半程马拉松",
-    "country": "中国",
-    "province": "宁夏",
-    "raceDate": "2026-08-30",
-    "regStatus": "pending",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-08-29T04:17:39.051Z"
-  },
-  {
-    "id": "鹤庆半程马拉松",
-    "name": "鹤庆半程马拉松",
-    "country": "中国",
-    "province": "云南",
-    "raceDate": "2026-08-16",
-    "regStatus": "finished",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-08-24T01:42:21.354Z",
-    "officialSite": "https://heqing.sport-china.cn/"
-  },
-  {
-    "id": "塔城马拉松",
-    "name": "塔城马拉松",
-    "country": "中国",
-    "province": "新疆",
-    "raceDate": "2026-08-23",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-08-24T01:42:23.914Z"
-  },
-  {
-    "id": "贵州万峰林半程马拉松",
-    "name": "贵州万峰林半程马拉松",
-    "country": "中国",
-    "province": "贵州",
-    "raceDate": "2026-09-13",
-    "regStatus": "pending",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-09-09T01:24:06.490Z"
-  },
-  {
-    "id": "可克达拉半程马拉松",
-    "name": "可克达拉半程马拉松",
-    "country": "中国",
-    "province": "新疆",
-    "raceDate": "2026-09-05",
-    "regStatus": "pending",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-09-04T01:18:31.418Z"
-  },
-  {
-    "id": "长治马拉松",
-    "name": "长治马拉松",
-    "country": "中国",
-    "province": "山西",
-    "raceDate": "2026-09-13",
-    "regStatus": "pending",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-09-09T01:24:10.228Z"
-  },
-  {
-    "id": "长春莲花山半程马拉松",
-    "name": "天定山·山里院子 长春莲花山半程马拉松",
-    "country": "中国",
-    "province": "吉林",
-    "raceDate": "2026-09-06",
-    "regStatus": "pending",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-09-04T01:18:37.174Z",
-    "city": "长春",
-    "shortName": "长春莲花山半程马拉松"
-  },
-  {
-    "id": "长宁蜀南竹海半程马拉松",
-    "name": "长宁蜀南竹海半程马拉松",
-    "country": "中国",
-    "province": "四川",
-    "raceDate": "2026-09-27",
-    "regStatus": "pending",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-09-09T01:24:12.719Z"
-  },
-  {
-    "id": "宁夏贺兰山东麓半程马拉松金秋赛",
-    "name": "宁夏贺兰山东麓半程马拉松金秋赛",
-    "country": "中国",
-    "province": "宁夏",
-    "raceDate": "2026-09-20",
-    "regStatus": "pending",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-09-09T01:24:15.444Z"
-  },
-  {
-    "id": "丹东鸭绿江马拉松",
-    "name": "丹东鸭绿江马拉松",
-    "country": "中国",
-    "province": "辽宁",
-    "raceDate": "2026-09-27",
-    "regStatus": "pending",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-09-09T01:24:18.016Z"
-  },
-  {
-    "id": "潮白湿地半程马拉松",
-    "name": "潮白湿地半程马拉松",
-    "country": "中国",
-    "province": "河北",
-    "raceDate": "2026-10-01",
-    "regStatus": "closed",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-09-29T02:41:05.559Z"
-  },
-  {
-    "id": "宜都半程马拉松",
-    "name": "宜都半程马拉松",
-    "country": "中国",
-    "province": "湖北",
-    "raceDate": "2026-10-18",
-    "regStatus": "closed",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-09-28T06:12:44.350Z",
-    "regEnd": "2026-09-22"
-  },
-  {
-    "id": "重庆两江摇滚半程马拉松",
-    "name": "重庆两江摇滚半程马拉松",
-    "country": "中国",
-    "province": "重庆",
-    "raceDate": "2026-10-17",
-    "regStatus": "pending",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-10-16T14:37:18.061Z"
-  },
-  {
-    "id": "泰州马拉松",
-    "name": "泰州马拉松",
-    "country": "中国",
-    "province": "江苏",
-    "raceDate": "2026-10-25",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-09-28T06:13:47.218Z",
-    "officialSite": "http://www.taizhoucitymarathon.com/",
-    "regEnd": "2026-09-13",
-    "lotteryDate": "2026-09-24"
-  },
-  {
-    "id": "连云港连岛半程马拉松",
-    "name": "连云港·连岛半程马拉松",
-    "country": "中国",
-    "province": "江苏",
-    "raceDate": "2026-11-08",
-    "regStatus": "closed",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-10-16T14:37:46.175Z",
-    "regStart": "2026-08-12",
-    "lotteryDate": "2026-09-21",
-    "shortName": "连云港连岛半程马拉松",
-    "regEnd": "2026-09-08",
-    "needLottery": true,
-    "registrationChannels": [
-      {
-        "name": "连岛马拉松公众号",
-        "kind": "general",
-        "entranceType": "wechat_official",
-        "sourceUrl": "https://zuicool.com/event/38845",
-        "verifiedAt": "2026-11-07T01:43:52.858+08:00",
-        "status": "closed",
-        "entranceHint": "微信搜索「连岛马拉松」，进入报名系统查看赛事信息。",
-        "requirements": "预报名已于 9 月 8 日 18:00 结束。",
-        "regStart": "2026-08-12",
-        "regEnd": "2026-09-08"
-      }
-    ]
-  },
-  {
-    "id": "威海马拉松",
-    "name": "威海马拉松",
-    "country": "中国",
-    "province": "山东",
-    "raceDate": "2026-10-25",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-10-08T23:32:00.508Z",
-    "officialSite": "https://weihaimarathon.com",
-    "regStart": "2026-06-23",
-    "regEnd": "2026-07-15",
-    "lotteryDate": "2026-07-25"
-  },
-  {
-    "id": "重庆开州汉丰湖马拉松",
-    "name": "重庆开州汉丰湖马拉松",
-    "country": "中国",
-    "province": "重庆",
-    "raceDate": "2026-10-25",
-    "regStatus": "open",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-10-07T00:02:37.560Z",
-    "regStart": "2026-09-03",
-    "regEnd": "2026-10-07"
-  },
-  {
-    "id": "台州马拉松",
-    "name": "台州马拉松",
-    "country": "中国",
-    "province": "浙江",
-    "raceDate": "2026-11-15",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "unknown",
-    "updatedAt": "2026-10-17T03:46:24.320Z",
-    "regStart": "2026-09-15",
-    "regEnd": "2026-09-30",
-    "scaleNote": "12000人",
-    "feeFull": "150元",
-    "feeHalf": "100元",
-    "location": "浙江省台州市椒江区台州体育中心",
-    "needLottery": false,
-    "officialSite": "https://tz.zjim.org/",
-    "sources": [
-      {
-        "url": "https://tz.zjim.org/sb/articleview.jsf?article=764279997&code=760326906",
-        "scope": "registration",
-        "observedAt": "2026-10-17T04:30:00.000Z",
-        "verifiedAt": "2026-10-17T04:30:00.000Z"
-      },
-      {
-        "url": "https://www.zjtz.gov.cn/col/col1229049743/art/2026/art_91a71e02508a434bbd942fb60dc3f959.html",
-        "scope": "general",
-        "observedAt": "2026-10-17T04:30:00.000Z",
-        "verifiedAt": "2026-10-17T04:30:00.000Z"
-      }
-    ],
-    "registrationChannels": [
-      {
-        "name": "台州马拉松官网",
-        "kind": "general",
-        "url": "https://tz.zjim.org/",
-        "entranceType": "website",
-        "sourceUrl": "https://tz.zjim.org/sb/articleview.jsf?article=764279997&code=760326906",
-        "verifiedAt": "2026-10-17T04:30:00.000Z",
-        "status": "closed",
-        "regStart": "2026-09-15",
-        "regEnd": "2026-09-30",
-        "requirements": "先到先得、额满即止；报满后可走候补通道缴费递补"
-      }
-    ]
-  },
-  {
-    "id": "日照马拉松",
-    "name": "日照马拉松",
-    "country": "中国",
-    "province": "山东",
-    "raceDate": "2026-10-18",
-    "regStatus": "pending",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-10-07T23:56:24.603Z",
-    "regStart": "2026-07-01"
-  },
-  {
-    "id": "泰宁半程马拉松",
-    "name": "泰宁半程马拉松",
-    "country": "中国",
-    "province": "福建",
-    "raceDate": "2026-10-25",
-    "regStatus": "closed",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-10-05T23:35:04.609Z",
-    "regStart": "2026-07-02",
-    "lotteryDate": "2026-07-14"
-  },
-  {
-    "id": "汤河国家湿地公园半程马拉松",
-    "name": "汤河国家湿地公园半程马拉松",
-    "country": "中国",
-    "province": "河南",
-    "raceDate": "2026-10-25",
-    "regStatus": "pending",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-10-17T03:46:59.742Z"
-  },
-  {
-    "id": "扬州高邮大运河半程马拉松",
-    "name": "扬州高邮大运河半程马拉松",
-    "country": "中国",
-    "province": "江苏",
-    "raceDate": "2026-11-01",
-    "regStatus": "closed",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-09-09T01:24:49.439Z",
-    "regStart": "2026-08-07",
-    "regEnd": "2026-09-04",
-    "needLottery": true
-  },
-  {
-    "id": "金山平湖半程马拉松暨沪浙乡村半程马拉松",
-    "name": "金山平湖半程马拉松暨沪浙乡村半程马拉松",
-    "country": "中国",
-    "province": "上海",
-    "raceDate": "2026-11-15",
-    "regStatus": "closed",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-10-17T03:48:14.870Z",
-    "sources": [
-      {
-        "url": "https://www.jinshan.gov.cn/shfw-bmxx/20260901/878620.html",
-        "scope": "registration",
-        "observedAt": "2026-10-17T04:30:00.000Z",
-        "verifiedAt": "2026-10-17T04:30:00.000Z"
-      },
-      {
-        "url": "https://www.shanghai.gov.cn/nw15343/20261016/6153c12ed118425a9468448584e07819.html",
-        "scope": "category",
-        "observedAt": "2026-10-17T04:30:00.000Z",
-        "verifiedAt": "2026-10-17T04:30:00.000Z"
-      }
-    ],
-    "regStart": "2026-09-01",
-    "officialSite": "https://www.guolongsports.com/event?id=886743&mid=49897",
-    "scaleNote": "4000人",
-    "feeHalf": "150元",
-    "location": "上海市金山区廊下镇·浙江省平湖市广陈镇",
-    "needLottery": false,
-    "registrationChannels": [
-      {
-        "name": "国龙体育报名页",
-        "kind": "general",
-        "url": "https://www.guolongsports.com/event?id=886743&mid=49897",
-        "entranceType": "website",
-        "sourceUrl": "https://www.jinshan.gov.cn/shfw-bmxx/20260901/878620.html",
-        "verifiedAt": "2026-10-17T04:30:00.000Z",
-        "status": "closed",
-        "regStart": "2026-09-01",
-        "requirements": "先报先得、额满即止，不抽签；运营方国龙体育页面实测显示「报名已截止」"
-      }
-    ]
-  },
-  {
-    "id": "上海长滩半程马拉松",
-    "name": "上海长滩半程马拉松",
-    "country": "中国",
-    "province": "上海",
-    "raceDate": "2026-11-15",
-    "regStatus": "closed",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "unknown",
-    "updatedAt": "2026-10-17T03:49:01.715Z",
-    "regStart": "2026-08-26",
-    "regEnd": "2026-09-22",
-    "lotteryDate": "2026-09-28",
-    "needLottery": true,
-    "scaleNote": "8000人",
-    "feeHalf": "120元",
-    "location": "上海市宝山区",
-    "sources": [
-      {
-        "url": "http://m.sh.bendibao.com/news/308725.html",
-        "scope": "registration",
-        "observedAt": "2026-10-17T04:30:00.000Z",
-        "verifiedAt": "2026-10-17T04:30:00.000Z"
-      },
-      {
-        "url": "https://www.shio.gov.cn/TrueCMS/shxwbgs/ywts/content/e85aba0b-610b-4864-978e-d9a1d879b408.htm",
-        "scope": "general",
-        "observedAt": "2026-10-17T04:30:00.000Z",
-        "verifiedAt": "2026-10-17T04:30:00.000Z"
-      }
-    ],
-    "registrationChannels": [
-      {
-        "name": "微信公众号报名",
-        "kind": "general",
-        "entranceType": "wechat_official",
-        "entranceHint": "微信搜索「上海宝山」或「宝山体育」公众号报名（竞赛规程内的报名入口为二维码图片，本场无独立官网）",
-        "sourceUrl": "http://m.sh.bendibao.com/news/308725.html",
-        "verifiedAt": "2026-10-17T04:30:00.000Z",
-        "status": "closed",
-        "regStart": "2026-08-26",
-        "regEnd": "2026-09-22",
-        "requirements": "先缴费后抽签，抽签结果9月28日已公布，未中签退费"
-      }
-    ]
-  },
-  {
-    "id": "宁都红色马拉松",
-    "name": "宁都红色马拉松",
-    "country": "中国",
-    "province": "江西",
-    "raceDate": "2026-11-22",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-10-26T14:52:44.957Z",
-    "regEnd": "2026-10-25"
-  },
-  {
-    "id": "佛山市环两江稻田马拉松",
-    "name": "佛山市环两江稻田马拉松",
-    "country": "中国",
-    "province": "广东",
-    "raceDate": "2026-11-22",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-10-31T06:50:17.881Z",
-    "regStart": "2026-09-04",
-    "regEnd": "2026-10-16"
-  },
-  {
-    "id": "奉贤海湾森林半程马拉松",
-    "name": "奉贤海湾森林半程马拉松",
-    "country": "中国",
-    "province": "上海",
-    "raceDate": "2026-11-29",
-    "regStatus": "open",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-09-09T01:25:03.208Z",
-    "regStart": "2026-08-18",
-    "regEnd": "2026-09-17",
-    "needLottery": true,
-    "scaleNote": "约4000人"
-  },
-  {
-    "id": "富川马拉松",
-    "name": "富川马拉松",
-    "country": "中国",
-    "province": "广西",
-    "raceDate": "2026-11-08",
-    "regStatus": "pending",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-11-07T15:26:39.476Z",
-    "officialSite": "https://fuchuan.sport-china.cn"
-  },
-  {
-    "id": "珠海马拉松",
-    "name": "珠海马拉松",
-    "country": "中国",
-    "province": "广东",
-    "raceDate": "2026-12-06",
-    "regStatus": "pending",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-12-03T02:10:49.291Z"
   },
   {
     "id": "河源万绿湖马拉松",
@@ -3093,138 +50,35 @@
     "lotteryDate": "2026-11-23"
   },
   {
-    "id": "tokyo-marathon",
-    "name": "东京马拉松",
-    "country": "日本",
-    "city": "东京",
-    "raceDate": "2026-03-01",
-    "location": "东京都厅（起点）",
-    "regStatus": "finished",
-    "needLottery": true,
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "major",
-    "officialSite": "https://www.marathon.tokyo",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "boston-marathon",
-    "name": "波士顿马拉松",
-    "country": "美国",
-    "city": "波士顿",
-    "raceDate": "2026-04-20",
-    "location": "霍普金顿（起点）",
-    "regStatus": "finished",
-    "needLottery": false,
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "major",
-    "officialSite": "https://www.baa.org",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "london-marathon",
-    "name": "伦敦马拉松",
-    "country": "英国",
-    "city": "伦敦",
-    "raceDate": "2026-04-26",
-    "location": "格林威治公园（起点）",
-    "regStatus": "finished",
-    "needLottery": true,
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "major",
-    "officialSite": "https://www.tcslondonmarathon.com",
-    "updatedAt": "2026-08-21T16:00:00+08:00"
-  },
-  {
-    "id": "sydney-marathon",
-    "name": "悉尼马拉松",
-    "country": "澳大利亚",
-    "city": "悉尼",
-    "raceDate": "2026-08-30",
-    "location": "悉尼歌剧院（终点）",
-    "regStatus": "pending",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "major",
-    "officialSite": "https://sydneymarathon.com",
-    "updatedAt": "2026-08-29T04:18:48.408Z"
-  },
-  {
-    "id": "berlin-marathon",
-    "name": "柏林马拉松",
-    "country": "德国",
-    "city": "柏林",
-    "raceDate": "2026-09-27",
-    "location": "勃兰登堡门",
-    "regStatus": "closed",
-    "regStart": "2025-10-16",
-    "regEnd": "2025-11-13",
-    "needLottery": true,
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "major",
-    "officialSite": "https://www.bmw-berlin-marathon.com/",
-    "updatedAt": "2026-09-09T01:25:11.488Z"
-  },
-  {
-    "id": "chicago-marathon",
-    "name": "芝加哥马拉松",
-    "country": "美国",
-    "city": "芝加哥",
-    "raceDate": "2026-10-11",
-    "location": "格兰特公园",
-    "regStatus": "closed",
-    "needLottery": true,
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "major",
-    "officialSite": "https://www.chicagomarathon.com/",
-    "updatedAt": "2026-10-08T23:34:21.649Z"
-  },
-  {
-    "id": "nyc-marathon",
-    "name": "纽约马拉松",
-    "country": "美国",
-    "city": "纽约",
-    "raceDate": "2026-11-01",
-    "location": "中央公园（终点）",
-    "regStatus": "closed",
-    "needLottery": true,
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "major",
-    "officialSite": "https://www.nyrr.org/races/tcs-new-york-city-marathon",
-    "updatedAt": "2026-10-05T23:42:49.209Z",
-    "regStart": "2026-01-15",
-    "regEnd": "2026-07-31",
-    "lotteryDate": "2026-03-04"
-  },
-  {
     "id": "tokyo-marathon-2027",
     "name": "东京马拉松（2027·20周年）",
     "country": "日本",
     "city": "东京",
     "raceDate": "2027-03-07",
     "location": "东京都厅（起点）",
-    "regStart": "2026-08-05",
-    "regEnd": "2026-09-30",
-    "regStatus": "open",
+    "regStart": "2026-08-14",
+    "regEnd": "2026-08-28",
+    "regStatus": "closed",
     "needLottery": true,
     "events": [
       "全程马拉松"
     ],
     "category": "major",
     "officialSite": "https://www.marathon.tokyo",
-    "updatedAt": "2026-09-29T02:44:54.173Z"
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "lotteryDate": "2026-09-18",
+    "feeFull": "19,800 円",
+    "feeNote": "海外 USD 230；缴费至 2026-09-30 17:00 JST；大众抽签 2026-08-14 11:00→08-28 17:00 JST（慈善 06-24→07-09；半精英/ONE TOKYO GLOBAL 07-31→08-13）（2026-12-26 人工核验）",
+    "scaleFull": "40,000 人",
+    "scaleNote": "含轮椅项目（2026-12-26 人工核验）",
+    "sources": [
+      {
+        "url": "https://www.marathon.tokyo/en/participants/",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      }
+    ]
   },
   {
     "id": "london-marathon-2027",
@@ -3241,7 +95,7 @@
     ],
     "category": "major",
     "officialSite": "https://www.londonmarathonevents.co.uk/london-marathon",
-    "updatedAt": "2026-11-30T02:01:33.495Z",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
     "lotteryDate": "2026-07-09",
     "sources": [
       {
@@ -3251,39 +105,16 @@
         "verifiedAt": "2026-10-17T04:32:36.326Z"
       },
       {
-        "url": "https://www.londonmarathon.com/",
-        "observedAt": "2026-10-31T06:48:31.762Z",
-        "scope": "general"
-      }
-    ]
-  },
-  {
-    "id": "valencia-marathon",
-    "name": "瓦伦西亚马拉松",
-    "country": "西班牙",
-    "city": "瓦伦西亚",
-    "raceDate": "2026-12-06",
-    "location": "艺术科学城（终点）",
-    "regStatus": "pending",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "platinum",
-    "officialSite": "https://tickets.valenciaciudaddelrunning.com/#/EN/tienda",
-    "updatedAt": "2026-12-03T02:26:35.962Z",
-    "sources": [
-      {
-        "url": "https://tickets.valenciaciudaddelrunning.com/",
-        "observedAt": "2026-11-27T03:12:37.246Z",
-        "scope": "general"
-      },
-      {
-        "url": "https://tickets.valenciaciudaddelrunning.com/#/EN/tienda",
-        "observedAt": "2026-11-27T03:12:37.246Z",
-        "scope": "general"
+        "url": "https://www.londonmarathonevents.co.uk/ballot",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
       }
     ],
-    "lotteryDate": "2026-01-12"
+    "feeFull": "£275",
+    "feeNote": "英国居民 £79.99／国际 £275；首届「The Double」双日赛（4-24 男子/轮椅，4-25 女子/轮椅），共 100,000 人（2026-12-26 人工核验）",
+    "scaleFull": "100,000 人",
+    "scaleNote": "双日合计（2026-12-26 人工核验）"
   },
   {
     "id": "dubai-marathon",
@@ -3294,11 +125,11 @@
     "regStatus": "open",
     "events": [
       "全程马拉松",
-      "半程马拉松"
+      "10公里"
     ],
     "category": "platinum",
     "officialSite": "https://dubaimarathon.org/",
-    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
     "sources": [
       {
         "url": "https://dubaimarathon.ae/",
@@ -3335,11 +166,16 @@
         "scope": "registration",
         "verifiedAt": "2026-12-19T00:00:00.000Z",
         "observedAt": "2026-12-19T00:00:00.000Z"
+      },
+      {
+        "url": "https://www.dubaimarathon.org/race-info/how-to-register/",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
       }
     ],
-    "regEnd": "2027-01-16",
     "feeFull": "150 USD",
-    "feeNote": "10 公里 85 USD ／ 4 公里 50 USD（2027 届官网费率页，2026-12-19 人工核验）"
+    "feeNote": "10 公里 85 USD ／ 4 公里 50 USD（2027 届官网费率页，2026-12-19 人工核验）；报名截止日官网未公布（2026-12-26 人工核验）"
   },
   {
     "id": "rotterdam-marathon",
@@ -3354,12 +190,12 @@
     ],
     "category": "platinum",
     "officialSite": "https://www.nnmarathonrotterdam.nl",
-    "updatedAt": "2026-12-19T00:00:00.000Z",
-    "regStart": "2026-11-04",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "regStart": "2026-10-20",
     "scaleFull": "18,000 人",
     "scaleNote": "2026-11-04 开放当天售罄（此前 70,000 人预登记），官网仅开放候补名单；12 月组委会或与市政府确认是否追加名额",
     "feeFull": "€155",
-    "feeNote": "含号码布、亚瑟士价值 €30 短袖、奖牌与计时；3 月 1 日前报名可在号码布印姓名；KWF 慈善名额同样已无免费名额",
+    "feeNote": "含号码布、亚瑟士价值 €30 短袖、奖牌与计时；3 月 1 日前报名可在号码布印姓名；KWF 慈善名额同样已无免费名额；预登记 2026-10-20→11-03，一般付费报名 2026-11-04 14:00 开放（2026-12-26 人工核验）",
     "sources": [
       {
         "url": "https://nnmarathonrotterdam.nl/en/register/nn-marathon-rotterdam-2/",
@@ -3372,8 +208,16 @@
         "scope": "registration",
         "verifiedAt": "2026-12-19T00:00:00.000Z",
         "observedAt": "2026-12-19T00:00:00.000Z"
+      },
+      {
+        "url": "https://nnmarathonrotterdam.nl/en/pre-registration/",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
       }
-    ]
+    ],
+    "regEnd": "2026-11-03",
+    "needLottery": false
   },
   {
     "id": "sevilla-marathon",
@@ -3381,13 +225,13 @@
     "country": "西班牙",
     "city": "塞维利亚",
     "raceDate": "2027-02-21",
-    "regStatus": "open",
+    "regStatus": "closed",
     "events": [
       "全程马拉松"
     ],
     "category": "platinum",
     "officialSite": "https://www.zurichmaratonsevilla.es",
-    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
     "sources": [
       {
         "url": "https://www.zurichmaratonsevilla.es/",
@@ -3400,14 +244,27 @@
         "scope": "registration",
         "verifiedAt": "2026-12-19T00:00:00.000Z",
         "observedAt": "2026-12-19T00:00:00.000Z"
+      },
+      {
+        "url": "https://www.zurichmaratonsevilla.es/en/zms-regulations",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      },
+      {
+        "url": "https://www.zurichmaratonsevilla.es/en/zms-news-item/leer/260424-dorsales-agotados",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
       }
     ],
     "regStart": "2026-04-09",
-    "regEnd": "2027-02-15",
+    "regEnd": "2026-04-24",
     "scaleFull": "20,000 人",
-    "scaleNote": "官网写明 20,000 个号码布，额满即止（实际截止可早于 2027-02-15）",
+    "scaleNote": "官网写明 20,000 个号码布，2026-04-24 售罄（2026-12-26 人工核验）",
     "feeFull": "82.10 €",
-    "feeNote": "非塞维利亚省居民一般价（含管理费）；本省居民分档 20.85 €（至 2026-12-05）／41.74 €（至 2027-01-31）／62.61 €；候补名单 97.10 €；另加 5 € RFEA 单日执照（持安达卢西亚或全国联邦证、corredor Plus 免除）"
+    "feeNote": "非塞维利亚省居民一般价（含管理费）；本省居民分档 20.85 €（至 2026-12-05）／41.74 €（至 2027-01-31）／62.61 €；候补名单 97.10 €；另加 5 € RFEA 单日执照（持安达卢西亚或全国联邦证、corredor Plus 免除）",
+    "needLottery": false
   },
   {
     "id": "osaka-womens-marathon",
@@ -3421,7 +278,7 @@
     ],
     "category": "platinum",
     "officialSite": "https://www.osaka-marathon.jp",
-    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
     "regStart": "2026-10-13",
     "regEnd": "2026-12-08",
     "feeFull": "15,000 円",
@@ -3432,1206 +289,14 @@
         "scope": "registration",
         "verifiedAt": "2026-12-19T00:00:00.000Z",
         "observedAt": "2026-12-19T00:00:00.000Z"
-      }
-    ]
-  },
-  {
-    "id": "乌鲁木齐马拉松",
-    "name": "乌鲁木齐马拉松",
-    "country": "中国",
-    "province": "新疆",
-    "raceDate": "2026-09-13",
-    "regStatus": "pending",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-09T01:25:29.842Z",
-    "officialSite": "https://urumqimarathon.xempower.cn/"
-  },
-  {
-    "id": "黄河金岸吴忠马拉松",
-    "name": "黄河金岸吴忠马拉松",
-    "country": "中国",
-    "province": "宁夏",
-    "raceDate": "2026-09-13",
-    "regStatus": "pending",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-09T01:25:33.245Z",
-    "officialSite": "http://nxhhjamarathon.spoorts.cn/"
-  },
-  {
-    "id": "克拉玛依马拉松",
-    "name": "克拉玛依马拉松",
-    "country": "中国",
-    "province": "新疆",
-    "raceDate": "2026-09-26",
-    "regStatus": "pending",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-09T01:25:35.429Z",
-    "officialSite": "https://klmymarathon.xempower.cn/"
-  },
-  {
-    "id": "怀柔长城马拉松",
-    "name": "怀柔长城马拉松",
-    "country": "中国",
-    "province": "北京",
-    "raceDate": "2026-09-27",
-    "regStatus": "pending",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-09T01:25:38.003Z",
-    "officialSite": "https://www.huairougreatwallmarathon.com/"
-  },
-  {
-    "id": "玉溪马拉松",
-    "name": "玉溪马拉松",
-    "country": "中国",
-    "province": "云南",
-    "raceDate": "2026-10-03",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-28T06:19:41.786Z",
-    "officialSite": "https://www.sichuanbojiesports.com/",
-    "regStart": "2026-07-13",
-    "regEnd": "2026-08-21"
-  },
-  {
-    "id": "海淀马拉松",
-    "name": "海淀马拉松",
-    "country": "中国",
-    "province": "北京",
-    "raceDate": "2026-10-11",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-09T01:25:42.791Z",
-    "officialSite": "http://haidian-marathon.com/",
-    "regStart": "2026-07-15",
-    "regEnd": "2026-08-08"
-  },
-  {
-    "id": "东营马拉松",
-    "name": "东营马拉松",
-    "country": "中国",
-    "province": "山东",
-    "raceDate": "2026-10-18",
-    "regStatus": "pending",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-10-17T03:52:46.234Z",
-    "officialSite": "https://www.hhkmls.com/"
-  },
-  {
-    "id": "杭州湘湖半程马拉松",
-    "name": "杭州湘湖半程马拉松",
-    "country": "中国",
-    "province": "浙江",
-    "raceDate": "2026-10-18",
-    "regStatus": "closed",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-09T01:25:47.384Z",
-    "officialSite": "http://www.xianghumarathon.com/",
-    "regStart": "2026-08-21",
-    "regEnd": "2026-08-28"
-  },
-  {
-    "id": "随州马拉松",
-    "name": "随州马拉松",
-    "country": "中国",
-    "province": "湖北",
-    "raceDate": "2026-10-18",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-28T06:20:28.158Z",
-    "officialSite": "https://suizhou.sport-china.cn/",
-    "regStart": "2026-07-28",
-    "regEnd": "2026-09-12"
-  },
-  {
-    "id": "水富半程马拉松",
-    "name": "水富半程马拉松",
-    "country": "中国",
-    "province": "云南",
-    "raceDate": "2026-10-18",
-    "regStatus": "pending",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-10-17T03:53:05.245Z"
-  },
-  {
-    "id": "铁门关半程马拉松",
-    "name": "铁门关半程马拉松",
-    "country": "中国",
-    "province": "新疆",
-    "raceDate": "2026-10-18",
-    "regStatus": "closed",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-28T06:21:29.097Z",
-    "regEnd": "2026-09-27"
-  },
-  {
-    "id": "龙口马拉松",
-    "name": "龙口马拉松",
-    "country": "中国",
-    "province": "山东",
-    "raceDate": "2026-10-18",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-28T06:21:59.844Z",
-    "regStart": "2026-07-09",
-    "regEnd": "2026-07-24"
-  },
-  {
-    "id": "阳泉娘子关半程马拉松",
-    "name": "阳泉娘子关半程马拉松",
-    "country": "中国",
-    "province": "山西",
-    "raceDate": "2026-10-18",
-    "regStatus": "closed",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-28T06:22:30.297Z",
-    "regStart": "2026-08-03",
-    "regEnd": "2026-08-28",
-    "lotteryDate": "2026-09-03"
-  },
-  {
-    "id": "济南马拉松",
-    "name": "恒丰银行济南(泉城)马拉松",
-    "country": "中国",
-    "province": "山东",
-    "raceDate": "2026-10-25",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-28T06:52:27.292Z",
-    "officialSite": "http://jinanmarathon.iqilu.com/",
-    "regStart": "2026-08-20",
-    "lotteryDate": "2026-09-08",
-    "city": "济南",
-    "regEnd": "2026-09-01",
-    "scaleNote": "25000人",
-    "shortName": "济南马拉松"
-  },
-  {
-    "id": "成都马拉松",
-    "name": "成都马拉松",
-    "country": "中国",
-    "province": "四川",
-    "raceDate": "2026-10-25",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-28T06:52:50.836Z",
-    "officialSite": "http://chengdumarathon.cn/",
-    "regStart": "2026-06-10",
-    "regEnd": "2026-06-24"
-  },
-  {
-    "id": "宝鸡马拉松",
-    "name": "宝鸡马拉松",
-    "country": "中国",
-    "province": "陕西",
-    "raceDate": "2026-10-25",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-28T06:23:34.366Z",
-    "officialSite": "http://www.baoji-marathon.com",
-    "regStart": "2026-08-21",
-    "regEnd": "2026-09-05",
-    "lotteryDate": "2026-09-12"
-  },
-  {
-    "id": "襄阳马拉松",
-    "name": "襄阳马拉松",
-    "country": "中国",
-    "province": "湖北",
-    "raceDate": "2026-10-25",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-28T06:24:05.053Z",
-    "officialSite": "http://www.xiangyang-marathon.com/",
-    "regStart": "2026-07-30",
-    "regEnd": "2026-08-20"
-  },
-  {
-    "id": "杭州桐庐半程马拉松",
-    "name": "杭州桐庐半程马拉松",
-    "country": "中国",
-    "province": "浙江",
-    "raceDate": "2026-10-25",
-    "regStatus": "closed",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-28T06:24:24.681Z",
-    "regStart": "2026-07-31",
-    "regEnd": "2026-08-05",
-    "lotteryDate": "2026-08-10"
-  },
-  {
-    "id": "泗洪马拉松",
-    "name": "泗洪马拉松",
-    "country": "中国",
-    "province": "江苏",
-    "raceDate": "2026-10-25",
-    "regStatus": "open",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-09T01:26:16.824Z",
-    "officialSite": "http://jssh.xempower.cn/",
-    "regStart": "2026-08-10",
-    "regEnd": "2026-09-10"
-  },
-  {
-    "id": "昌平马拉松",
-    "name": "北京昌平马拉松",
-    "country": "中国",
-    "province": "北京",
-    "raceDate": "2026-10-25",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-28T06:25:09.780Z",
-    "regStart": "2026-08-27",
-    "city": "昌平区",
-    "regEnd": "2026-09-04",
-    "shortName": "昌平马拉松"
-  },
-  {
-    "id": "贺州半程马拉松",
-    "name": "贺州半程马拉松",
-    "country": "中国",
-    "province": "广西",
-    "raceDate": "2026-11-01",
-    "regStatus": "closed",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-10-31T06:54:45.415Z"
-  },
-  {
-    "id": "烟台马拉松",
-    "name": "烟台马拉松",
-    "country": "中国",
-    "province": "山东",
-    "raceDate": "2026-11-01",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-10-31T06:57:02.227Z",
-    "officialSite": "https://m.irunner.mobi/mix-race-apply/index.html?match_eng=6a0519d3eab65#/grid",
-    "regStart": "2026-05-20"
-  },
-  {
-    "id": "临沂马拉松",
-    "name": "临沂马拉松",
-    "country": "中国",
-    "province": "山东",
-    "raceDate": "2026-11-01",
-    "regStatus": "pending",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-10-07T02:20:48.172Z",
-    "officialSite": "https://linyi.sport-china.cn/",
-    "regStart": "2026-06-01"
-  },
-  {
-    "id": "宜昌马拉松",
-    "name": "宜昌马拉松",
-    "country": "中国",
-    "province": "湖北",
-    "raceDate": "2026-11-01",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-10-05T18:59:10.863Z",
-    "officialSite": "http://www.yichangmarathon.com",
-    "regStart": "2026-07-13",
-    "regEnd": "2026-09-08"
-  },
-  {
-    "id": "长嘉汇半程马拉松",
-    "name": "重庆(长嘉汇)半程马拉松",
-    "country": "中国",
-    "province": "重庆",
-    "raceDate": "2026-11-01",
-    "regStatus": "closed",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-10-05T23:46:41.341Z",
-    "officialSite": "https://www.cqnbmarathon.com/",
-    "regStart": "2026-07-15",
-    "regEnd": "2026-07-22",
-    "lotteryDate": "2026-07-30",
-    "city": "重庆",
-    "scaleNote": "16000人",
-    "shortName": "长嘉汇半程马拉松"
-  },
-  {
-    "id": "衡阳马拉松",
-    "name": "衡阳马拉松",
-    "country": "中国",
-    "province": "湖南",
-    "raceDate": "2026-11-01",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-10-31T06:57:50.330Z"
-  },
-  {
-    "id": "常州西太湖半程马拉松",
-    "name": "常州西太湖半程马拉松",
-    "country": "中国",
-    "province": "江苏",
-    "raceDate": "2026-11-01",
-    "regStatus": "closed",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-10-05T19:02:57.776Z",
-    "officialSite": "http://www.czxthmls.com/",
-    "regStart": "2026-08-27",
-    "regEnd": "2026-09-22",
-    "lotteryDate": "2026-09-27"
-  },
-  {
-    "id": "南昌赣江半程马拉松",
-    "name": "南昌赣江半程马拉松",
-    "country": "中国",
-    "province": "江西",
-    "raceDate": "2026-11-01",
-    "regStatus": "closed",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-10-29T11:31:57.174Z",
-    "officialSite": "https://nanchangganjiang.sport-china.cn",
-    "regStart": "2026-08-19",
-    "sources": [
-      {
-        "url": "https://nanchangganjiang.sport-china.cn",
-        "observedAt": "2026-10-29T11:20:57.568Z",
-        "scope": "general"
-      }
-    ],
-    "regEnd": "2026-09-29"
-  },
-  {
-    "id": "黄冈半程马拉松",
-    "name": "黄冈半程马拉松",
-    "country": "中国",
-    "province": "湖北",
-    "raceDate": "2026-11-08",
-    "regStatus": "open",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-10-17T04:32:36.326Z",
-    "officialSite": "http://huanggangmarathon.com/",
-    "sources": [
-      {
-        "url": "https://www.hgdaily.com.cn/w/3/ciye/4O1177O239053O0O1.html",
-        "scope": "raceDate",
-        "observedAt": "2026-10-17T04:32:01.650Z",
-        "verifiedAt": "2026-10-17T04:32:01.650Z"
       },
       {
-        "url": "http://huanggangmarathon.com/",
+        "url": "https://www.osaka-marathon.jp/english/rule_regulation/",
         "scope": "registration",
-        "observedAt": "2026-10-17T04:32:36.326Z",
-        "verifiedAt": "2026-10-17T04:32:36.326Z"
-      }
-    ],
-    "regStart": "2026-10-10",
-    "regEnd": "2026-10-22"
-  },
-  {
-    "id": "淮南马拉松",
-    "name": "淮南马拉松",
-    "country": "中国",
-    "province": "安徽",
-    "raceDate": "2026-11-01",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-10-26T14:58:41.562Z",
-    "regStart": "2026-07-15",
-    "regEnd": "2026-08-15",
-    "lotteryDate": "2026-08-25"
-  },
-  {
-    "id": "马鞍山采石矶半程马拉松",
-    "name": "马鞍山采石矶半程马拉松",
-    "country": "中国",
-    "province": "安徽",
-    "raceDate": "2026-11-01",
-    "regStatus": "closed",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-10-05T19:07:16.717Z",
-    "regStart": "2026-06-16",
-    "regEnd": "2026-07-16",
-    "lotteryDate": "2026-07-23"
-  },
-  {
-    "id": "德阳广汉三星堆半程马拉松",
-    "name": "德阳广汉三星堆半程马拉松",
-    "country": "中国",
-    "province": "四川",
-    "raceDate": "2026-11-01",
-    "regStatus": "closed",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-10-26T14:59:48.776Z",
-    "regStart": "2026-07-22",
-    "regEnd": "2026-08-21"
-  },
-  {
-    "id": "涪陵白鹤梁半程马拉松",
-    "name": "涪陵白鹤梁半程马拉松",
-    "country": "中国",
-    "province": "重庆",
-    "raceDate": "2026-11-08",
-    "regStatus": "open",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-10-05T23:51:46.146Z",
-    "regStart": "2026-08-20",
-    "regEnd": "2026-10-08"
-  },
-  {
-    "id": "兴安灵渠半程马拉松",
-    "name": "兴安灵渠半程马拉松",
-    "country": "中国",
-    "province": "广西",
-    "raceDate": "2026-11-01",
-    "regStatus": "closed",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-10-05T23:51:55.255Z",
-    "regStart": "2026-01-20",
-    "regEnd": "2026-02-28"
-  },
-  {
-    "id": "永州宁远九嶷山马拉松",
-    "name": "永州宁远九嶷山马拉松",
-    "country": "中国",
-    "province": "湖南",
-    "raceDate": "2026-11-01",
-    "regStatus": "pending",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-10-31T06:59:09.673Z"
-  },
-  {
-    "id": "西昌马拉松",
-    "name": "西昌马拉松",
-    "country": "中国",
-    "province": "四川",
-    "raceDate": "2026-11-07",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-10-11T13:17:21.070Z",
-    "regStart": "2026-05-28",
-    "regEnd": "2026-06-30"
-  },
-  {
-    "id": "无锡锡山宛山湖马拉松",
-    "name": "无锡锡山宛山湖马拉松",
-    "country": "中国",
-    "province": "江苏",
-    "raceDate": "2026-11-08",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-10-16T14:50:26.227Z",
-    "officialSite": "http://www.xishanmls.com/",
-    "regStart": "2026-05-30",
-    "regEnd": "2026-06-30",
-    "lotteryDate": "2026-07-10"
-  },
-  {
-    "id": "南通马拉松",
-    "name": "南通马拉松",
-    "country": "中国",
-    "province": "江苏",
-    "raceDate": "2026-11-08",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-09T01:27:03.798Z",
-    "regStart": "2026-08-12",
-    "regEnd": "2026-09-01",
-    "officialSite": "https://ntmls.irunner.mobi"
-  },
-  {
-    "id": "南京高淳马拉松",
-    "name": "南京高淳马拉松",
-    "country": "中国",
-    "province": "江苏",
-    "raceDate": "2026-11-08",
-    "regStatus": "open",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-09T01:27:06.529Z",
-    "officialSite": "http://www.gaochunmarathon.com/",
-    "regStart": "2026-09-09",
-    "regEnd": "2026-09-21",
-    "lotteryDate": "2026-09-25",
-    "needLottery": true,
-    "city": "南京市高淳区",
-    "scaleNote": "12000人",
-    "shortName": "高淳马拉松"
-  },
-  {
-    "id": "新余仙女湖马拉松",
-    "name": "新余仙女湖马拉松",
-    "country": "中国",
-    "province": "江西",
-    "raceDate": "2026-11-08",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-29T02:48:56.059Z",
-    "regStart": "2026-07-19",
-    "regEnd": "2026-08-31",
-    "lotteryDate": "2026-09-07"
-  },
-  {
-    "id": "顺德半程马拉松",
-    "name": "顺德半程马拉松",
-    "country": "中国",
-    "province": "广东",
-    "raceDate": "2026-11-08",
-    "regStatus": "closed",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-09T01:27:11.775Z",
-    "officialSite": "http://shunde-marathon.com/",
-    "regStart": "2026-08-10",
-    "regEnd": "2026-08-31",
-    "needLottery": true
-  },
-  {
-    "id": "常德柳叶湖马拉松",
-    "name": "常德柳叶湖马拉松",
-    "country": "中国",
-    "province": "湖南",
-    "raceDate": "2026-11-08",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-10-17T04:04:24.902Z",
-    "regStart": "2026-09-22",
-    "regEnd": "2026-10-09"
-  },
-  {
-    "id": "滁州马拉松",
-    "name": "滁州马拉松",
-    "country": "中国",
-    "province": "安徽",
-    "raceDate": "2026-04-19",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-29T02:49:24.522Z",
-    "regStart": "2026-03-17",
-    "regEnd": "2026-03-31"
-  },
-  {
-    "id": "眉山东坡马拉松",
-    "name": "眉山东坡马拉松",
-    "country": "中国",
-    "province": "四川",
-    "raceDate": "2026-11-08",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-10-11T13:20:57.701Z",
-    "regStart": "2026-07-06",
-    "regEnd": "2026-08-31"
-  },
-  {
-    "id": "杭州钱塘女子半程马拉松",
-    "name": "杭州钱塘女子半程马拉松",
-    "country": "中国",
-    "province": "浙江",
-    "raceDate": "2026-11-08",
-    "regStatus": "closed",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-10-17T04:06:14.878Z",
-    "regStart": "2026-07-24"
-  },
-  {
-    "id": "郴州马拉松",
-    "name": "郴州马拉松",
-    "country": "中国",
-    "province": "湖南",
-    "raceDate": "2026-11-08",
-    "regStatus": "pending",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-11-07T15:28:26.265Z",
-    "officialSite": "https://chenzhou.sport-china.cn/"
-  },
-  {
-    "id": "自贡市荣县大佛半程马拉松",
-    "name": "自贡市荣县大佛半程马拉松",
-    "country": "中国",
-    "province": "四川",
-    "raceDate": "2026-11-15",
-    "regStatus": "open",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-11-13T11:10:38.155Z",
-    "sources": [
-      {
-        "url": "http://www.zgm.cn/content/6ad1d60e85fc2",
-        "scope": "raceDate",
-        "observedAt": "2026-10-29T12:01:01.863Z",
-        "verifiedAt": "2026-10-29T12:01:01.863Z"
-      },
-      {
-        "url": "http://m.cd.bendibao.com/xiuxian/214983.shtm",
-        "scope": "registration",
-        "observedAt": "2026-10-29T12:01:01.863Z",
-        "verifiedAt": "2026-10-29T12:01:01.863Z"
-      },
-      {
-        "url": "https://gongga100.werun.hk/race/R6U4QjCGIrAYFtg3lhNB",
-        "scope": "registration",
-        "observedAt": "2026-11-07T01:43:52.858+08:00",
-        "verifiedAt": "2026-11-07T01:43:52.858+08:00"
-      }
-    ],
-    "regStart": "2026-10-10"
-  },
-  {
-    "id": "崇左马拉松",
-    "name": "崇左马拉松",
-    "country": "中国",
-    "province": "广西",
-    "raceDate": "2026-11-08",
-    "regStatus": "pending",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-11-07T15:29:38.184Z"
-  },
-  {
-    "id": "罗城半程马拉松",
-    "name": "罗城半程马拉松",
-    "country": "中国",
-    "province": "广西",
-    "raceDate": "2026-11-08",
-    "regStatus": "pending",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-11-07T15:29:55.439Z"
-  },
-  {
-    "id": "武汉光谷马拉松",
-    "name": "武汉光谷马拉松",
-    "country": "中国",
-    "province": "湖北",
-    "raceDate": "2026-11-15",
-    "regStatus": "open",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-09T01:27:36.809Z",
-    "officialSite": "https://guanggumarathon.mararun.com/",
-    "city": "武汉",
-    "regStart": "2026-09-03",
-    "regEnd": "2026-09-10",
-    "shortName": "光谷马拉松"
-  },
-  {
-    "id": "天目湖马拉松",
-    "name": "天目湖马拉松",
-    "country": "中国",
-    "province": "江苏",
-    "raceDate": "2026-11-15",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-10-16T14:53:44.601Z",
-    "officialSite": "https://tmhmarathon.xempower.cn/",
-    "regStart": "2026-09-12",
-    "regEnd": "2026-10-12",
-    "lotteryDate": "2026-10-16"
-  },
-  {
-    "id": "桂林马拉松",
-    "name": "桂林马拉松",
-    "country": "中国",
-    "province": "广西",
-    "raceDate": "2026-11-15",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-10-16T14:55:17.078Z",
-    "officialSite": "http://www.guilin-marathon.cn/",
-    "regStart": "2026-09-04",
-    "regEnd": "2026-10-15",
-    "lotteryDate": "2026-10-20"
-  },
-  {
-    "id": "池州马拉松",
-    "name": "池州马拉松",
-    "country": "中国",
-    "province": "安徽",
-    "raceDate": "2026-11-15",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-11-02T14:55:00.000Z",
-    "regStart": "2026-08-25",
-    "regEnd": "2026-09-10",
-    "lotteryDate": "2026-09-20",
-    "needLottery": true,
-    "scaleNote": "12000人",
-    "feeFull": "120元",
-    "feeHalf": "100元",
-    "sources": [
-      {
-        "url": "https://heilianapp.com/events/11365",
-        "scope": "registration",
-        "observedAt": "2026-11-02T12:47:34.736Z"
-      }
-    ],
-    "registrationChannels": [
-      {
-        "name": "最酷赛事报名",
-        "kind": "general",
-        "url": "https://reg.zuicool.com/55411",
-        "entranceType": "platform",
-        "sourceUrl": "https://zuicool.com/event/11365",
-        "verifiedAt": "2026-11-02T14:55:00.000Z",
-        "status": "closed",
-        "regStart": "2026-08-25",
-        "regEnd": "2026-09-10",
-        "requirements": "先缴费后抽签；报名 9-10 15:00 已截止，抽签结果 9-20 公布，未中签全额退费"
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
       }
     ]
-  },
-  {
-    "id": "杭州建德马拉松",
-    "name": "杭州建德马拉松",
-    "country": "中国",
-    "province": "浙江",
-    "raceDate": "2026-11-15",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-10-11T13:25:42.702Z",
-    "officialSite": "https://jiande.zjim.org/",
-    "regStart": "2026-09-02",
-    "regEnd": "2026-09-30"
-  },
-  {
-    "id": "横店马拉松",
-    "name": "横店马拉松",
-    "country": "中国",
-    "province": "浙江",
-    "raceDate": "2026-11-15",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-11-02T06:33:54.898Z",
-    "regStart": "2026-07-01",
-    "regEnd": "2026-09-16",
-    "registrationChannels": [
-      {
-        "name": "横店马拉松公众号",
-        "kind": "general",
-        "entranceType": "wechat_official",
-        "sourceUrl": "https://party.hudongba.com/party/pbt57.html",
-        "verifiedAt": "2026-11-07T01:43:52.858+08:00",
-        "status": "closed",
-        "entranceHint": "微信搜索「横店马拉松」公众号查看赛事信息。",
-        "requirements": "竞赛规程所列大众报名窗口已结束。",
-        "regStart": "2026-07-01",
-        "regEnd": "2026-09-16"
-      }
-    ]
-  },
-  {
-    "id": "诸暨西施半程马拉松",
-    "name": "诸暨西施半程马拉松",
-    "country": "中国",
-    "province": "浙江",
-    "raceDate": "2026-11-15",
-    "regStatus": "closed",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-10-26T15:03:44.346Z",
-    "regStart": "2026-08-12",
-    "regEnd": "2026-10-08"
-  },
-  {
-    "id": "璧山马拉松",
-    "name": "璧山马拉松",
-    "country": "中国",
-    "province": "重庆",
-    "raceDate": "2026-11-15",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "unknown",
-    "updatedAt": "2026-11-02T06:34:58.995Z",
-    "regStart": "2026-09-29",
-    "scaleNote": "10000人",
-    "feeFull": "180元",
-    "feeHalf": "150元",
-    "location": "璧山区人民广场",
-    "needLottery": false,
-    "sources": [
-      {
-        "url": "https://zuicool.com/news/archives/317431",
-        "scope": "registration",
-        "observedAt": "2026-10-17T04:30:00.000Z",
-        "verifiedAt": "2026-10-17T04:30:00.000Z"
-      }
-    ],
-    "registrationChannels": [
-      {
-        "name": "最酷赛事报名",
-        "kind": "general",
-        "entranceType": "platform",
-        "sourceUrl": "https://reg.zuicool.com/47924",
-        "verifiedAt": "2026-11-07T01:43:52.858+08:00",
-        "status": "closed",
-        "url": "https://reg.zuicool.com/47924",
-        "requirements": "最酷的全马和半马均已截止，具体关停时间未收录。 全马需报名截止前 24 个月内 1 次全马或 2 次半马完赛成绩。",
-        "regStart": "2026-09-29"
-      }
-    ]
-  },
-  {
-    "id": "衢州马拉松",
-    "name": "衢州马拉松",
-    "country": "中国",
-    "province": "浙江",
-    "raceDate": "2026-11-29",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-10-17T04:32:36.326Z",
-    "officialSite": "http://www.quzhoumarathon.cn/",
-    "sources": [
-      {
-        "url": "https://www.runninginchina.org/event/extra_view/5800.html",
-        "scope": "raceDate",
-        "observedAt": "2026-10-17T04:32:01.893Z",
-        "verifiedAt": "2026-10-17T04:32:01.893Z"
-      },
-      {
-        "url": "https://zuicool.com/news/archives/314349",
-        "scope": "registration",
-        "observedAt": "2026-10-17T04:32:36.326Z",
-        "verifiedAt": "2026-10-17T04:32:36.326Z"
-      }
-    ],
-    "regStart": "2026-09-09",
-    "regEnd": "2026-09-30",
-    "needLottery": true
-  },
-  {
-    "id": "腾冲马拉松",
-    "name": "腾冲马拉松",
-    "country": "中国",
-    "province": "云南",
-    "raceDate": "2026-11-22",
-    "regStatus": "pending",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-11-21T02:34:22.593Z",
-    "officialSite": "http://www.exprun.com/"
-  },
-  {
-    "id": "义乌半程马拉松",
-    "name": "义乌半程马拉松",
-    "country": "中国",
-    "province": "浙江",
-    "raceDate": "2026-11-22",
-    "regStatus": "closed",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-10-11T13:26:03.738Z",
-    "regStart": "2026-09-04",
-    "regEnd": "2026-09-24"
-  },
-  {
-    "id": "防城港马拉松",
-    "name": "防城港马拉松",
-    "country": "中国",
-    "province": "广西",
-    "raceDate": "2026-11-22",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-10-26T15:05:59.072Z",
-    "regStart": "2026-09-14",
-    "regEnd": "2026-10-14",
-    "lotteryDate": "2026-10-20"
-  },
-  {
-    "id": "六安马拉松",
-    "name": "六安马拉松",
-    "country": "中国",
-    "province": "安徽",
-    "raceDate": "2026-11-22",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-28T06:27:40.064Z",
-    "officialSite": "http://anhuijingti.saihuitong.com/",
-    "regStart": "2026-09-07",
-    "regEnd": "2026-09-27"
-  },
-  {
-    "id": "永定土楼半程马拉松",
-    "name": "永定土楼半程马拉松",
-    "country": "中国",
-    "province": "福建",
-    "raceDate": "2026-11-22",
-    "regStatus": "open",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "unknown",
-    "updatedAt": "2026-10-29T11:36:10.493Z",
-    "officialSite": "https://yongding.sport-china.cn",
-    "regStart": "2026-09-10",
-    "regEnd": "2026-10-31",
-    "scaleNote": "5000人",
-    "feeHalf": "138元",
-    "location": "福建省龙岩市永定区土楼风情街",
-    "needLottery": false,
-    "sources": [
-      {
-        "url": "https://yongding.sport-china.cn/doc/1049/8197",
-        "scope": "registration",
-        "observedAt": "2026-10-17T04:30:00.000Z",
-        "verifiedAt": "2026-10-17T04:30:00.000Z"
-      }
-    ],
-    "registrationChannels": [
-      {
-        "name": "永定土楼半马官网",
-        "kind": "general",
-        "url": "https://yongding.sport-china.cn",
-        "entranceType": "website",
-        "sourceUrl": "https://yongding.sport-china.cn/doc/1049/8197",
-        "verifiedAt": "2026-10-17T04:30:00.000Z",
-        "status": "open",
-        "regStart": "2026-09-10",
-        "regEnd": "2026-10-31",
-        "requirements": "先报先得、额满即止，不抽签；报名后需审核资料，退费系统10月10日18:00关闭"
-      }
-    ]
-  },
-  {
-    "id": "绍兴马拉松",
-    "name": "绍兴马拉松",
-    "country": "中国",
-    "province": "浙江",
-    "raceDate": "2026-11-29",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-11-02T06:36:08.817Z",
-    "officialSite": "http://www.sxym.org.cn/",
-    "regStart": "2026-08-26",
-    "regEnd": "2026-09-06",
-    "lotteryDate": "2026-09-18"
-  },
-  {
-    "id": "杭州千岛湖马拉松",
-    "name": "杭州千岛湖马拉松",
-    "country": "中国",
-    "province": "浙江",
-    "raceDate": "2026-11-29",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-10-16T14:58:36.279Z",
-    "officialSite": "https://qiandaohu.zjim.org/",
-    "city": "杭州",
-    "regStart": "2026-08-26",
-    "shortName": "千岛湖马拉松",
-    "regEnd": "2026-10-10"
-  },
-  {
-    "id": "常州长荡湖马拉松",
-    "name": "常州长荡湖马拉松",
-    "country": "中国",
-    "province": "江苏",
-    "raceDate": "2026-11-29",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-10-29T11:36:46.025Z",
-    "officialSite": "http://www.carmmarathon.cn/",
-    "regStart": "2026-08-28",
-    "regEnd": "2026-10-16",
-    "lotteryDate": "2026-10-21"
-  },
-  {
-    "id": "黄山马拉松",
-    "name": "黄山马拉松",
-    "country": "中国",
-    "province": "安徽",
-    "raceDate": "2026-11-29",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-10-26T15:10:42.780Z",
-    "regStart": "2026-08-27",
-    "regEnd": "2026-09-10"
   },
   {
     "id": "惠州马拉松",
@@ -4662,489 +327,6 @@
     "needLottery": true
   },
   {
-    "id": "仙游马拉松",
-    "name": "仙游马拉松",
-    "country": "中国",
-    "province": "福建",
-    "raceDate": "2026-11-29",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-11-07T15:31:01.373Z",
-    "lotteryDate": "2026-10-15",
-    "regEnd": "2026-10-08"
-  },
-  {
-    "id": "婺源马拉松",
-    "name": "婺源马拉松",
-    "country": "中国",
-    "province": "江西",
-    "raceDate": "2026-11-29",
-    "regStatus": "pending",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-11-27T03:15:54.493Z"
-  },
-  {
-    "id": "阳江海陵岛马拉松",
-    "name": "阳江海陵岛马拉松",
-    "country": "中国",
-    "province": "广东",
-    "raceDate": "2026-12-20",
-    "regStatus": "open",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-11-13T11:12:15.461Z",
-    "sources": [
-      {
-        "url": "https://www.yjrb.com.cn/content/c352492.html",
-        "scope": "raceDate",
-        "observedAt": "2026-10-17T04:32:02.178Z",
-        "verifiedAt": "2026-10-17T04:32:02.178Z"
-      },
-      {
-        "url": "https://www.yjrb.com.cn/content/c352492.html",
-        "scope": "registration",
-        "observedAt": "2026-10-17T04:32:36.326Z",
-        "verifiedAt": "2026-10-17T04:32:36.326Z"
-      }
-    ],
-    "regEnd": "2026-11-20",
-    "registrationChannels": [
-      {
-        "name": "最酷赛事报名",
-        "kind": "general",
-        "entranceType": "platform",
-        "sourceUrl": "https://reg.zuicool.com/84762",
-        "verifiedAt": "2026-11-07T01:43:52.858+08:00",
-        "status": "open",
-        "url": "https://reg.zuicool.com/84762",
-        "requirements": "最酷报名页列明 11 月 20 日 18:00 截止。",
-        "regEnd": "2026-11-20"
-      }
-    ]
-  },
-  {
-    "id": "玉环半程马拉松",
-    "name": "玉环半程马拉松",
-    "country": "中国",
-    "province": "浙江",
-    "raceDate": "2026-12-06",
-    "regStatus": "closed",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-11-21T03:02:55.046Z",
-    "officialSite": "https://yuhuan.zjim.org/",
-    "sources": [
-      {
-        "url": "https://yuhuan.zjim.org/sb/articleview.jsf?code=756457407&article=761497634",
-        "scope": "raceDate",
-        "observedAt": "2026-11-14T10:59:07.449Z",
-        "verifiedAt": "2026-11-14T10:59:07.449Z"
-      }
-    ],
-    "regStart": "2026-09-02",
-    "regEnd": "2026-10-11"
-  },
-  {
-    "id": "上合昆明马拉松",
-    "name": "上合昆明马拉松",
-    "country": "中国",
-    "province": "云南",
-    "raceDate": "2026-12-06",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-11-22T02:06:27.112Z",
-    "officialSite": "http://www.sco-marathon.com/",
-    "sources": [
-      {
-        "url": "https://www.sco-marathon.com/",
-        "observedAt": "2026-11-22T02:00:31.569Z",
-        "scope": "general"
-      }
-    ],
-    "regStart": "2026-11-12",
-    "regEnd": "2026-11-18"
-  },
-  {
-    "id": "温州马拉松",
-    "name": "温州马拉松",
-    "country": "中国",
-    "province": "浙江",
-    "raceDate": "2026-11-22",
-    "regStatus": "open",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-09-16T03:02:13.661Z",
-    "officialSite": "http://www.wzim.org/",
-    "regStart": "2026-09-08",
-    "regEnd": "2026-09-20"
-  },
-  {
-    "id": "赣州马拉松",
-    "name": "赣州马拉松",
-    "country": "中国",
-    "province": "江西",
-    "raceDate": "2026-12-06",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-11-21T03:40:59.127Z",
-    "lotteryDate": "2026-11-01",
-    "regStart": "2026-10-14",
-    "regEnd": "2026-10-22"
-  },
-  {
-    "id": "厦门海沧半程马拉松",
-    "name": "厦门海沧半程马拉松",
-    "country": "中国",
-    "province": "福建",
-    "raceDate": "2026-12-06",
-    "regStatus": "closed",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-11-13T11:15:43.940Z",
-    "officialSite": "https://www.xmhaicangmarathon.com/",
-    "regStart": "2026-09-17",
-    "regEnd": "2026-10-08"
-  },
-  {
-    "id": "云浮新兴半程马拉松",
-    "name": "云浮新兴半程马拉松",
-    "country": "中国",
-    "province": "广东",
-    "raceDate": "2026-12-06",
-    "regStatus": "closed",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-12-03T02:43:16.366Z",
-    "regStart": "2026-08-03",
-    "regEnd": "2026-11-06"
-  },
-  {
-    "id": "澄迈半程马拉松",
-    "name": "澄迈半程马拉松",
-    "country": "中国",
-    "province": "海南",
-    "raceDate": "2026-12-06",
-    "regStatus": "open",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-11-02T14:55:00.000Z",
-    "officialSite": "https://chengmai.jinshensports.com",
-    "regStart": "2026-09-09",
-    "regEnd": "2026-11-06",
-    "scaleNote": "6000人",
-    "sources": [
-      {
-        "url": "https://heilianapp.com/events/89590",
-        "scope": "registration",
-        "observedAt": "2026-11-02T12:47:34.736Z"
-      }
-    ],
-    "registrationChannels": [
-      {
-        "name": "最酷赛事报名",
-        "kind": "general",
-        "url": "https://reg.zuicool.com/56580",
-        "entranceType": "platform",
-        "sourceUrl": "https://zuicool.com/event/89590",
-        "verifiedAt": "2026-11-02T14:55:00.000Z",
-        "status": "open",
-        "regStart": "2026-09-09",
-        "regEnd": "2026-11-06",
-        "requirements": "不抽签、先报先得、额满即止；18 周岁以上，报名截止日前 24 个月内 2 次 10 公里及以上成绩，需上传完赛证书"
-      }
-    ]
-  },
-  {
-    "id": "忠县马拉松",
-    "name": "忠县马拉松",
-    "country": "中国",
-    "province": "重庆",
-    "raceDate": "2026-12-06",
-    "regStatus": "open",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "unknown",
-    "updatedAt": "2026-11-13T11:17:01.948Z",
-    "regStart": "2026-10-15",
-    "scaleNote": "8000人",
-    "feeFull": "150元",
-    "feeHalf": "120元",
-    "location": "重庆市忠县忠义广场",
-    "needLottery": false,
-    "sources": [
-      {
-        "url": "https://m.sohu.com/a/1088104691_121123701",
-        "scope": "registration",
-        "observedAt": "2026-10-17T04:30:00.000Z",
-        "verifiedAt": "2026-10-17T04:30:00.000Z"
-      }
-    ],
-    "registrationChannels": [
-      {
-        "name": "最酷赛事报名",
-        "kind": "general",
-        "entranceType": "platform",
-        "sourceUrl": "https://reg.zuicool.com/59372",
-        "verifiedAt": "2026-11-07T01:43:52.858+08:00",
-        "status": "open",
-        "url": "https://reg.zuicool.com/59372",
-        "requirements": "最酷报名页列明 11 月 15 日 23:59 截止，先报先得、额满即止。",
-        "regStart": "2026-10-15",
-        "regEnd": "2026-11-15"
-      }
-    ],
-    "regEnd": "2026-11-15"
-  },
-  {
-    "id": "琼海博鳌马拉松",
-    "name": "琼海博鳌马拉松",
-    "country": "中国",
-    "province": "海南",
-    "raceDate": "2026-12-12",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-12-03T02:55:03.585Z"
-  },
-  {
-    "id": "宁德马拉松",
-    "name": "宁德马拉松",
-    "country": "中国",
-    "province": "福建",
-    "raceDate": "2026-12-12",
-    "regStatus": "open",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "unknown",
-    "updatedAt": "2026-11-13T11:17:59.470Z",
-    "regStart": "2026-09-30",
-    "regEnd": "2026-11-20",
-    "scaleNote": "12000人",
-    "feeFull": "168元",
-    "feeHalf": "139元",
-    "location": "福建省宁德市",
-    "needLottery": false,
-    "sources": [
-      {
-        "url": "https://m.toutiao.com/article/7691159780848763455/",
-        "scope": "registration",
-        "observedAt": "2026-10-17T04:30:00.000Z",
-        "verifiedAt": "2026-10-17T04:30:00.000Z"
-      }
-    ],
-    "registrationChannels": [
-      {
-        "name": "第一赛道 APP",
-        "kind": "general",
-        "entranceType": "app",
-        "sourceUrl": "https://ningde.sport-china.cn/doc/1091/8523",
-        "verifiedAt": "2026-11-07T01:43:52.858+08:00",
-        "status": "open",
-        "entranceHint": "打开「第一赛道」APP，选择「赛事」→「线下赛」→「2026宁德马拉松」。",
-        "requirements": "规程列明 11 月 20 日 18:00 截止，先到先得、额满即止。",
-        "regStart": "2026-09-30",
-        "regEnd": "2026-11-20"
-      }
-    ]
-  },
-  {
-    "id": "武夷山马拉松",
-    "name": "武夷山马拉松",
-    "country": "中国",
-    "province": "福建",
-    "raceDate": "2026-11-22",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-11-02T14:55:00.000Z",
-    "sources": [
-      {
-        "url": "https://www.greatwuyi.com/bdxw/content/202609/07/c1597044.html",
-        "scope": "raceDate",
-        "observedAt": "2026-11-02T07:11:22.580Z",
-        "verifiedAt": "2026-11-02T07:11:22.580Z"
-      },
-      {
-        "url": "https://heilianapp.com/events/98513",
-        "scope": "registration",
-        "observedAt": "2026-11-02T12:47:34.736Z"
-      }
-    ],
-    "regStart": "2026-09-22",
-    "regEnd": "2026-11-06",
-    "scaleNote": "12000人",
-    "registrationChannels": [
-      {
-        "name": "最酷赛事报名",
-        "kind": "general",
-        "entranceType": "platform",
-        "sourceUrl": "https://reg.zuicool.com/94828",
-        "verifiedAt": "2026-11-07T01:43:52.858+08:00",
-        "status": "closed",
-        "url": "https://reg.zuicool.com/94828",
-        "requirements": "最酷报名页所列窗口至 11 月 6 日 18:00，先报先得、额满即止。 不抽签；全马需 24 个月内 1 次全马或 2 次半马成绩，半马需 2 次 10 公里及以上成绩。",
-        "regStart": "2026-09-22",
-        "regEnd": "2026-11-06"
-      }
-    ]
-  },
-  {
-    "id": "南宁马拉松",
-    "name": "南宁马拉松",
-    "country": "中国",
-    "province": "广西",
-    "raceDate": "2026-12-20",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-11-22T02:08:34.419Z",
-    "officialSite": "https://www.nanning-marathon.com",
-    "regStart": "2026-10-20",
-    "regEnd": "2026-11-01",
-    "lotteryDate": "2026-11-05"
-  },
-  {
-    "id": "深圳南山半程马拉松",
-    "name": "深圳南山半程马拉松",
-    "country": "中国",
-    "province": "广东",
-    "raceDate": "2026-12-20",
-    "regStatus": "closed",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-12-12T02:36:57.977Z",
-    "officialSite": "https://www.szns-marathon.com",
-    "regStart": "2026-11-22",
-    "regEnd": "2026-11-25"
-  },
-  {
-    "id": "厦门环东半程马拉松",
-    "name": "厦门环东半程马拉松",
-    "country": "中国",
-    "province": "福建",
-    "raceDate": "2026-12-20",
-    "regStatus": "closed",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-11-21T05:20:24.614Z",
-    "officialSite": "http://xiamenhuandongmarathon.com/",
-    "regStart": "2026-09-16",
-    "regEnd": "2026-10-06",
-    "lotteryDate": "2026-10-16"
-  },
-  {
-    "id": "儋州马拉松",
-    "name": "儋州马拉松",
-    "country": "中国",
-    "province": "海南",
-    "raceDate": "2026-12-20",
-    "regStatus": "open",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-11-07T15:35:24.535Z",
-    "officialSite": "http://danma.cn/",
-    "regStart": "2026-09-16",
-    "regEnd": "2026-11-12",
-    "scaleNote": "11000人",
-    "feeFull": "180元/人",
-    "feeHalf": "160元/人",
-    "sources": [
-      {
-        "url": "https://heilianapp.com/events/89955",
-        "scope": "registration",
-        "observedAt": "2026-11-02T12:47:34.736Z"
-      }
-    ],
-    "registrationChannels": [
-      {
-        "name": "最酷赛事报名",
-        "kind": "general",
-        "url": "https://reg.zuicool.com/55770",
-        "entranceType": "platform",
-        "sourceUrl": "https://reg.zuicool.com/55770",
-        "verifiedAt": "2026-11-07T01:43:52.858+08:00",
-        "status": "open",
-        "regStart": "2026-09-16",
-        "regEnd": "2026-11-12",
-        "requirements": "额满即止；报名费马拉松 180 元/人、半程 160 元/人；公告原窗口 9-16 至 10-30，报名页已延至 11-12 23:59"
-      }
-    ]
-  },
-  {
-    "id": "江门马拉松",
-    "name": "江门马拉松",
-    "country": "中国",
-    "province": "广东",
-    "raceDate": "2026-12-20",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-10-11T13:30:20.824Z",
-    "officialSite": "https://jiangmen.sport-china.cn/",
-    "regStart": "2026-09-07",
-    "regEnd": "2026-10-31",
-    "needLottery": true,
-    "registrationChannels": [
-      {
-        "name": "第一赛道 APP",
-        "kind": "general",
-        "entranceType": "app",
-        "sourceUrl": "https://m.21jingji.com/article/20260907/herald/ae7a4b31053c9820fbce2b5c810ed595.html",
-        "verifiedAt": "2026-11-07T01:43:52.858+08:00",
-        "status": "closed",
-        "entranceHint": "在「第一赛道」APP 或「江门马拉松」微信公众号查看赛事和报名结果。",
-        "requirements": "江门发布公告所列大众报名于 10 月 31 日 18:00 截止。",
-        "regStart": "2026-09-07",
-        "regEnd": "2026-10-31"
-      }
-    ]
-  },
-  {
     "id": "重庆半程马拉松",
     "name": "重庆半程马拉松",
     "country": "中国",
@@ -5173,27 +355,6 @@
     "category": "A",
     "updatedAt": "2026-12-13T13:23:11.476Z",
     "officialSite": "https://sanya-marathon.irunner.mobi/"
-  },
-  {
-    "id": "莆田马拉松",
-    "name": "莆田马拉松",
-    "country": "中国",
-    "province": "福建",
-    "raceDate": "2026-12-20",
-    "regStatus": "pending",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-12-13T13:28:01.123Z",
-    "sources": [
-      {
-        "url": "https://view.inews.qq.com/a/LNK2026110636849600/",
-        "scope": "raceDate",
-        "observedAt": "2026-12-13T13:28:01.123Z",
-        "verifiedAt": "2026-12-13T13:28:01.123Z"
-      }
-    ]
   },
   {
     "id": "横琴马拉松",
@@ -5299,101 +460,13 @@
     ]
   },
   {
-    "id": "seoul-marathon",
-    "name": "首尔马拉松",
-    "country": "韩国",
-    "city": "首尔",
-    "raceDate": "2026-03-15",
-    "location": "光化门广场（起点）",
-    "regStatus": "finished",
-    "events": [
-      "全程马拉松"
-    ],
-    "scaleNote": "40000人",
-    "category": "platinum",
-    "officialSite": "https://seoul-marathon.com",
-    "updatedAt": "2026-08-24T10:30:00+08:00"
-  },
-  {
-    "id": "singapore-marathon",
-    "name": "新加坡马拉松",
-    "country": "新加坡",
-    "city": "新加坡",
-    "raceDate": "2026-12-06",
-    "location": "F1 Pit Building（起点）",
-    "regEnd": "2026-10-25",
-    "regStatus": "pending",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "gold",
-    "officialSite": "https://singaporeinternationalmarathon.com",
-    "updatedAt": "2026-10-11T13:34:14.313Z"
-  },
-  {
-    "id": "dunhuang-half-marathon",
-    "name": "敦煌半程马拉松",
-    "country": "中国",
-    "province": "甘肃",
-    "city": "敦煌",
-    "raceDate": "2026-09-13",
-    "location": "敦煌市花雨中路",
-    "regStart": "2026-07-25",
-    "regEnd": "2026-08-20",
-    "regStatus": "closed",
-    "events": [
-      "半程马拉松"
-    ],
-    "scaleNote": "4000人",
-    "feeHalf": "120元",
-    "category": "B",
-    "updatedAt": "2026-09-08T01:24:51.553Z"
-  },
-  {
-    "id": "korla-half-marathon",
-    "name": "库尔勒半程马拉松",
-    "country": "中国",
-    "province": "新疆",
-    "city": "库尔勒",
-    "raceDate": "2026-10-25",
-    "location": "鸿雁广场",
-    "regStart": "2026-08-01",
-    "regEnd": "2026-09-09",
-    "regStatus": "open",
-    "events": [
-      "半程马拉松"
-    ],
-    "scaleNote": "4000人",
-    "feeHalf": "120元",
-    "category": "B",
-    "updatedAt": "2026-09-08T01:24:54.823Z"
-  },
-  {
-    "id": "2026广州番禺大夫山·城市山径赛-2026",
-    "name": "2026广州番禺大夫山·城市山径赛",
-    "country": "中国",
-    "province": "广东",
-    "city": "广州",
-    "raceDate": "2026-09-19",
-    "regStart": "2026-08-12",
-    "regEnd": "2026-09-01",
-    "regStatus": "closed",
-    "events": [
-      "骏行组·15km",
-      "驹乐组·5km"
-    ],
-    "category": "B",
-    "updatedAt": "2026-09-08T01:24:59.955Z"
-  },
-  {
     "id": "2027名古屋女子马拉松-2027",
     "name": "2027名古屋女子马拉松",
     "country": "日本",
     "city": "名古屋",
     "raceDate": "2027-03-14",
     "regStart": "2026-08-11",
-    "regEnd": "2026-08-24",
+    "regEnd": "2026-12-25",
     "regStatus": "closed",
     "scaleNote": "22000人",
     "events": [
@@ -5401,116 +474,23 @@
     ],
     "category": "platinum",
     "officialSite": "https://womens-marathon.nagoya",
-    "updatedAt": "2026-12-13T14:13:19.201Z"
-  },
-  {
-    "id": "2026 “两园一河”·永定河半程马拉松-2026",
-    "name": "2026 “两园一河”·永定河半程马拉松",
-    "country": "中国",
-    "province": "北京",
-    "city": "北京",
-    "raceDate": "2026-09-26",
-    "regStatus": "pending",
-    "scaleNote": "5000人",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-09-08T01:25:08.020Z"
-  },
-  {
-    "id": "2026象山半程马拉松-2026",
-    "name": "2026象山半程马拉松",
-    "country": "中国",
-    "province": "浙江",
-    "city": "宁波",
-    "raceDate": "2026-11-08",
-    "regStart": "2026-08-24",
-    "regEnd": "2026-09-13",
-    "regStatus": "open",
-    "events": [
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-09-08T01:25:12.617Z"
-  },
-  {
-    "id": "2026肇庆马拉松-2026",
-    "name": "2026肇庆马拉松",
-    "country": "中国",
-    "province": "广东",
-    "city": "肇庆",
-    "raceDate": "2026-11-29",
-    "regStart": "2026-08-25",
-    "regEnd": "2026-10-23",
-    "regStatus": "closed",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "unknown",
-    "updatedAt": "2026-10-29T11:52:11.353Z",
-    "needLottery": true,
-    "scaleNote": "15000人",
-    "location": "肇庆市七星岩牌坊广场",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "feeFull": "25,000 円",
+    "feeNote": "海外早鸟 24,000 円（8/11 起）／海外常规 25,000 円（8/25 起）；日本一般抽签 19,000 円（2026-09-17 至 09-24）；海外另收手续费（2026-12-26 人工核验）",
     "sources": [
       {
-        "url": "http://zuicool.com/news/archives/312605",
+        "url": "https://womens-marathon.nagoya/en/entry/",
         "scope": "registration",
-        "observedAt": "2026-10-17T04:30:00.000Z",
-        "verifiedAt": "2026-10-17T04:30:00.000Z"
-      }
-    ],
-    "registrationChannels": [
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      },
       {
-        "name": "最酷赛事报名",
-        "kind": "general",
-        "url": "https://reg.zuicool.com/63767",
-        "entranceType": "platform",
-        "sourceUrl": "http://zuicool.com/news/archives/312605",
-        "verifiedAt": "2026-10-17T04:30:00.000Z",
-        "status": "open",
-        "regStart": "2026-08-25",
-        "regEnd": "2026-10-23"
+        "url": "https://womens-marathon.nagoya/outline/general/",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
       }
     ]
-  },
-  {
-    "id": "2026杭州—阿克苏同心杯马拉松-2026",
-    "name": "2026杭州—阿克苏同心杯马拉松",
-    "country": "中国",
-    "province": "新疆",
-    "city": "阿克苏",
-    "raceDate": "2026-10-18",
-    "regStart": "2026-08-05",
-    "regEnd": "2026-09-10",
-    "regStatus": "open",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-09-09T00:25:38.099Z"
-  },
-  {
-    "id": "2026汕头马拉松-2026",
-    "name": "2026汕头马拉松",
-    "country": "中国",
-    "province": "广东",
-    "city": "汕头",
-    "raceDate": "2026-12-20",
-    "regStart": "2026-09-10",
-    "regEnd": "2026-09-28",
-    "regStatus": "closed",
-    "scaleNote": "20000人",
-    "events": [
-      "全程马拉松",
-      "半程马拉松"
-    ],
-    "category": "B",
-    "updatedAt": "2026-11-02T06:45:37.599Z",
-    "lotteryDate": "2026-10-15",
-    "officialSite": "https://www.stmls.cn"
   },
   {
     "id": "2027顺德容桂马拉松-2027",
@@ -5527,15 +507,41 @@
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
         "observedAt": "2026-12-19T00:00:00.000Z",
         "scope": "raceDate",
         "verifiedAt": "2026-12-19T00:00:00.000Z"
+      },
+      {
+        "url": "https://huacheng.gz-cmc.com/pages/2026/09/08/cce6f67217b645778554284aacd07a46.html",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      },
+      {
+        "url": "https://finance.sina.com.cn/roll/2026-09-08/doc-inircews9200771.shtml",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      },
+      {
+        "url": "https://heilianapp.com/events/60915",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
       }
-    ]
+    ],
+    "lotteryDate": "2026-10-12",
+    "needLottery": true,
+    "feeFull": "200元",
+    "feeHalf": "180元",
+    "feeNote": "先抽签后缴费（2026-12-26 人工核验）",
+    "scaleFull": "10,000 人",
+    "scaleHalf": "8,000 人",
+    "scaleNote": "全马及半马分项名额（2026-12-26 人工核验）"
   },
   {
     "id": "第25届厦门马拉松赛-2027",
@@ -5546,14 +552,26 @@
     "raceDate": "2027-01-10",
     "regStart": "2026-09-23",
     "regEnd": "2026-10-14",
-    "regStatus": "open",
-    "scaleNote": "35000人",
+    "regStatus": "closed",
     "events": [
       "全程马拉松"
     ],
     "category": "platinum",
-    "updatedAt": "2026-12-13T14:13:19.201Z",
-    "officialSite": "https://www.xmim.org"
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "officialSite": "https://www.xmim.org",
+    "lotteryDate": "2026-10-22",
+    "needLottery": true,
+    "feeFull": "200元",
+    "feeNote": "境内及港澳台 200 元，外籍 80 美元（2026-12-26 人工核验）",
+    "scaleFull": "35,000 人",
+    "sources": [
+      {
+        "url": "https://www.xmim.org/information/detail/2100792807301664769",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      }
+    ]
   },
   {
     "id": "首尔马拉松-2027",
@@ -5563,15 +581,13 @@
     "raceDate": "2027-03-21",
     "regStart": "2026-09-01",
     "regStatus": "open",
-    "scaleNote": "40000人",
     "events": [
       "全程马拉松",
       "10公里"
     ],
     "category": "platinum",
     "officialSite": "https://seoul-marathon.com",
-    "updatedAt": "2026-11-30T02:06:51.302Z",
-    "regEnd": "2026-11-30",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
     "registrationChannels": [
       {
         "name": "World’s Marathons 海外报名",
@@ -5592,8 +608,24 @@
         "scope": "registration",
         "observedAt": "2026-11-07T01:43:52.858+08:00",
         "verifiedAt": "2026-11-07T01:43:52.858+08:00"
+      },
+      {
+        "url": "https://en.seoul-marathon.com/60/?bmode=view&idx=173536131",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      },
+      {
+        "url": "https://en.seoul-marathon.com/84",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
       }
-    ]
+    ],
+    "needLottery": false,
+    "feeFull": "150 USD",
+    "feeNote": "10 公里 100 USD；额满即止，无公开截止日（2026-12-26 人工核验）",
+    "scaleFull": "40,000 人"
   },
   {
     "id": "天津马拉松-2027",
@@ -6140,15 +1172,26 @@
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
         "observedAt": "2026-12-19T00:00:00.000Z",
         "scope": "raceDate",
         "verifiedAt": "2026-12-19T00:00:00.000Z"
+      },
+      {
+        "url": "https://cd.bendibao.com/xiuxian/20261225/217014.shtm",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
       }
-    ]
+    ],
+    "regStart": "2026-12-29",
+    "regEnd": "2027-02-04",
+    "scaleFull": "4,000 人",
+    "scaleHalf": "12,000 人",
+    "scaleNote": "分项规模据公开资讯，待组委会复核（2026-12-26 人工核验）"
   },
   {
     "id": "遂宁观音湖马拉松-2027",
@@ -6439,6 +1482,1217 @@
         "observedAt": "2026-12-19T00:00:00.000Z",
         "scope": "raceDate",
         "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "眉山仁寿半程马拉松-2027",
+    "name": "眉山仁寿半程马拉松",
+    "country": "中国",
+    "province": "四川",
+    "city": "眉山",
+    "raceDate": "2027-02-28",
+    "regStart": "2026-11-18",
+    "regEnd": "2026-12-20",
+    "regStatus": "closed",
+    "lotteryDate": "2027-01-01",
+    "needLottery": true,
+    "events": [
+      "半程马拉松"
+    ],
+    "category": "platinum",
+    "scaleHalf": "20,000 人",
+    "feeHalf": "200元",
+    "feeNote": "半程个人项目，团体另计（2026-12-26 人工核验）",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "扬州鉴真半程马拉松-2027",
+    "name": "扬州鉴真半程马拉松",
+    "country": "中国",
+    "province": "江苏",
+    "city": "扬州",
+    "raceDate": "2027-03-28",
+    "regStatus": "pending",
+    "events": [
+      "半程马拉松"
+    ],
+    "category": "platinum",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "上海马拉松-2027",
+    "name": "上海马拉松",
+    "country": "中国",
+    "province": "上海",
+    "city": "上海",
+    "raceDate": "2027-12-05",
+    "regStatus": "pending",
+    "events": [
+      "全程马拉松"
+    ],
+    "category": "platinum",
+    "officialSite": "https://www.shang-ma.com",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "重庆马拉松-2027",
+    "name": "重庆马拉松",
+    "country": "中国",
+    "province": "重庆",
+    "city": "重庆",
+    "raceDate": "2027-01-10",
+    "regStart": "2026-09-02",
+    "regEnd": "2026-09-13",
+    "regStatus": "closed",
+    "lotteryDate": "2026-09-23",
+    "needLottery": true,
+    "events": [
+      "全程马拉松"
+    ],
+    "category": "gold",
+    "scaleFull": "26,000 人",
+    "feeFull": "200元",
+    "feeNote": "境内及港澳台 200 元，外籍 350 元（2026-12-26 人工核验）",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      },
+      {
+        "url": "https://www.cqmarathon.com/News/Detail/1CB916B2816F6C28",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "无锡马拉松-2027",
+    "name": "无锡马拉松",
+    "country": "中国",
+    "province": "江苏",
+    "city": "无锡",
+    "raceDate": "2027-03-14",
+    "regStart": "2026-12-08",
+    "regEnd": "2026-12-31",
+    "regStatus": "open",
+    "lotteryDate": "2027-01-12",
+    "needLottery": true,
+    "events": [
+      "全程马拉松",
+      "半程马拉松"
+    ],
+    "category": "gold",
+    "officialSite": "https://wuxi.marathon.org.cn",
+    "scaleFull": "27,000 人",
+    "scaleHalf": "9,000 人",
+    "feeFull": "200元",
+    "feeHalf": "200元",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      },
+      {
+        "url": "https://wuxi.marathon.org.cn/page/KeAJ9w3DgOygDqnE1o28.html",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "上海半程马拉松-2027",
+    "name": "上海半程马拉松",
+    "country": "中国",
+    "province": "上海",
+    "city": "上海",
+    "raceDate": "2027-03-21",
+    "regStatus": "pending",
+    "events": [
+      "半程马拉松"
+    ],
+    "category": "gold",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "兰州马拉松-2027",
+    "name": "兰州马拉松",
+    "country": "中国",
+    "province": "甘肃",
+    "city": "兰州",
+    "raceDate": "2027-05-23",
+    "regStatus": "pending",
+    "events": [
+      "全程马拉松",
+      "半程马拉松"
+    ],
+    "category": "gold",
+    "officialSite": "http://www.lzmarathon.com",
+    "scaleNote": "总规模 36000 人（未分全半程）",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "太原马拉松-2027",
+    "name": "太原马拉松",
+    "country": "中国",
+    "province": "山西",
+    "city": "太原",
+    "raceDate": "2027-09-19",
+    "regStatus": "pending",
+    "events": [
+      "全程马拉松",
+      "半程马拉松"
+    ],
+    "category": "gold",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "黄河口（东营）马拉松-2027",
+    "name": "黄河口（东营）马拉松",
+    "country": "中国",
+    "province": "山东",
+    "city": "东营",
+    "raceDate": "2027-10-17",
+    "regStatus": "pending",
+    "events": [
+      "全程马拉松",
+      "半程马拉松"
+    ],
+    "category": "gold",
+    "officialSite": "https://www.hhkmls.com/",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "杭州马拉松-2027",
+    "name": "杭州马拉松",
+    "country": "中国",
+    "province": "浙江",
+    "city": "杭州",
+    "raceDate": "2027-11-21",
+    "regStatus": "pending",
+    "events": [
+      "全程马拉松",
+      "半程马拉松"
+    ],
+    "category": "gold",
+    "officialSite": "https://hm.zhetiyu.cn",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "广州马拉松-2027",
+    "name": "广州马拉松",
+    "country": "中国",
+    "province": "广东",
+    "city": "广州",
+    "raceDate": "2027-12-19",
+    "regStatus": "pending",
+    "events": [
+      "全程马拉松",
+      "半程马拉松"
+    ],
+    "category": "gold",
+    "officialSite": "https://www.guangzhou-marathon.com",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "上海嘉定半程马拉松-2027",
+    "name": "上海嘉定半程马拉松",
+    "country": "中国",
+    "province": "上海",
+    "city": "上海",
+    "raceDate": "2027-01-01",
+    "regEnd": "2026-12-06",
+    "regStatus": "closed",
+    "needLottery": false,
+    "events": [
+      "半程马拉松"
+    ],
+    "category": "A",
+    "scaleHalf": "7,000 人",
+    "feeHalf": "269元",
+    "feeNote": "十一星跑者直通报名截至 2026-11-29 18:00（2026-12-26 人工核验）",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      },
+      {
+        "url": "https://www.runshanghai.com/registration/reginfo/",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "普洱思茅马拉松-2027",
+    "name": "普洱思茅马拉松",
+    "country": "中国",
+    "province": "云南",
+    "city": "普洱",
+    "raceDate": "2027-01-10",
+    "regStatus": "closed",
+    "events": [
+      "全程马拉松",
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      },
+      {
+        "url": "https://reg.zuicool.com/en/45049",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      }
+    ],
+    "regStart": "2026-09-10",
+    "regEnd": "2026-11-30",
+    "lotteryDate": "2026-12-08",
+    "needLottery": true,
+    "feeFull": "180元",
+    "feeHalf": "150元",
+    "feeNote": "早鸟期 8 折（2026-12-26 人工核验）",
+    "scaleFull": "3,000 人",
+    "scaleHalf": "12,000 人"
+  },
+  {
+    "id": "南京溧水半程马拉松-2027",
+    "name": "南京溧水半程马拉松",
+    "country": "中国",
+    "province": "江苏",
+    "city": "南京",
+    "raceDate": "2027-03-07",
+    "regStatus": "open",
+    "events": [
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      },
+      {
+        "url": "https://chinamarathon.com/events/55812",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      }
+    ],
+    "regStart": "2026-12-18",
+    "regEnd": "2027-01-15",
+    "lotteryDate": "2027-01-20",
+    "needLottery": true,
+    "feeHalf": "160元",
+    "feeNote": "报名平台资料，待组委会复核（2026-12-26 人工核验）",
+    "scaleHalf": "10,000 人"
+  },
+  {
+    "id": "江油马拉松-2027",
+    "name": "江油马拉松",
+    "country": "中国",
+    "province": "四川",
+    "city": "绵阳",
+    "raceDate": "2027-02-28",
+    "regStatus": "open",
+    "events": [
+      "全程马拉松",
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      },
+      {
+        "url": "https://zuicool.com/event/77160",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      }
+    ],
+    "regStart": "2026-12-25",
+    "regEnd": "2027-01-24",
+    "lotteryDate": "2027-01-29",
+    "needLottery": true,
+    "feeFull": "150元",
+    "feeHalf": "120元",
+    "scaleFull": "4,000 人",
+    "scaleHalf": "8,000 人"
+  },
+  {
+    "id": "宁海马拉松-2027",
+    "name": "宁海马拉松",
+    "country": "中国",
+    "province": "浙江",
+    "city": "宁波",
+    "raceDate": "2027-03-07",
+    "regStatus": "open",
+    "events": [
+      "全程马拉松",
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      },
+      {
+        "url": "https://chinamarathon.com/events/14103",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      }
+    ],
+    "regStart": "2026-12-18",
+    "regEnd": "2027-01-05",
+    "lotteryDate": "2027-01-12",
+    "needLottery": true,
+    "feeFull": "180元",
+    "feeHalf": "150元",
+    "feeNote": "报名平台资料，待组委会复核（2026-12-26 人工核验）",
+    "scaleFull": "4,000 人",
+    "scaleHalf": "8,000 人"
+  },
+  {
+    "id": "南京半程马拉松-2027",
+    "name": "南京半程马拉松",
+    "country": "中国",
+    "province": "江苏",
+    "city": "南京",
+    "raceDate": "2027-03-14",
+    "regStatus": "open",
+    "events": [
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      },
+      {
+        "url": "https://nj.bendibao.com/xiuxian/20261221/184834.shtm",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      },
+      {
+        "url": "https://www.nj-halfmarathon.com/",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      }
+    ],
+    "regStart": "2026-12-21",
+    "regEnd": "2027-01-04",
+    "lotteryDate": "2027-01-18",
+    "needLottery": true,
+    "feeHalf": "200元",
+    "scaleHalf": "12,000 人",
+    "scaleNote": "规模据本地赛事资讯，待官网复核（2026-12-26 人工核验）"
+  },
+  {
+    "id": "温州龙湾半程马拉松-2027",
+    "name": "温州龙湾半程马拉松",
+    "country": "中国",
+    "province": "浙江",
+    "city": "温州",
+    "raceDate": "2027-03-07",
+    "regStatus": "open",
+    "events": [
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      },
+      {
+        "url": "https://www.66wz.com/wzdsb/system/2026/12/18/105892096.shtml",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      },
+      {
+        "url": "https://ma114.net/event.asp?id=4157",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      }
+    ],
+    "regEnd": "2027-01-03",
+    "needLottery": true,
+    "feeHalf": "150元",
+    "feeNote": "报名截止据聚合平台，待组委会复核（2026-12-26 人工核验）",
+    "scaleHalf": "10,000 人"
+  },
+  {
+    "id": "重庆铜梁马拉松-2027",
+    "name": "重庆铜梁马拉松",
+    "country": "中国",
+    "province": "重庆",
+    "city": "重庆",
+    "raceDate": "2027-02-28",
+    "regStatus": "open",
+    "events": [
+      "全程马拉松",
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      },
+      {
+        "url": "https://news.zhibo8.com/other/2026-12-08/6b17ce528a79native.htm",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      },
+      {
+        "url": "https://chinamarathon.com/events/38416",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      }
+    ],
+    "regStart": "2026-12-07",
+    "regEnd": "2027-01-24",
+    "needLottery": false,
+    "feeFull": "150元",
+    "feeHalf": "120元",
+    "feeNote": "报名平台资料，待组委会复核（2026-12-26 人工核验）",
+    "scaleFull": "2,000 人",
+    "scaleHalf": "6,000 人"
+  },
+  {
+    "id": "乐清半程马拉松-2027",
+    "name": "乐清半程马拉松",
+    "country": "中国",
+    "province": "浙江",
+    "city": "温州",
+    "raceDate": "2027-03-07",
+    "regStatus": "open",
+    "events": [
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      },
+      {
+        "url": "https://zuicool.com/news/archives/325766",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      },
+      {
+        "url": "https://www.66wz.com/wendu/system/2026/12/25/105895246.shtml",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      }
+    ],
+    "regStart": "2026-12-24",
+    "regEnd": "2026-12-31",
+    "lotteryDate": "2027-01-01",
+    "needLottery": true,
+    "feeHalf": "150元",
+    "scaleHalf": "10,000 人"
+  },
+  {
+    "id": "奉化马拉松-2027",
+    "name": "奉化马拉松",
+    "country": "中国",
+    "province": "浙江",
+    "city": "宁波",
+    "raceDate": "2027-03-21",
+    "regStatus": "open",
+    "events": [
+      "全程马拉松",
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      },
+      {
+        "url": "https://chinamarathon.com/events/58481",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      }
+    ],
+    "regStart": "2026-12-22",
+    "regEnd": "2027-01-05",
+    "needLottery": true,
+    "feeFull": "180元",
+    "feeHalf": "150元",
+    "feeNote": "报名平台资料，待组委会复核（2026-12-26 人工核验）",
+    "scaleFull": "4,000 人",
+    "scaleHalf": "11,000 人"
+  },
+  {
+    "id": "武汉马拉松-2027",
+    "name": "武汉马拉松",
+    "country": "中国",
+    "province": "湖北",
+    "city": "武汉",
+    "raceDate": "2027-03-21",
+    "regStart": "2026-12-14",
+    "regEnd": "2026-12-25",
+    "regStatus": "closed",
+    "events": [
+      "全程马拉松",
+      "半程马拉松"
+    ],
+    "category": "A",
+    "officialSite": "http://www.wuhanmarathon.org",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      },
+      {
+        "url": "https://www.wuhan.gov.cn/sy/whyw/202612/t20261214_2893727.shtml",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      },
+      {
+        "url": "https://wh.bendibao.com/xiuxian/20261214/202234.shtm",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      }
+    ],
+    "needLottery": true,
+    "feeFull": "200元",
+    "feeHalf": "200元",
+    "feeNote": "费用据本地资讯平台，待组委会复核（2026-12-26 人工核验）",
+    "scaleFull": "20,000 人",
+    "scaleHalf": "15,000 人"
+  },
+  {
+    "id": "西湖半程马拉松-2027",
+    "name": "西湖半程马拉松",
+    "country": "中国",
+    "province": "浙江",
+    "city": "杭州",
+    "raceDate": "2027-03-21",
+    "regStatus": "pending",
+    "events": [
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      },
+      {
+        "url": "https://zuicool.com/event/65495",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      }
+    ],
+    "regStart": "2026-12-29",
+    "feeHalf": "200元",
+    "feeNote": "报名平台资料，待组委会复核（2026-12-26 人工核验）"
+  },
+  {
+    "id": "宿迁马拉松-2027",
+    "name": "宿迁马拉松",
+    "country": "中国",
+    "province": "江苏",
+    "city": "宿迁",
+    "raceDate": "2027-03-28",
+    "regStart": "2026-12-25",
+    "regEnd": "2027-01-18",
+    "regStatus": "open",
+    "events": [
+      "全程马拉松",
+      "半程马拉松"
+    ],
+    "category": "A",
+    "officialSite": "https://www.sqmarathon.com",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      },
+      {
+        "url": "https://www.sqmarathon.com/notice/detail/943",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      },
+      {
+        "url": "https://chinamarathon.com/events/36465",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      }
+    ],
+    "needLottery": true,
+    "feeFull": "160元",
+    "feeHalf": "160元",
+    "feeNote": "报名平台资料，待组委会复核（2026-12-26 人工核验）",
+    "scaleFull": "4,000 人",
+    "scaleHalf": "8,000 人"
+  },
+  {
+    "id": "桐乡半程马拉松-2027",
+    "name": "桐乡半程马拉松",
+    "country": "中国",
+    "province": "浙江",
+    "city": "嘉兴",
+    "raceDate": "2027-03-14",
+    "regStatus": "closed",
+    "events": [
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      },
+      {
+        "url": "https://chinamarathon.com/events/66254",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      }
+    ],
+    "regStart": "2026-12-01",
+    "regEnd": "2026-12-18",
+    "lotteryDate": "2026-12-25",
+    "needLottery": true,
+    "feeHalf": "150元",
+    "feeNote": "报名平台资料，待组委会复核（2026-12-26 人工核验）",
+    "scaleHalf": "12,000 人"
+  },
+  {
+    "id": "盐城马拉松-2027",
+    "name": "盐城马拉松",
+    "country": "中国",
+    "province": "江苏",
+    "city": "盐城",
+    "raceDate": "2027-03-28",
+    "regStatus": "open",
+    "events": [
+      "全程马拉松",
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      },
+      {
+        "url": "https://chinamarathon.com/events/48608",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      }
+    ],
+    "regStart": "2026-12-18",
+    "regEnd": "2027-01-05",
+    "needLottery": true,
+    "feeFull": "160元",
+    "feeHalf": "160元",
+    "feeNote": "报名平台资料，待组委会复核（2026-12-26 人工核验）",
+    "scaleFull": "5,000 人",
+    "scaleHalf": "10,000 人"
+  },
+  {
+    "id": "芜湖马拉松-2027",
+    "name": "芜湖马拉松",
+    "country": "中国",
+    "province": "安徽",
+    "city": "芜湖",
+    "raceDate": "2027-03-28",
+    "regStart": "2026-12-18",
+    "regEnd": "2027-01-22",
+    "regStatus": "open",
+    "lotteryDate": "2027-01-26",
+    "needLottery": true,
+    "events": [
+      "全程马拉松",
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      },
+      {
+        "url": "https://www.wuhu.gov.cn/xwzx/zwyw/41451487.html",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      },
+      {
+        "url": "https://chinamarathon.com/events/39418",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      }
+    ],
+    "feeFull": "160元",
+    "feeHalf": "120元",
+    "scaleFull": "5,000 人",
+    "scaleHalf": "11,000 人"
+  },
+  {
+    "id": "南京仙林半程马拉松-2027",
+    "name": "南京仙林半程马拉松",
+    "country": "中国",
+    "province": "江苏",
+    "city": "南京",
+    "raceDate": "2027-02-28",
+    "regStart": "2026-12-02",
+    "regEnd": "2026-12-18",
+    "regStatus": "closed",
+    "lotteryDate": "2026-12-28",
+    "needLottery": true,
+    "events": [
+      "半程马拉松"
+    ],
+    "category": "A",
+    "officialSite": "https://www.xlmarathon.com",
+    "scaleHalf": "12,000 人",
+    "feeHalf": "200元",
+    "feeNote": "首轮抽签后缴费，二轮抽签 2027-01-05（2026-12-26 人工核验）",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      },
+      {
+        "url": "https://www.xlmarathon.com/match/detail/myenroll?match_id=10260",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "成都世遗马拉松-2027",
+    "name": "成都世遗马拉松",
+    "country": "中国",
+    "province": "四川",
+    "city": "成都",
+    "raceDate": "2027-03-21",
+    "regStatus": "pending",
+    "events": [
+      "全程马拉松",
+      "半程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      },
+      {
+        "url": "https://www.2bsmart.com.cn/archives/15696",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      },
+      {
+        "url": "https://cd.bendibao.com/xiuxian/20261224/216979.shtm",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      }
+    ],
+    "scaleFull": "15,000 人",
+    "scaleHalf": "20,000 人",
+    "scaleNote": "分项规模据小道跑步公开文章，待组委会复核（2026-12-26 人工核验）"
+  },
+  {
+    "id": "北京城市副中心马拉松-2027",
+    "name": "北京城市副中心马拉松",
+    "country": "中国",
+    "province": "北京",
+    "city": "北京",
+    "raceDate": "2027-04-18",
+    "regStatus": "pending",
+    "events": [
+      "全程马拉松"
+    ],
+    "category": "A",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
+        "observedAt": "2026-12-19T00:00:00.000Z",
+        "scope": "raceDate",
+        "verifiedAt": "2026-12-19T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "boston-marathon-2027",
+    "name": "波士顿马拉松",
+    "country": "美国",
+    "city": "波士顿",
+    "raceDate": "2027-04-19",
+    "regStart": "2026-09-14",
+    "regEnd": "2026-09-18",
+    "regStatus": "closed",
+    "lotteryDate": "2026-09-29",
+    "needLottery": true,
+    "events": [
+      "全程马拉松"
+    ],
+    "category": "major",
+    "officialSite": "https://www.baa.org",
+    "scaleFull": "30,000 人",
+    "feeFull": "270 USD",
+    "feeNote": "BQ 达标资格制；qualifier 通道已关闭，后续仅慈善/邀请渠道（官网未列具体日期；2026-12-26 人工核验）",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.baa.org/news/qualifier-registration-for-131st-boston-marathon-presented-by-bank-of-america-begins-today/",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      },
+      {
+        "url": "https://www.baa.org/news/record-field-of-qualifiers-accepted-into-the-131st-boston-marathon-presented-by-bank-of-america/",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "berlin-marathon-2027",
+    "name": "柏林马拉松",
+    "country": "德国",
+    "city": "柏林",
+    "raceDate": "2027-09-26",
+    "regStart": "2026-10-01",
+    "regEnd": "2026-11-12",
+    "regStatus": "closed",
+    "lotteryDate": "2026-12-03",
+    "needLottery": true,
+    "events": [
+      "全程马拉松"
+    ],
+    "category": "major",
+    "officialSite": "https://www.generali-berlin-marathon.com/",
+    "feeFull": "215 €",
+    "feeNote": "2027 起冠名商改为 Generali（原 BMW）；抽签结果 2026-12-03 公布（2026-12-26 人工核验）",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.generali-berlin-marathon.com/en/registration/run",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "chicago-marathon-2027",
+    "name": "芝加哥马拉松",
+    "country": "美国",
+    "city": "芝加哥",
+    "raceDate": "2027-10-10",
+    "regStart": "2026-10-08",
+    "regEnd": "2026-10-29",
+    "regStatus": "closed",
+    "lotteryDate": "2026-12-08",
+    "needLottery": true,
+    "events": [
+      "全程马拉松"
+    ],
+    "category": "major",
+    "officialSite": "https://www.chicagomarathon.com/",
+    "feeFull": "260 USD",
+    "feeNote": "美国居民 250 USD／非美国居民 260 USD，另收处理费；仅剩慈善/旅行社两个尾部窗口（2026-12-26 人工核验）",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.chicagomarathon.com/event-info/event-faqs/",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "nyc-marathon-2027",
+    "name": "纽约马拉松",
+    "country": "美国",
+    "city": "纽约",
+    "raceDate": "2027-11-07",
+    "regStart": "2027-02-03",
+    "regEnd": "2027-02-24",
+    "regStatus": "pending",
+    "lotteryDate": "2027-03-03",
+    "needLottery": true,
+    "events": [
+      "全程马拉松"
+    ],
+    "category": "major",
+    "officialSite": "https://www.nyrr.org/races/tcs-new-york-city-marathon",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.nyrr.org/tcsnycmarathon/home",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "sydney-marathon-2027",
+    "name": "悉尼马拉松",
+    "country": "澳大利亚",
+    "city": "悉尼",
+    "raceDate": "2027-08-29",
+    "regStart": "2026-09-29",
+    "regEnd": "2026-10-19",
+    "regStatus": "closed",
+    "lotteryDate": "2026-11-03",
+    "needLottery": true,
+    "events": [
+      "全程马拉松"
+    ],
+    "category": "major",
+    "officialSite": "https://www.tcssydneymarathon.com",
+    "scaleNote": "40,000+（2027 名额）",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.tcssydneymarathon.com/sign-up",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      },
+      {
+        "url": "https://www.tcssydneymarathon.com/athletic-hub?appDefId=14c92d28-031e-7910-c9a8-a670011e062d&categoryId=5c2bd45d-84ea-468f-9fe6-954717b0f3d6",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "capetown-marathon-2027",
+    "name": "开普敦马拉松",
+    "country": "南非",
+    "city": "开普敦",
+    "raceDate": "2027-05-23",
+    "regStart": "2026-06-10",
+    "regEnd": "2026-06-24",
+    "regStatus": "closed",
+    "lotteryDate": "2026-06-26",
+    "needLottery": true,
+    "events": [
+      "全程马拉松"
+    ],
+    "category": "major",
+    "officialSite": "https://www.capetownmarathon.com",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://capetownmarathon.com/faq/",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "valencia-marathon-2027",
+    "name": "瓦伦西亚马拉松",
+    "country": "西班牙",
+    "city": "瓦伦西亚",
+    "raceDate": "2027-12-05",
+    "regStart": "2026-12-10",
+    "regEnd": "2026-12-21",
+    "regStatus": "closed",
+    "lotteryDate": "2027-01-12",
+    "needLottery": true,
+    "events": [
+      "全程马拉松"
+    ],
+    "category": "platinum",
+    "officialSite": "https://www.valenciaciudaddelrunning.com/maraton/",
+    "scaleFull": "37,000 人",
+    "feeFull": "180 €",
+    "feeNote": "前 10,000 名老跑者 80 €／抽签 180 €／候补 200 €；需要日执照时另付 4 €；官网 FAQ 一处写 cap 36,000 与正文 37,000 矛盾，规模取 37,000（2026-12-26 人工核验）",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "sources": [
+      {
+        "url": "https://www.valenciaciudaddelrunning.com/en/marathon/registration-info/",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
+      },
+      {
+        "url": "https://www.valenciaciudaddelrunning.com/maraton/reglamento-42k-valencia-2027/",
+        "scope": "registration",
+        "observedAt": "2026-12-26T00:00:00.000Z",
+        "verifiedAt": "2026-12-26T00:00:00.000Z"
       }
     ]
   }
