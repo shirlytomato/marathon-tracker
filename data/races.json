@@ -455,20 +455,6 @@
     ]
   },
   {
-    "id": "三亚马拉松",
-    "name": "三亚马拉松",
-    "country": "中国",
-    "province": "海南",
-    "raceDate": "2026-12-27",
-    "regStatus": "pending",
-    "events": [
-      "全程马拉松"
-    ],
-    "category": "A",
-    "updatedAt": "2026-12-26T09:06:35.662Z",
-    "officialSite": "https://sanya-marathon.irunner.mobi/"
-  },
-  {
     "id": "横琴马拉松",
     "name": "横琴马拉松",
     "country": "中国",
