@@ -1342,7 +1342,8 @@ body {
   }
 }
 
-/* 窄屏（手机是主要流量）：卡改成上下两段，倒计时横躺在顶部 */
+/* 窄屏（手机是主要流量）：顶部状态色带竖成 24px 左竖条通高包裹整卡（状态贴顶、赛期贴底），
+   倒计时回到左栏只陪赛事名一行，时间线/矩阵/详情在下面通栏 */
 @media (max-width: 759px) {
   .hero .body {
     grid-template-columns: 1fr;
@@ -1411,43 +1412,116 @@ body {
   .stat .n {
     font-size: 32px;
   }
+  .bib {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+  }
+  .bib .band {
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 9px;
+    padding: 10px 0 8px;
+  }
+  .bib .band .no {
+    display: none;
+  }
+  .bib .band .st {
+    writing-mode: vertical-rl;
+    letter-spacing: 0.14em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .bib .band .rt {
+    writing-mode: vertical-rl;
+    margin-top: auto;
+    font-size: 8.5px;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    white-space: nowrap;
+    overflow: visible;
+    opacity: 0.9;
+  }
   .card {
-    grid-template-columns: 1fr;
+    grid-column: 2;
+    grid-row: 1;
+    grid-template-columns: 74px minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
   }
   .card .num {
+    grid-column: 1;
+    grid-row: 1 / span 2;
     width: auto;
-    flex-direction: row;
-    align-items: flex-end;
-    gap: 14px;
-    padding: 14px 16px 12px;
-    border-right: 0;
-    border-bottom: 2px dashed var(--line);
+    padding: 11px 3px 11px 10px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0;
+    border-right: 2px dashed var(--line);
+    border-bottom: 0;
   }
   .num .cd {
-    font-size: 52px;
+    font-size: 42px;
   }
   .num .cd.l3 {
-    font-size: 46px;
+    font-size: 34px;
+  }
+  .num .cd.dash {
+    font-size: 30px;
+  }
+  .num .cd i {
+    font-size: 12px;
+    margin-left: 1px;
   }
   .num .cl {
-    margin-top: 0;
-    padding-bottom: 6px;
+    margin-top: 6px;
+    padding-bottom: 0;
+    font-size: 9px;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+  /* 今日开跑：左侧竖条已写「今日开跑」，倒计时下不重复 */
+  .bib.band-red .num .cl {
+    display: none;
+  }
+  .bib.band-red .card .num {
+    justify-content: flex-start;
+    padding-top: 12px;
   }
   .card .info {
-    padding: 14px 16px 16px;
+    display: contents;
   }
   .info .nm {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    padding: 12px 14px 0 11px;
     font-size: 18px;
   }
+  .info .mt {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    padding: 0 14px 11px 11px;
+    margin-top: 5px;
+    font-size: 12px;
+    gap: 7px;
+  }
   .ib {
-    grid-template-columns: 1fr;
+    grid-column: 1 / -1;
+    grid-row: 3;
+    padding: 12px 14px 0 11px;
     row-gap: 14px;
+    grid-template-columns: 1fr;
   }
   .tl {
-    --gap: 12px;
+    --gap: 10px;
   }
   .tp {
-    padding-right: 8px;
+    padding-right: 6px;
   }
   .tp .tv {
     font-size: 12.5px;
@@ -1457,10 +1531,15 @@ body {
     letter-spacing: 0.08em;
   }
   .mx {
-    grid-template-columns: 38px 112px minmax(0, 1fr);
+    grid-template-columns: 36px 108px minmax(0, 1fr);
   }
   .mx.none {
     align-self: start;
+  }
+  .dtl {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    margin: 11px 14px 0 11px;
   }
   .fgrid {
     grid-template-columns: 1fr 1fr;
