@@ -178,7 +178,7 @@
     ],
     "category": "platinum",
     "officialSite": "https://www.dubaimarathon.org/",
-    "updatedAt": "2026-12-26T09:05:59.020Z",
+    "updatedAt": "2026-12-27T13:52:42.540Z",
     "sources": [
       {
         "url": "https://dubaimarathon.ae/",
@@ -221,10 +221,16 @@
         "scope": "registration",
         "observedAt": "2026-12-26T00:00:00.000Z",
         "verifiedAt": "2026-12-26T00:00:00.000Z"
+      },
+      {
+        "url": "https://www.dubaimarathon.org/faq/",
+        "observedAt": "2026-12-27T13:51:33.693Z",
+        "scope": "general"
       }
     ],
     "feeFull": "150 USD",
-    "feeNote": "10 公里 85 USD ／ 4 公里 50 USD（2027 届官网费率页，2026-12-19 人工核验）；报名截止日官网未公布（2026-12-26 人工核验）"
+    "feeNote": "10 公里 85 USD ／ 4 公里 50 USD（2027 届官网费率页，2026-12-19 人工核验）；报名截止日官网未公布（2026-12-26 人工核验）",
+    "regEnd": "2027-01-16"
   },
   {
     "id": "rotterdam-marathon",
@@ -1470,7 +1476,7 @@
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "updatedAt": "2026-12-27T13:52:59.073Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -1783,12 +1789,12 @@
       "半程马拉松"
     ],
     "category": "gold",
-    "officialSite": "https://wuxi.marathon.org.cn",
+    "officialSite": "https://wuximarathon.com",
     "scaleFull": "27,000 人",
     "scaleHalf": "9,000 人",
     "feeFull": "200元",
     "feeHalf": "200元",
-    "updatedAt": "2026-12-26T09:08:36.484Z",
+    "updatedAt": "2026-12-27T13:53:23.552Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -2029,7 +2035,7 @@
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-26T09:09:03.951Z",
+    "updatedAt": "2026-12-27T13:54:15.321Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -2065,7 +2071,7 @@
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-26T09:09:29.308Z",
+    "updatedAt": "2026-12-27T13:54:33.693Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -2102,7 +2108,7 @@
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-26T09:09:51.250Z",
+    "updatedAt": "2026-12-27T13:54:47.729Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -2139,7 +2145,7 @@
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-26T09:10:14.031Z",
+    "updatedAt": "2026-12-27T13:55:02.440Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -2221,7 +2227,7 @@
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-26T09:12:10.407Z",
+    "updatedAt": "2026-12-27T13:56:41.523Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -2268,7 +2274,7 @@
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-26T09:12:31.348Z",
+    "updatedAt": "2026-12-27T13:57:27.118Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -2309,7 +2315,7 @@
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-26T09:13:38.976Z",
+    "updatedAt": "2026-12-27T13:58:10.446Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -2429,7 +2435,7 @@
     ],
     "category": "A",
     "officialSite": "https://www.sqmarathon.com",
-    "updatedAt": "2026-12-26T09:15:40.730Z",
+    "updatedAt": "2026-12-27T13:59:40.548Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -2448,6 +2454,11 @@
         "scope": "registration",
         "observedAt": "2026-12-26T00:00:00.000Z",
         "verifiedAt": "2026-12-26T00:00:00.000Z"
+      },
+      {
+        "url": "https://www.sqmarathon.com",
+        "observedAt": "2026-12-27T13:51:33.693Z",
+        "scope": "general"
       }
     ],
     "needLottery": true,
@@ -2505,7 +2516,7 @@
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-26T09:16:00.228Z",
+    "updatedAt": "2026-12-27T13:59:53.656Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -2557,7 +2568,7 @@
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-26T09:16:21.720Z",
+    "updatedAt": "2026-12-27T14:00:08.585Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
