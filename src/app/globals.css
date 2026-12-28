@@ -1412,7 +1412,8 @@ body {
   .stat .n {
     font-size: 32px;
   }
-  .bib {
+  /* 头图 .hero 也是 article.bib，不能吃这套 24px 两列网格，必须排除 */
+  .bib:not(.hero) {
     display: grid;
     grid-template-columns: 24px minmax(0, 1fr);
   }
