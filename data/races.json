@@ -177,8 +177,8 @@
       "10公里"
     ],
     "category": "platinum",
-    "officialSite": "https://www.dubaimarathon.org/",
-    "updatedAt": "2026-12-27T13:52:42.540Z",
+    "officialSite": "https://www.dubaimarathon.com/",
+    "updatedAt": "2026-12-31T02:08:02.564Z",
     "sources": [
       {
         "url": "https://dubaimarathon.ae/",
@@ -225,6 +225,21 @@
       {
         "url": "https://www.dubaimarathon.org/faq/",
         "observedAt": "2026-12-27T13:51:33.693Z",
+        "scope": "general"
+      },
+      {
+        "url": "https://www.dubaimarathon.com/",
+        "observedAt": "2026-12-31T02:07:18.151Z",
+        "scope": "general"
+      },
+      {
+        "url": "https://www.dubaimarathon.com/faqs/",
+        "observedAt": "2026-12-31T02:07:18.151Z",
+        "scope": "general"
+      },
+      {
+        "url": "https://www.dubaimarathon.com/how-to-register/",
+        "observedAt": "2026-12-31T02:07:18.151Z",
         "scope": "general"
       }
     ],
@@ -1699,12 +1714,12 @@
     "province": "江苏",
     "city": "扬州",
     "raceDate": "2027-03-28",
-    "regStatus": "pending",
+    "regStatus": "open",
     "events": [
       "半程马拉松"
     ],
     "category": "platinum",
-    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "updatedAt": "2026-12-31T02:09:05.794Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -1712,7 +1727,9 @@
         "scope": "raceDate",
         "verifiedAt": "2026-12-19T00:00:00.000Z"
       }
-    ]
+    ],
+    "regEnd": "2027-01-06",
+    "lotteryDate": "2027-01-19"
   },
   {
     "id": "上海马拉松-2027",
@@ -1789,12 +1806,12 @@
       "半程马拉松"
     ],
     "category": "gold",
-    "officialSite": "https://wuximarathon.com",
+    "officialSite": "https://www.wuximarathon.com",
     "scaleFull": "27,000 人",
     "scaleHalf": "9,000 人",
     "feeFull": "200元",
     "feeHalf": "200元",
-    "updatedAt": "2026-12-27T13:53:23.552Z",
+    "updatedAt": "2026-12-31T02:09:30.141Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -1822,7 +1839,7 @@
       "半程马拉松"
     ],
     "category": "gold",
-    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "updatedAt": "2026-12-31T02:09:53.087Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -1918,7 +1935,7 @@
     ],
     "category": "gold",
     "officialSite": "https://hm.zhetiyu.cn",
-    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "updatedAt": "2026-12-31T02:10:04.338Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -1942,7 +1959,7 @@
     ],
     "category": "gold",
     "officialSite": "https://www.guangzhou-marathon.com",
-    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "updatedAt": "2026-12-31T02:11:20.994Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -2035,7 +2052,7 @@
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-27T13:54:15.321Z",
+    "updatedAt": "2026-12-31T02:11:33.321Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -2071,7 +2088,7 @@
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-27T13:54:33.693Z",
+    "updatedAt": "2026-12-31T02:12:04.340Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -2108,7 +2125,7 @@
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-27T13:54:47.729Z",
+    "updatedAt": "2026-12-31T02:13:00.942Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -2145,7 +2162,7 @@
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-27T13:55:02.440Z",
+    "updatedAt": "2026-12-31T02:13:25.552Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -2227,7 +2244,7 @@
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-27T13:56:41.523Z",
+    "updatedAt": "2026-12-31T02:15:16.031Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -2274,7 +2291,7 @@
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-27T13:57:27.118Z",
+    "updatedAt": "2026-12-31T02:16:26.605Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -2315,7 +2332,7 @@
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-27T13:58:10.446Z",
+    "updatedAt": "2026-12-31T02:17:05.315Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -2435,7 +2452,7 @@
     ],
     "category": "A",
     "officialSite": "https://www.sqmarathon.com",
-    "updatedAt": "2026-12-27T13:59:40.548Z",
+    "updatedAt": "2026-12-31T02:17:24.369Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -2516,7 +2533,7 @@
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-27T13:59:53.656Z",
+    "updatedAt": "2026-12-31T02:17:42.372Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
@@ -2568,7 +2585,7 @@
       "半程马拉松"
     ],
     "category": "A",
-    "updatedAt": "2026-12-27T14:00:08.585Z",
+    "updatedAt": "2026-12-31T02:18:17.925Z",
     "sources": [
       {
         "url": "https://www.runchina.org.cn/#/notice/industry/detail/TZ2026107001",
